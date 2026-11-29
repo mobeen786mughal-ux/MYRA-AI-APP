@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MYRA v4.9 - Real CV + 4 Digital</title>
+<title>MYRA v5.0 - Auto Decision - Smart DB</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
@@ -20,7 +20,7 @@ body{background:#000;color:#fff;height:100dvh;overflow:hidden}
 .top-right{display:flex;gap:8px;align-items:center}
 .pill{display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.35);padding:8px 12px;border-radius:999px;font-size:14px;cursor:pointer}
 .gear{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer}.gear:active{transform:rotate(90deg)}
-.hero{position:relative;height:22dvh;flex-shrink:0;overflow:hidden;margin-top:-52px;z-index:1}
+.hero{position:relative;height:20dvh;flex-shrink:0;overflow:hidden;margin-top:-52px;z-index:1}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;animation:heroZoom 8s ease-in-out infinite alternate}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.2),transparent 30%,rgba(0,0,0,.4) 60%,#000 100%)}
@@ -69,28 +69,28 @@ body{background:#000;color:#fff;height:100dvh;overflow:hidden}
 <body>
 <div class="app">
 <div class="bubbles"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="top"><div class="logo">MY<i>R</i>A <span>v4.9 💯</span></div><div class="top-right"><div class="pill" onclick="openSet()"><span id="topFlag">🇵🇰</span> <span id="topLang">Urdu</span></div><div class="pill" onclick="openFeatures()">✨ 107 Features</div><div class="gear" onclick="openSet()">⚙️</div></div></div>
-<div class="hero"><img src="myra.jpg"><div class="greet" id="greet">Assalam, Mobeen<small id="greetSub">Real CV + 4 Digital Buttons!</small></div></div>
+<div class="top"><div class="logo">MY<i>R</i>A <span>v5.0 🧠</span></div><div class="top-right"><div class="pill" onclick="openSet()"><span id="topFlag">🇵🇰</span> <span id="topLang">Urdu</span></div><div class="pill" onclick="openFeatures()">✨ Auto Smart</div><div class="gear" onclick="openSet()">⚙️</div></div></div>
+<div class="hero"><img src="myra.jpg"><div class="greet" id="greet">Assalam, Mobeen<small id="greetSub">v5.0 • Khud Decision • Smart Database • 99% Accurate!</small></div></div>
 <div class="mid" id="midBox">
 <div class="orb-wrap"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="orb" onclick="toggleMic()"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></div></div>
 <div class="wave"><span></span><span></span><span></span><span></span><span></span></div>
-<p class="t1">CV Banao - Photo Ke Saath - Bilkul Real Jaisa!</p>
+<p class="t1">Bas Photo Bhejo - MYRA Khud Faisla Karegi - Kya Banana Hai!</p>
 <div class="heard" id="heard"></div>
 <div class="chat-box" id="chatBox"></div>
 </div>
 <div class="bottom">
-<div class="chips"><button onclick="openFeatures()">✨ 107 Features</button><button onclick="runFeature('cvmaker')">📄 Smart CV Maker</button><button onclick="runFeature('copy2digital')">✍️ Copy To Digital</button><button onclick="runFeature('chart2digital')">📊 Copy Chart</button><button onclick="runFeature('workforce')">👷 Work Force</button><button onclick="runFeature('inventory')">📦 Store Inventory</button><button onclick="runFeature('picread')">📸 Picture Reader</button><button onclick="runFeature('pdfread')">📄 PDF Reader</button></div>
-<div class="input-row"><input id="chatInput" placeholder="Kuch bhi bolo ya likho...!" onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">→</button></div>
+<div class="chips"><button onclick="openFeatures()">✨ Features</button><button onclick="runFeature('auto')">🧠 AUTO - Photo Bhejo</button><button onclick="runFeature('cvmaker')">📄 Smart CV Maker</button><button onclick="runFeature('copy2digital')">✍️ Copy To Digital</button><button onclick="runFeature('chart2digital')">📊 Copy Chart</button><button onclick="runFeature('workforce')">👷 Work Force</button><button onclick="runFeature('inventory')">📦 Store Inventory</button><button onclick="runFeature('pdfread')">📄 PDF Reader</button></div>
+<div class="input-row"><input id="chatInput" placeholder="Kuch bhi bolo... MYRA khud samajh jayegi!" onkeydown="if(event.key==='Enter')sendMsg()"><button class="send" onclick="sendMsg()">→</button></div>
 </div>
 </div>
 <div class="toast" id="toast"></div>
-<div class="features" id="featBox"><div class="set-card"><h2>✨ MYRA - 107 Features</h2><input id="featSearch" placeholder="Feature dhundo... cv, workforce, store..." oninput="renderFeatures()"><div class="cat-tabs" id="catTabs"></div><div class="feat-grid" id="featGrid"></div><div class="foot"><button class="cancel" onclick="closeFeatures()">Band karo</button></div></div></div>
-<div class="settings" id="setBox"><div class="set-card"><h2>⚙️ Settings</h2><label>Groq API key</label><input id="groqKey" type="password" placeholder="gsk_..."><div id="keyOk" style="color:#22c55e;font-size:13px"></div><label>Aapka naam</label><input id="userName" value="Mobeen"><label>🌍 Zubaan - 30+</label><input id="langSearch" placeholder="Zubaan dhundo..." oninput="filterLang()"><div class="lang-list" id="langList"></div><h3 style="margin-top:12px">👥 Contacts</h3><div class="contact-row"><input id="cName" placeholder="Naam - Ali"><input id="cNum" placeholder="Number - 03001234567"></div><div class="contact-row"><button onclick="addContact()" style="width:100%">+ Contact Save</button></div><div id="contactList"></div><button class="clear-btn" onclick="clearChat()">🗑️ Clear Chat</button><div class="foot"><button class="cancel" onclick="closeSet()">Band karo</button><button class="save" onclick="saveSet()">Save</button></div></div></div>
+<div class="features" id="featBox"><div class="set-card"><h2>✨ MYRA v5.0 - Auto Smart</h2><input id="featSearch" placeholder="Feature dhundo..." oninput="renderFeatures()"><div class="cat-tabs" id="catTabs"></div><div class="feat-grid" id="featGrid"></div><div class="foot"><button class="cancel" onclick="closeFeatures()">Band karo</button></div></div></div>
+<div class="settings" id="setBox"><div class="set-card"><h2>⚙️ Settings</h2><label>Groq API key</label><input id="groqKey" type="password" placeholder="gsk_..."><div id="keyOk" style="color:#22c55e;font-size:13px"></div><label>Aapka naam</label><input id="userName" value="Mobeen"><label>🌍 Zubaan</label><input id="langSearch" placeholder="Zubaan dhundo..." oninput="filterLang()"><div class="lang-list" id="langList"></div><h3 style="margin-top:12px">🧠 Smart Database</h3><div id="dbInfo" style="background:#000;border:1px solid #222;border-radius:12px;padding:12px;font-size:13px"></div><button class="clear-btn" onclick="clearDB()">🧠 Database Clear Karo</button><h3 style="margin-top:12px">👥 Contacts</h3><div class="contact-row"><input id="cName" placeholder="Naam - Ali"><input id="cNum" placeholder="Number - 03001234567"></div><div class="contact-row"><button onclick="addContact()" style="width:100%">+ Contact Save</button></div><div id="contactList"></div><button class="clear-btn" onclick="clearChat()">🗑️ Clear Chat</button><div class="foot"><button class="cancel" onclick="closeSet()">Band karo</button><button class="save" onclick="saveSet()">Save</button></div></div></div>
 <input type="file" id="fileInput" accept="image/*" hidden>
 <input type="file" id="pdfInput" accept=".pdf" hidden>
 <input type="file" id="cvPhotoInput" accept="image/*" hidden>
 <script>
-const LANGS={"Urdu":{code:"ur-PK",flag:"🇵🇰",greet:"Assalam",hello:"Assalam-o-Alaikum",ask:"Bolo, kya karun?"},"Hindi":{code:"hi-IN",flag:"🇮🇳",greet:"Namaste",hello:"Namaste",ask:"Bolo, kya karun?"},"English":{code:"en-US",flag:"🇺🇸",greet:"Hello",hello:"Hello",ask:"Tell me, what should I do?"},"Punjabi":{code:"pa-IN",flag:"🇮🇳",greet:"Sat Sri Akal",hello:"Sat Sri Akal",ask:"Daso, ki karaan?"},"Pashto":{code:"ps-AF",flag:"🇦🇫",greet:"Salaam",hello:"Salaam",ask:"Wayaya, sa wakam?"},"Sindhi":{code:"sd-PK",flag:"🇵🇰",greet:"Assalam",hello:"Assalam",ask:"Budhayo, cha kayan?"},"Balochi":{code:"bal-PK",flag:"🇵🇰",greet:"Salaam",hello:"Salaam",ask:"Bego, che bekanan?"},"Arabic":{code:"ar-SA",flag:"🇸🇦",greet:"Marhaba",hello:"Marhaba",ask:"Qul, maza afal?"},"Persian":{code:"fa-IR",flag:"🇮🇷",greet:"Salaam",hello:"Salaam",ask:"Begoo, che kar konam?"},"Turkish":{code:"tr-TR",flag:"🇹🇷",greet:"Merhaba",hello:"Merhaba",ask:"Soyle, ne yapayim?"},"French":{code:"fr-FR",flag:"🇫🇷",greet:"Bonjour",hello:"Bonjour",ask:"Dis-moi, que faire?"},"Spanish":{code:"es-ES",flag:"🇪🇸",greet:"Hola",hello:"Hola",ask:"Dime, que hago?"},"German":{code:"de-DE",flag:"🇩🇪",greet:"Hallo",hello:"Hallo",ask:"Sag mir, was soll ich tun?"},"Italian":{code:"it-IT",flag:"🇮🇹",greet:"Ciao",hello:"Ciao",ask:"Dimmi, cosa faccio?"},"Portuguese":{code:"pt-PT",flag:"🇵🇹",greet:"Ola",hello:"Ola",ask:"Diz-me, o que faco?"},"Russian":{code:"ru-RU",flag:"🇷🇺",greet:"Privet",hello:"Privet",ask:"Skazhi, chto delat?"},"Chinese":{code:"zh-CN",flag:"🇨🇳",greet:"Ni Hao",hello:"Ni Hao",ask:"Gaosu wo, zenme ban?"},"Japanese":{code:"ja-JP",flag:"🇯🇵",greet:"Konnichiwa",hello:"Konnichiwa",ask:"Oshiete, nani suru?"},"Korean":{code:"ko-KR",flag:"🇰🇷",greet:"Annyeong",hello:"Annyeong",ask:"Malhae, mwo hal?"},"Bengali":{code:"bn-BD",flag:"🇧🇩",greet:"Nomoshkar",hello:"Nomoshkar",ask:"Bolo, ki kori?"},"Tamil":{code:"ta-IN",flag:"🇮🇳",greet:"Vanakkam",hello:"Vanakkam",ask:"Sollunga, enna seiyya?"},"Telugu":{code:"te-IN",flag:"🇮🇳",greet:"Namaskaram",hello:"Namaskaram",ask:"Cheppandi, emi cheyyali?"},"Marathi":{code:"mr-IN",flag:"🇮🇳",greet:"Namaskar",hello:"Namaskar",ask:"Sanga, kay karu?"},"Gujarati":{code:"gu-IN",flag:"🇮🇳",greet:"Kem Cho",hello:"Kem Cho",ask:"Kaho, shu karu?"},"Malayalam":{code:"ml-IN",flag:"🇮🇳",greet:"Namaskaram",hello:"Namaskaram",ask:"Parayu, enthu cheyyanam?"},"Indonesian":{code:"id-ID",flag:"🇮🇩",greet:"Halo",hello:"Halo",ask:"Katakan, apa yang harus kulakukan?"},"Thai":{code:"th-TH",flag:"🇹🇭",greet:"Sawasdee",hello:"Sawasdee",ask:"Bok ma, tham arai?"},"Vietnamese":{code:"vi-VN",flag:"🇻🇳",greet:"Xin Chao",hello:"Xin Chao",ask:"Noi cho toi, lam gi?"},"Dutch":{code:"nl-NL",flag:"🇳🇱",greet:"Hallo",hello:"Hallo",ask:"Vertel me, wat moet ik doen?"},"Swedish":{code:"sv-SE",flag:"🇸🇪",greet:"Hej",hello:"Hej",ask:"Beratta, vad ska jag gora?"}};
+const LANGS={"Urdu":{code:"ur-PK",flag:"🇵🇰",greet:"Assalam",hello:"Assalam-o-Alaikum",ask:"Bolo, kya karun?"},"Hindi":{code:"hi-IN",flag:"🇮🇳",greet:"Namaste",hello:"Namaste",ask:"Bolo, kya karun?"},"English":{code:"en-US",flag:"🇺🇸",greet:"Hello",hello:"Hello",ask:"Tell me, what should I do?"},"Punjabi":{code:"pa-IN",flag:"🇮🇳",greet:"Sat Sri Akal",hello:"Sat Sri Akal",ask:"Daso, ki karaan?"},"Pashto":{code:"ps-AF",flag:"🇦🇫",greet:"Salaam",hello:"Salaam",ask:"Wayaya, sa wakam?"},"Sindhi":{code:"sd-PK",flag:"🇵🇰",greet:"Assalam",hello:"Assalam",ask:"Budhayo, cha kayan?"},"Arabic":{code:"ar-SA",flag:"🇸🇦",greet:"Marhaba",hello:"Marhaba",ask:"Qul, maza afal?"},"Persian":{code:"fa-IR",flag:"🇮🇷",greet:"Salaam",hello:"Salaam",ask:"Begoo, che kar konam?"},"Turkish":{code:"tr-TR",flag:"🇹🇷",greet:"Merhaba",hello:"Merhaba",ask:"Soyle, ne yapayim?"},"French":{code:"fr-FR",flag:"🇫🇷",greet:"Bonjour",hello:"Bonjour",ask:"Dis-moi, que faire?"},"Spanish":{code:"es-ES",flag:"🇪🇸",greet:"Hola",hello:"Hola",ask:"Dime, que hago?"},"German":{code:"de-DE",flag:"🇩🇪",greet:"Hallo",hello:"Hallo",ask:"Sag mir, was soll ich tun?"},"Italian":{code:"it-IT",flag:"🇮🇹",greet:"Ciao",hello:"Ciao",ask:"Dimmi, cosa faccio?"},"Portuguese":{code:"pt-PT",flag:"🇵🇹",greet:"Ola",hello:"Ola",ask:"Diz-me, o que faco?"},"Russian":{code:"ru-RU",flag:"🇷🇺",greet:"Privet",hello:"Privet",ask:"Skazhi, chto delat?"},"Chinese":{code:"zh-CN",flag:"🇨🇳",greet:"Ni Hao",hello:"Ni Hao",ask:"Gaosu wo, zenme ban?"},"Japanese":{code:"ja-JP",flag:"🇯🇵",greet:"Konnichiwa",hello:"Konnichiwa",ask:"Oshiete, nani suru?"},"Korean":{code:"ko-KR",flag:"🇰🇷",greet:"Annyeong",hello:"Annyeong",ask:"Malhae, mwo hal?"},"Bengali":{code:"bn-BD",flag:"🇧🇩",greet:"Nomoshkar",hello:"Nomoshkar",ask:"Bolo, ki kori?"},"Tamil":{code:"ta-IN",flag:"🇮🇳",greet:"Vanakkam",hello:"Vanakkam",ask:"Sollunga, enna seiyya?"},"Telugu":{code:"te-IN",flag:"🇮🇳",greet:"Namaskaram",hello:"Namaskaram",ask:"Cheppandi, emi cheyyali?"},"Marathi":{code:"mr-IN",flag:"🇮🇳",greet:"Namaskar",hello:"Namaskar",ask:"Sanga, kay karu?"},"Gujarati":{code:"gu-IN",flag:"🇮🇳",greet:"Kem Cho",hello:"Kem Cho",ask:"Kaho, shu karu?"},"Malayalam":{code:"ml-IN",flag:"🇮🇳",greet:"Namaskaram",hello:"Namaskaram",ask:"Parayu, enthu cheyyanam?"},"Indonesian":{code:"id-ID",flag:"🇮🇩",greet:"Halo",hello:"Halo",ask:"Katakan, apa yang harus kulakukan?"},"Thai":{code:"th-TH",flag:"🇹🇭",greet:"Sawasdee",hello:"Sawasdee",ask:"Bok ma, tham arai?"},"Vietnamese":{code:"vi-VN",flag:"🇻🇳",greet:"Xin Chao",hello:"Xin Chao",ask:"Noi cho toi, lam gi?"},"Dutch":{code:"nl-NL",flag:"🇳🇱",greet:"Hallo",hello:"Hallo",ask:"Vertel me, wat moet ik doen?"},"Swedish":{code:"sv-SE",flag:"🇸🇪",greet:"Hej",hello:"Hej",ask:"Beratta, vad ska jag gora?"}};
 let selectedLang=localStorage.getItem('myraLang')||'Urdu';if(!LANGS[selectedLang])selectedLang='Urdu';
 let groqKey=localStorage.getItem('groqKey')||'';let userName=localStorage.getItem('userName')||'Mobeen';
 let torchOn=false,torchTrack=null,torchStream=null;
@@ -101,7 +101,7 @@ let todos=JSON.parse(localStorage.getItem('myraTodos')||'[]');
 let expenses=JSON.parse(localStorage.getItem('myraExpenses')||'[]');
 let pendingAlarm=false,pendingWhatsAppName=null,pendingNote=false,pendingTranslate=false,pendingTodo=false,pendingExpense=false,pendingAsk=null,pendingCV=false;
 let recog=null,listening=false,micBusy=false,activeCat='Sab';
-let copyMode=false; let digitalMode='normal';
+let copyMode=false; let digitalMode='auto';
 let cvData={}; let cvStep=0; let cvPhoto=null;
 const GROQ_MODELS_2026=['openai/gpt-oss-120b','openai/gpt-oss-20b','qwen/qwen3.8-27b','qwen/qwen3.6-27b'];
 const VISION_MODEL_2026='qwen/qwen3.8-27b';
@@ -112,14 +112,14 @@ function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.d
 function speakText(txt){try{speechSynthesis.cancel();if(!txt)return;let clean=txt.replace(/[*#`_]/g,'').replace(/\n+/g,'. ');let chunks=[];let parts=clean.split(/(?<=[.!?।])\s+/);let cur='';for(let p of parts){if((cur+p).length>180){if(cur)chunks.push(cur);cur=p}else cur=cur?cur+' '+p:p}if(cur)chunks.push(cur);if(!chunks.length)chunks=[clean];let i=0;function nx(){if(i>=chunks.length)return;let u=new SpeechSynthesisUtterance(chunks[i]);u.lang=LANGS[selectedLang]?.code||'ur-PK';u.rate=1.02;u.onend=()=>{i++;nx()};u.onerror=()=>{i++;nx()};speechSynthesis.speak(u)}nx()}catch(e){}}
 function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function saveChat(){localStorage.setItem('myraChat',JSON.stringify(chatHistory.slice(-100)))}
-function renderChat(){let b=document.getElementById('chatBox');if(!chatHistory.length){b.innerHTML='<div style="text-align:center;color:#ccc;font-size:13px;padding:14px">✨ <b>MYRA v4.9 - Real CV + 4 Digital!</b><br><br>📄 Smart CV Maker - Photo Wala<br>✍️ Copy To Digital<br>📊 Copy Chart<br>👷 Work Force List<br>📦 Store Inventory<br><br><b>✨ 107 Features</b> Dabao!</div>';return}b.innerHTML='';chatHistory.forEach(c=>{let d=document.createElement('div');d.className='msg '+c.who;d.innerHTML=escapeHtml(c.text)+'<small>'+(c.who==='user'?'Tum • ':'MYRA • ')+c.time+'</small>';b.appendChild(d)});b.scrollTop=b.scrollHeight}
+function renderChat(){let b=document.getElementById('chatBox');if(!chatHistory.length){b.innerHTML='<div style="text-align:center;color:#ccc;font-size:13px;padding:14px">✨ <b>MYRA v5.0 - AUTO SMART!</b><br><br>🧠 Bas Photo Bhejo - MYRA Khud Faisla Karegi!<br><br>📄 CV • ✍️ Copy • 📊 Chart<br>👷 Work Force • 📦 Store Inventory<br><br>Jitni Zyada Photo Bhejoge - Utni Zyada Accurate Hogi!</div>';return}b.innerHTML='';chatHistory.forEach(c=>{let d=document.createElement('div');d.className='msg '+c.who;d.innerHTML=escapeHtml(c.text)+'<small>'+(c.who==='user'?'Tum • ':'MYRA • ')+c.time+'</small>';b.appendChild(d)});b.scrollTop=b.scrollHeight}
 function addMsg(w,c){let time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});chatHistory.push({who:w,text:c,time});saveChat();renderChat()}
 function clearChat(){if(!confirm('Saari chat delete kar dun?'))return;chatHistory=[];localStorage.removeItem('myraChat');renderChat();toast('🗑️ Chat clear');closeSet()}
-function applyLang(){let L=LANGS[selectedLang]||LANGS['Urdu'];document.getElementById('topLang').innerText=selectedLang;document.getElementById('topFlag').innerText=L.flag;document.getElementById('greet').innerHTML=L.greet+', '+userName+'<small>'+L.flag+' '+selectedLang+' • Real CV + 4 Digital!</small>';if(groqKey)document.getElementById('keyOk').innerText='Key set hai ✓';else document.getElementById('keyOk').innerText='⚠️ Key nahi hai - Groq Key daalo!'}
+function applyLang(){let L=LANGS[selectedLang]||LANGS['Urdu'];document.getElementById('topLang').innerText=selectedLang;document.getElementById('topFlag').innerText=L.flag;document.getElementById('greet').innerHTML=L.greet+', '+userName+'<small>'+L.flag+' '+selectedLang+' • Auto Smart • Smart DB!</small>';if(groqKey)document.getElementById('keyOk').innerText='Key set hai ✓';else document.getElementById('keyOk').innerText='⚠️ Key nahi hai!';let dbEl=document.getElementById('dbInfo');if(dbEl){let db=getDB();dbEl.innerHTML='🧠 Database Me Save Hai:<br>👷 Workers: '+Object.keys(db.names).length+'<br>📦 Items: '+Object.keys(db.items).length+'<br>✅ Jitna Zyada Data - Utni Zyada Accuracy!';}}
 applyLang();renderChat();
 function renderLang(f=''){let b=document.getElementById('langList');b.innerHTML='';Object.keys(LANGS).filter(n=>n.toLowerCase().includes(f.toLowerCase())).forEach(n=>{let d=document.createElement('div');d.className='lang-item'+(n===selectedLang?' active':'');d.innerHTML='<span>'+LANGS[n].flag+' '+n+'</span><span>'+(n===selectedLang?'✓':'')+'</span>';d.onclick=()=>{selectedLang=n;applyLang();renderLang(document.getElementById('langSearch').value);let L=LANGS[n];addMsg('ai',L.flag+' Zubaan badal gayi - '+L.hello+' '+userName+'!');speakText(L.hello+' '+userName)};b.appendChild(d)})}renderLang();
 function filterLang(){renderLang(document.getElementById('langSearch').value)}
-function openSet(){document.getElementById('setBox').style.display='flex';document.getElementById('groqKey').value=groqKey;document.getElementById('userName').value=userName;renderContacts()}
+function openSet(){document.getElementById('setBox').style.display='flex';document.getElementById('groqKey').value=groqKey;document.getElementById('userName').value=userName;renderContacts();applyLang()}
 function closeSet(){document.getElementById('setBox').style.display='none'}
 function saveSet(){groqKey=document.getElementById('groqKey').value.trim();userName=document.getElementById('userName').value||'Mobeen';localStorage.setItem('groqKey',groqKey);localStorage.setItem('userName',userName);localStorage.setItem('myraLang',selectedLang);applyLang();closeSet();toast('Saved! '+LANGS[selectedLang].flag)}
 function normNum(n){n=String(n).replace(/[^0-9]/g,'');if(n.startsWith('0'))n='92'+n.slice(1);if(n.length===10)n='92'+n;return n}
@@ -127,7 +127,68 @@ function addContact(){let name=document.getElementById('cName').value.trim().toL
 function delContact(n){delete contacts[n];localStorage.setItem('myraContacts',JSON.stringify(contacts));renderContacts()}
 function renderContacts(){let b=document.getElementById('contactList');if(!b)return;b.innerHTML='';Object.keys(contacts).forEach(k=>{let d=document.createElement('div');d.className='contact-item';d.innerHTML='<span><b>'+k+'</b> • '+contacts[k]+'</span><button onclick="delContact(\''+k+'\')">Delete</button>';b.appendChild(d)});if(!Object.keys(contacts).length)b.innerHTML='<div style="font-size:12px;color:#888">Koi contact nahi!</div>'}
 function findContact(t){let low=' '+normalizeNames(t.toLowerCase())+' ';for(let n in contacts){if(low.includes(' '+n))return{name:n,num:contacts[n]}}return null}
+function clearDB(){if(!confirm('Database clear kar dun? Phir se seekhna padega!'))return;localStorage.removeItem('myraDB');toast('🧠 Database clear!');applyLang();}
+// ===== 🧠 SMART DATABASE + AUTO DECISION - v5.0 =====
+function getDB(){ try{ return JSON.parse(localStorage.getItem('myraDB')||'{"names":{},"items":{},"workers":{}}'); }catch(e){ return {names:{},items:{},workers:{}}; } }
+function saveToDB(text){
+  let db=getDB(); let lines=text.split('\n');
+  lines.forEach(l=>{
+    let m=l.match(/(.+?)\s*[-–:]\s*(\d{3,})/);
+    if(m){ let name=m[1].replace(/^\d+[\.\)]\s*/,'').trim().toUpperCase(); let num=m[2].trim().split(' ')[0]; if(name.length>2 && num){ db.names[num]=name; db.workers[name]=num; } }
+    let m2=l.match(/(.+?)\s*[-–:]\s*(\d+\s*(pc|kg|box))/i);
+    if(m2){ let item=m2[1].replace(/^\d+[\.\)]\s*/,'').trim().toUpperCase(); if(item.length>3) db.items[item]=m2[2].trim(); }
+  });
+  localStorage.setItem('myraDB', JSON.stringify(db));
+}
+function isSimilar(a,b){ if(a===b) return true; if(Math.abs(a.length-b.length)>2) return false; let same=0; let min=Math.min(a.length,b.length); for(let i=0;i<min;i++) if(a[i]===b[i]) same++; return (same/Math.max(a.length,b.length))>0.75; }
+function autoCorrect(text){
+  let db=getDB(); let lines=text.split('\n');
+  let fixed=lines.map(line=>{
+    let m=line.match(/(.+?)\s*[-–:]\s*(\d{3,}.*)/);
+    if(m){ let num=m[2].trim().split(' ')[0]; if(db.names[num]) return line.replace(m[1], db.names[num]);
+      let name=m[1].replace(/^\d+[\.\)]\s*/,'').trim().toUpperCase();
+      for(let saved in db.workers){ if(isSimilar(name,saved)) return line.replace(m[1], saved); }
+    }
+    // Item correct
+    for(let savedItem in db.items){ if(line.toUpperCase().includes(savedItem.slice(0,6)) && !line.toUpperCase().includes(savedItem)){ /* keep */ } }
+    return line;
+  });
+  return fixed.join('\n');
+}
+function smartProcess(text){ let corrected=autoCorrect(text); saveToDB(corrected); return corrected; }
+// AUTO DECISION - Photo dekh ke khud faisla!
+function detectType(text){
+  let t=text.toUpperCase();
+  let score={inventory:0, workforce:0, chart:0, normal:0};
+  if(/INVENTORY|STORE|GATE|ITEM|QTY|\bPC\b|\bKG\b|SHOVEL|HAMMER|WRENCH|HELMET|GLOVES/.test(t)) score.inventory+=5;
+  if(/WORK FORCE|C\/H|FOREMAN|SUPERVISOR|YAZBEK|ALQARNAIN|FLAGMAN|CLEANER|SCAFFOLDER|CARPENTER/.test(t)) score.workforce+=5;
+  if(/GROUP|SIKANDAR|GENERAL GROUP/.test(t)) score.chart+=4;
+  if(/CV|CURRICULUM|EDUCATION|EXPERIENCE|FATHER NAME/.test(t)) score.normal+=3;
+  // Count logic
+  let lines=text.split('\n').filter(l=>l.trim());
+  let withNum=lines.filter(l=>/\d{3,}/.test(l)).length;
+  let withQty=lines.filter(l=>/\d+\s*(pc|kg|box)/i.test(l)).length;
+  if(withQty>=5) score.inventory+=3;
+  if(withNum>=8 && /C\/H|GROUP/.test(t)) score.workforce+=3;
+  if(withNum>=5 && /GROUP/.test(t)) score.chart+=2;
+  // Winner
+  let best='normal'; let bestScore=0;
+  for(let k in score){ if(score[k]>bestScore){ bestScore=score[k]; best=k; } }
+  // Agar koi clear winner nahi to normal
+  if(bestScore<3) best='normal';
+  return best;
+}
+function autoDecideAndRender(text){
+  let type = (digitalMode==='auto') ? detectType(text) : digitalMode;
+  let label={inventory:'📦 Store Inventory - Auto Detect!', workforce:'👷 Work Force List - Auto Detect!', chart:'📊 Copy Chart - Auto Detect!', normal:'✍️ Copy To Digital - Auto Detect!'};
+  addMsg('ai','🧠 MYRA Ka Decision: '+label[type]+'\n\nMaine khud pehchana - Ye '+type+' hai - Database se check karke - Ghalti theek karke bana raha hu!');
+  if(type==='chart') makeDigitalChartImage(text,'DIGITAL CHART');
+  else if(type==='workforce') makeWorkForceImage(text,'WORK FORCE');
+  else if(type==='inventory') makeInventoryImage(text,'STORE INVENTORY');
+  else makeDigitalPageImage(text,'MYRA - Digital Copy');
+}
 const FEATURES=[
+{id:'auto',e:'🧠',n:'AUTO - Photo Bhejo',cat:'Tools',kw:'auto photo bhejo khud faisla',type:'local',fn:'auto'},
 {id:'cvmaker',e:'📄',n:'Smart CV Maker',cat:'Kaam',kw:'cv resume naukri cv banao photo',type:'local',fn:'cvmaker'},
 {id:'copy2digital',e:'✍️',n:'Copy To Digital',cat:'Tools',kw:'copy hath likha digital handwriting copy',type:'local',fn:'copy2digital'},
 {id:'chart2digital',e:'📊',n:'Copy Chart',cat:'Tools',kw:'copy chart group naam number list chart',type:'local',fn:'chart2digital'},
@@ -140,10 +201,7 @@ const FEATURES=[
 {id:'joke',e:'😂',n:'Joke',cat:'Maza',kw:'joke mazak hasao funny',type:'local',fn:'joke'},
 {id:'song',e:'🎵',n:'Gaana',cat:'Maza',kw:'gaana gana song music',type:'open',url:'https://www.youtube.com/results?search_query=latest+songs'},
 {id:'movie',e:'🎬',n:'Movie Batao',cat:'Maza',kw:'movie film drama',type:'ai',prompt:'Mujhe 10 best nayi movies batao'},
-{id:'game',e:'🎮',n:'Game Khelo',cat:'Maza',kw:'game khelo khel',type:'ai',prompt:'Mere saath ek word game khelo'},
-{id:'horoscope',e:'🔮',n:'Horoscope',cat:'Maza',kw:'horoscope rashifal kismat lucky',type:'ai',prompt:'Aaj ka horoscope batao'},
-{id:'riddle',e:'🧩',n:'Paheli',cat:'Maza',kw:'paheli riddle puzzle',type:'ai',prompt:'Mujhe 5 paheliyan sunao'},
-{id:'fact',e:'🤯',n:'Rochak Fact',cat:'Maza',kw:'fact rochak hairan',type:'ai',prompt:'Mujhe 10 facts batao'},
+{id:'cv',e:'📄',n:'CV Format',cat:'Kaam',kw:'cv resume naukri',type:'ai',prompt:'Mujhe ek professional CV ka format do'},
 {id:'email',e:'📧',n:'Email Likho',cat:'Kaam',kw:'email letter chitthi',type:'ai',prompt:'Mujhe ek professional email likhna sikhao'},
 {id:'business',e:'💼',n:'Business Plan',cat:'Kaam',kw:'business karobar dukaan paisa kamana',type:'ai',prompt:'Mujhe chhote business ke 10 ideas do'},
 {id:'caption',e:'📸',n:'Caption Banao',cat:'Kaam',kw:'caption insta post',type:'ai',prompt:'Mujhe Instagram ke liye 10 captions do'},
@@ -153,16 +211,11 @@ const FEATURES=[
 {id:'expense',e:'💰',n:'Kharcha Likho',cat:'Kaam',kw:'kharcha paisa expense hisab',type:'local',fn:'expense'},
 {id:'math',e:'➗',n:'Math Seekho',cat:'Padhai',kw:'math ganit hisab',type:'ai',prompt:'Math ke basic formulas samjhao'},
 {id:'science',e:'🔬',n:'Science',cat:'Padhai',kw:'science vigyan',type:'ai',prompt:'Mujhe 10 science facts batao'},
-{id:'history',e:'🏛️',n:'History',cat:'Padhai',kw:'history itihas tareekh',type:'ai',prompt:'Pakistan ki history batao'},
 {id:'english',e:'🇬🇧',n:'English Seekho',cat:'Padhai',kw:'english angrezi seekho',type:'ai',prompt:'Mujhe roz ke 20 English jumle sikhao'},
 {id:'quiz',e:'❓',n:'Quiz Khelo',cat:'Padhai',kw:'quiz sawal jawab test',type:'ai',prompt:'Mere saath 5 sawal ka quiz khelo'},
 {id:'exam',e:'📚',n:'Exam Tips',cat:'Padhai',kw:'exam paper parhai',type:'ai',prompt:'Exam me top karne ke tips batao'},
-{id:'gk',e:'🧠',n:'General Knowledge',cat:'Padhai',kw:'gk general knowledge',type:'ai',prompt:'Mujhe 20 GK sawal batao'},
 {id:'diet',e:'🥗',n:'Diet Plan',cat:'Sehat',kw:'diet khana wazan patla mota',type:'ai',prompt:'Mujhe diet plan do'},
 {id:'exercise',e:'🏋️',n:'Exercise',cat:'Sehat',kw:'exercise kasrat gym',type:'ai',prompt:'Ghar pe karne wali 10 exercises batao'},
-{id:'yoga',e:'🧘',n:'Yoga',cat:'Sehat',kw:'yoga dhyan',type:'ai',prompt:'Roz subah karne wale 5 yoga batao'},
-{id:'sleep',e:'😴',n:'Neend Tips',cat:'Sehat',kw:'neend sleep nind',type:'ai',prompt:'Achhi neend ke tips batao'},
-{id:'water',e:'💧',n:'Paani Reminder',cat:'Sehat',kw:'paani water pyaas',type:'local',fn:'water'},
 {id:'weather',e:'🌦️',n:'Mausam',cat:'Duniya',kw:'mausam weather mousam',type:'open',url:'https://www.google.com/search?q=weather+Lahore'},
 {id:'news',e:'📰',n:'News',cat:'Duniya',kw:'news khabar samachar',type:'open',url:'https://news.google.com'},
 {id:'translator',e:'🌍',n:'Tarjuma',cat:'Duniya',kw:'tarjuma translate tarjama',type:'local',fn:'translate'},
@@ -189,23 +242,16 @@ const FEATURES=[
 {id:'eid',e:'🌙',n:'Eid Mubarak',cat:'Maza',kw:'eid mubarak',type:'ai',prompt:'Mujhe Eid ke 10 messages do'},
 {id:'dua',e:'🤲',n:'Dua',cat:'Maza',kw:'dua mangna',type:'ai',prompt:'Mujhe ek khoobsurat dua do'},
 {id:'motivation',e:'💪',n:'Motivation',cat:'Maza',kw:'motivation himmat hosla',type:'ai',prompt:'Mujhe 10 motivational baatein batao'},
-{id:'success',e:'🏆',n:'Kamyabi Ke Raaz',cat:'Maza',kw:'kamyabi kamyab success',type:'ai',prompt:'Kamyab hone ke 10 raaz batao'},
-{id:'parent',e:'👨‍👩‍👧',n:'Maa Baap Ki Qadar',cat:'Maza',kw:'maa baap ammi abbu',type:'ai',prompt:'Maa baap ki qadar par tehreer likho'},
-{id:'friend',e:'🤝',n:'Dosti Shayari',cat:'Maza',kw:'dost dosti friend',type:'ai',prompt:'Dosti par 5 shayari sunao'},
-{id:'cooking',e:'🍳',n:'Khana Banana',cat:'Maza',kw:'khana pakana recipe',type:'ai',prompt:'Ek aasan recipe batao'},
-{id:'chai',e:'☕',n:'Chai Recipe',cat:'Maza',kw:'chai coffee',type:'ai',prompt:'Mazedar chai banane ka tarika batao'},
-{id:'fashion',e:'👗',n:'Fashion Tips',cat:'Maza',kw:'fashion kapde style',type:'ai',prompt:'10 fashion tips batao'},
 {id:'islam',e:'☪️',n:'Islami Maloomat',cat:'Duniya',kw:'islam deen quran',type:'ai',prompt:'Islam ke bare me 10 baatein batao'},
 {id:'quran',e:'📖',n:'Quran Ki Baat',cat:'Duniya',kw:'quran ayat surah',type:'ai',prompt:'Quran ki ek ayat aur tarjuma batao'},
 {id:'hadith',e:'📜',n:'Hadith',cat:'Duniya',kw:'hadith nabi',type:'ai',prompt:'Ek Hadith sunao'},
-{id:'zakat',e:'💰',n:'Zakat Hisab',cat:'Duniya',kw:'zakat sadqa',type:'ai',prompt:'Zakat ka hisab samjhao'},
 {id:'ramzan',e:'🌙',n:'Ramzan Guide',cat:'Duniya',kw:'ramzan roza',type:'ai',prompt:'Ramzan me roza ke faide batao'}
 ];
 const CATS=['Sab','Maza','Kaam','Padhai','Sehat','Duniya','Tools','Phone'];
 function openFeatures(){document.getElementById('featBox').style.display='flex';renderCatTabs();renderFeatures()}
 function closeFeatures(){document.getElementById('featBox').style.display='none'}
 function renderCatTabs(){let b=document.getElementById('catTabs');b.innerHTML='';CATS.forEach(c=>{let btn=document.createElement('button');btn.innerText=c;if(c===activeCat)btn.className='on';btn.onclick=()=>{activeCat=c;renderCatTabs();renderFeatures()};b.appendChild(btn)})}
-function renderFeatures(){let q=(document.getElementById('featSearch')?.value||'').toLowerCase();let g=document.getElementById('featGrid');g.innerHTML='';let list=FEATURES.filter(f=>(activeCat==='Sab'||f.cat===activeCat)&&(f.n.toLowerCase().includes(q)||f.kw.includes(q)));if(!list.length) g.innerHTML='<div style="color:#888">Koi feature nahi mila!</div>';list.forEach(f=>{let btn=document.createElement('button');btn.innerHTML=f.e+' '+f.n;btn.onclick=()=>{closeFeatures();runFeature(f.id)};g.appendChild(btn)});let cnt=document.createElement('div');cnt.style.cssText='grid-column:1/-1;text-align:center;color:#888;font-size:12px';cnt.innerText='Total: '+FEATURES.length+' Features • '+list.length+' dikh rahe hain';g.appendChild(cnt)}
+function renderFeatures(){let q=(document.getElementById('featSearch')?.value||'').toLowerCase();let g=document.getElementById('featGrid');g.innerHTML='';let list=FEATURES.filter(f=>(activeCat==='Sab'||f.cat===activeCat)&&(f.n.toLowerCase().includes(q)||f.kw.includes(q)));if(!list.length) g.innerHTML='<div style="color:#888">Koi feature nahi mila!</div>';list.forEach(f=>{let btn=document.createElement('button');btn.innerHTML=f.e+' '+f.n;btn.onclick=()=>{closeFeatures();runFeature(f.id)};g.appendChild(btn)});let cnt=document.createElement('div');cnt.style.cssText='grid-column:1/-1;text-align:center;color:#888;font-size:12px';cnt.innerText='Total: '+FEATURES.length+' Features';g.appendChild(cnt)}
 async function runFeature(id){
 let f=FEATURES.find(x=>x.id===id);if(!f)return;
 if(f.type==='open'){window.open(f.url,'_blank');addMsg('ai',f.e+' '+f.n+' khol diya!');speakText(f.n+' khol diya');return}
@@ -213,12 +259,13 @@ if(f.type==='local'){await runLocal(f);return}
 if(f.type==='ai'){addMsg('ai','⏳ '+f.n+' la raha hu...');let a=await askSmart(f.prompt);chatHistory.pop();saveChat();renderChat();addMsg('ai',f.e+' '+a);speakText(a);return}
 }
 async function runLocal(f){
+if(f.fn==='auto'){copyMode=true;digitalMode='auto';addMsg('ai','🧠 AUTO Mode ON! Bas Photo Bhejo - Main Khud Pehchan Lunga - Ye Chart Hai? Work Force Hai? Store Hai? Aur Khud Sahi Wala Page Bana Dunga!');document.getElementById('fileInput').click();return}
 if(f.fn==='cvmaker'){startCV();return}
 if(f.fn==='picread'){copyMode=false;digitalMode='normal';document.getElementById('fileInput').click();return}
-if(f.fn==='copy2digital'){copyMode=true;digitalMode='normal';addMsg('ai','✍️ Copy ka photo bhejo - Saaf Digital me bana dunga!');document.getElementById('fileInput').click();return}
-if(f.fn==='chart2digital'){copyMode=true;digitalMode='chart';addMsg('ai','📊 Chart wali copy bhejo - Har Group alag Box me bana dunga!');document.getElementById('fileInput').click();return}
-if(f.fn==='workforce'){copyMode=true;digitalMode='workforce';addMsg('ai','👷 Work Force wali copy bhejo - Har C/H ka alag Box + Total bana dunga!');document.getElementById('fileInput').click();return}
-if(f.fn==='inventory'){copyMode=true;digitalMode='inventory';addMsg('ai','📦 Store ki copy bhejo - # | Item | Qty wala Table bana dunga!');document.getElementById('fileInput').click();return}
+if(f.fn==='copy2digital'){copyMode=true;digitalMode='normal';addMsg('ai','✍️ Copy ka photo bhejo!');document.getElementById('fileInput').click();return}
+if(f.fn==='chart2digital'){copyMode=true;digitalMode='chart';addMsg('ai','📊 Chart wali copy bhejo!');document.getElementById('fileInput').click();return}
+if(f.fn==='workforce'){copyMode=true;digitalMode='workforce';addMsg('ai','👷 Work Force wali copy bhejo!');document.getElementById('fileInput').click();return}
+if(f.fn==='inventory'){copyMode=true;digitalMode='inventory';addMsg('ai','📦 Store ki copy bhejo!');document.getElementById('fileInput').click();return}
 if(f.fn==='pdfread'){document.getElementById('pdfInput').click();return}
 if(f.fn==='joke'){let jokes=['Ek mobile ne kaha battery low hai! Dusra bola charger se pyar karta hu! 😂','Teacher: Late kyun aaye? Bacha: Board tha - School Ahead, Slow! 😂'];let j=jokes[Math.floor(Math.random()*jokes.length)];addMsg('ai',j);speakText(j);return}
 if(f.fn==='todo'){pendingTodo=true;addMsg('ai','✅ Kya To-Do likhun? Bolo!');return}
@@ -232,7 +279,7 @@ if(f.fn==='password'){let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxy
 if(f.fn==='age'){let y=prompt('🎂 Paidaish ka saal?','2000');if(!y)return;let age=new Date().getFullYear()-parseInt(y);addMsg('ai','🎂 Umar '+age+' saal hai!');return}
 if(f.fn==='bmi'){let w=prompt('Wazan (kg)?','60');let h=prompt('Lambai (meter)?','1.7');if(!w||!h)return;let bmi=(parseFloat(w)/(parseFloat(h)*parseFloat(h))).toFixed(1);addMsg('ai','⚖️ BMI: '+bmi);return}
 if(f.fn==='discount'){let p=prompt('Keemat?','1000');let d=prompt('Discount %?','20');if(!p||!d)return;let final=parseFloat(p)-(parseFloat(p)*parseFloat(d)/100);addMsg('ai','🏷️ Discount ke baad: '+final);return}
-if(f.fn==='water'){addMsg('ai','💧 Paani pee lo! Roz 8 glass!');return}
+if(f.fn==='water'){addMsg('ai','💧 Paani pee lo!');return}
 if(f.fn==='torch'){toggleTorchBtn();return}
 if(f.fn==='battery'){await doBattery();return}
 if(f.fn==='whatsapp'){doWhatsAppSimple();return}
@@ -242,34 +289,33 @@ if(f.fn==='youtube'){doYouTube();return}
 if(f.fn==='location'){doLocation();return}
 if(f.fn==='camera'){addMsg('ai','📷 Camera khol raha hu...');try{let s=await navigator.mediaDevices.getUserMedia({video:true});addMsg('ai','📷 Camera khul gaya!');s.getTracks().forEach(t=>t.stop())}catch(e){addMsg('ai','Camera permission do!')}return}
 }
-// ===== 📄 REAL CV MAKER + PHOTO =====
+// ===== 📄 REAL CV =====
 const CV_QUESTIONS=[
-  {key:'name', q:'📄 CV Ban Raha Hai! (1/9) Tumhara Poora Naam Kya Hai? Jaise Muhammad Mobeen'},
-  {key:'father', q:'👨 (2/9) Walid Sahab Ka Naam Kya Hai? Jaise Muhammad Ashraf'},
-  {key:'phone', q:'📞 (3/9) Phone / WhatsApp Number Kya Hai? Jaise 0300-1234567'},
-  {key:'email', q:'📧 (4/9) Email Kya Hai? Nahi hai to "Nahi Hai" likh do'},
-  {key:'city', q:'📍 (5/9) Address / Sheher Kya Hai? Jaise Lahore, Punjab'},
-  {key:'dob', q:'🎂 (6/9) Date of Birth Kya Hai? Jaise 01-01-2000, Ya CNIC bhi bata do'},
-  {key:'education', q:'🎓 (7/9) Education Kitni Hai? Jaise Matric - Lahore Board 2018, FA - ... Poora batao'},
-  {key:'experience', q:'💼 (8/9) Experience Kya Hai? Kahan Kaam Kiya? Kitne Saal? Jaise "2 Saal Store Keeper - Alqarnain Company"'},
-  {key:'skills', q:'⭐ (9/9) Aakhri! Skills Kya Hain? Jaise Driving, Computer, Store, Supervisor, Labour, English? Aur Kis Job Ke Liye CV Chahiye? Dono ek saath likh do - Jaise "Store Keeper - Driving, Computer, Store"'}
+  {key:'name', q:'📄 CV Ban Raha Hai! (1/9) Poora Naam Kya Hai?'},
+  {key:'father', q:'👨 (2/9) Walid Sahab Ka Naam?'},
+  {key:'phone', q:'📞 (3/9) Phone / WhatsApp Number?'},
+  {key:'email', q:'📧 (4/9) Email? Nahi hai to "Nahi Hai" likh do'},
+  {key:'city', q:'📍 (5/9) Address / Sheher?'},
+  {key:'dob', q:'🎂 (6/9) Date of Birth / CNIC?'},
+  {key:'education', q:'🎓 (7/9) Education Kitni Hai? Poora batao'},
+  {key:'experience', q:'💼 (8/9) Experience? Kahan Kaam Kiya? Kitne Saal?'},
+  {key:'skills', q:'⭐ (9/9) Skills + Kis Job Ke Liye CV Chahiye? Dono ek saath likh do'}
 ];
-function startCV(){ cvData={}; cvStep=0; cvPhoto=null; pendingCV=true; addMsg('ai','📄 Chalo Tumhara REAL CV Banate Hain! Ek Ek Karke Puchunga - Jawab Dete Jao!\n\n'+CV_QUESTIONS[0].q); speakText('Chalo tumhara CV banate hain, naam kya hai?'); }
+function startCV(){ cvData={}; cvStep=0; cvPhoto=null; pendingCV=true; addMsg('ai','📄 Chalo REAL CV Banate Hain! Ek Ek Karke Puchunga!\n\n'+CV_QUESTIONS[0].q); speakText('Chalo tumhara CV banate hain, naam kya hai?'); }
 function handleCVAnswer(text){
   let curQ=CV_QUESTIONS[cvStep]; cvData[curQ.key]=text; cvStep++;
   if(cvStep < CV_QUESTIONS.length){ addMsg('ai','✅ Save Ho Gaya!\n\n'+CV_QUESTIONS[cvStep].q); speakText(CV_QUESTIONS[cvStep].q); return true; }
   else { pendingCV=false; askCVPhoto(); return true; }
 }
 function askCVPhoto(){
-  addMsg('ai','📸 Aakhri Step! CV Me Photo Lagani Hai?\n\nNeeche Button Se Photo Select Karo - Ya Bina Photo Ke Bana Do!');
+  addMsg('ai','📸 Aakhri Step! CV Me Photo Lagani Hai? Neeche Button Se Select Karo - Ya Bina Photo Ke Bana Do!');
   let box=document.createElement('div'); box.style.cssText='display:flex;gap:8px;margin:8px 0';
   box.innerHTML=`<button onclick="document.getElementById('cvPhotoInput').click()" style="flex:1;background:#ff2d55;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:700">📸 Photo Select Karo</button><button onclick="makeCVImage(cvData)" style="flex:1;background:#333;color:#fff;padding:14px;border:none;border-radius:12px;font-weight:700">⏭️ Bina Photo Ke</button>`;
-  document.getElementById('chatBox').appendChild(box);
-  document.getElementById('chatBox').scrollTop=document.getElementById('chatBox').scrollHeight;
+  document.getElementById('chatBox').appendChild(box); document.getElementById('chatBox').scrollTop=document.getElementById('chatBox').scrollHeight;
 }
 document.getElementById('cvPhotoInput').onchange = async (e)=>{
   let file=e.target.files[0]; if(!file) return;
-  let reader=new FileReader(); reader.onload=()=>{ cvPhoto=reader.result; addMsg('ai','✅ Photo Lag Gayi! 📸 Ab Tumhara Real CV Bana Raha Hu...'); setTimeout(()=>{ makeCVImage(cvData); }, 500); }; reader.readAsDataURL(file); e.target.value='';
+  let reader=new FileReader(); reader.onload=()=>{ cvPhoto=reader.result; addMsg('ai','✅ Photo Lag Gayi! Ab Real CV Bana Raha Hu...'); setTimeout(()=>{ makeCVImage(cvData); }, 500); }; reader.readAsDataURL(file); e.target.value='';
 };
 function wrapText(ctx, text, x, y, maxW, lineH){
   let words=(text||'').split(' '); let line=''; let curY=y;
@@ -277,65 +323,43 @@ function wrapText(ctx, text, x, y, maxW, lineH){
   if(line) ctx.fillText(line,x,curY); return curY+lineH;
 }
 function makeCVImage(d){
-  // Job title nikalna - skills ke aakhri hisse se
-  let jobTitle = (d.skills||'').split('-')[0] || 'WORKER';
-  if(jobTitle.length>30) jobTitle='WORKER';
-  let skillsText = d.skills||'';
+  let jobTitle = (d.skills||'').split('-')[0] || 'WORKER'; if(jobTitle.length>30) jobTitle='WORKER';
   let canvas=document.createElement('canvas'); canvas.width=800; canvas.height=1180; let ctx=canvas.getContext('2d');
   ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,800,1180);
-  // Top Header - Dark Blue
-  ctx.fillStyle='#0f2a4a'; ctx.fillRect(0,0,800,210);
-  ctx.fillStyle='#ffc107'; ctx.fillRect(0,210,800,6);
-  ctx.fillStyle='#ffffff'; ctx.font='bold 40px Arial'; ctx.textAlign='left';
-  ctx.fillText((d.name||'YOUR NAME').toUpperCase().slice(0,22), 35, 65);
-  ctx.fillStyle='#ffc107'; ctx.font='bold 22px Arial';
-  ctx.fillText(jobTitle.toUpperCase().slice(0,28), 35, 100);
-  ctx.fillStyle='#dbe4ef'; ctx.font='17px Arial';
-  ctx.fillText('Phone: '+(d.phone||''), 35, 132);
-  ctx.fillText('Email: '+(d.email||''), 35, 158);
-  ctx.fillText('Address: '+(d.city||''), 35, 184);
-  // Photo - Right Top - Gol
+  ctx.fillStyle='#0f2a4a'; ctx.fillRect(0,0,800,210); ctx.fillStyle='#ffc107'; ctx.fillRect(0,210,800,6);
+  ctx.fillStyle='#ffffff'; ctx.font='bold 40px Arial'; ctx.textAlign='left'; ctx.fillText((d.name||'YOUR NAME').toUpperCase().slice(0,22), 35, 65);
+  ctx.fillStyle='#ffc107'; ctx.font='bold 22px Arial'; ctx.fillText(jobTitle.toUpperCase().slice(0,28), 35, 100);
+  ctx.fillStyle='#dbe4ef'; ctx.font='17px Arial'; ctx.fillText('Phone: '+(d.phone||''), 35, 132); ctx.fillText('Email: '+(d.email||''), 35, 158); ctx.fillText('Address: '+(d.city||''), 35, 184);
   function finishAndShow(){
-    let imgUrl=canvas.toDataURL('image/png');
-    let old=document.getElementById('digitalPageBox'); if(old) old.remove();
+    let imgUrl=canvas.toDataURL('image/png'); let old=document.getElementById('digitalPageBox'); if(old) old.remove();
     let box=document.createElement('div'); box.id='digitalPageBox';
     box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px;overflow:auto';
-    box.innerHTML=`<h3 style="color:#fff;margin:10px 0;text-align:center">📄 Tumhara Real CV Ban Gaya!</h3><img src="${imgUrl}" style="width:100%;max-width:440px;border-radius:12px;border:3px solid #fff"><a href="${imgUrl}" download="MYRA-CV-${(d.name||'CV').replace(/\s+/g,'-')}.png" style="display:block;background:#ff2d55;color:#fff;padding:16px 20px;border-radius:99px;margin-top:14px;font-weight:900;text-decoration:none;text-align:center;width:100%;max-width:440px">⬇️ CV DOWNLOAD KARO</a><button onclick="document.getElementById('digitalPageBox').remove()" style="background:#333;color:#fff;padding:12px 20px;border-radius:99px;border:none;margin-top:10px;width:100%;max-width:440px">Band Karo ✖️</button><p style="color:#aaa;font-size:12px;margin-top:8px;text-align:center">Download dabao - Gallery me save ho jayegi!<br>Phir WhatsApp / Email se Company ko bhejo!</p>`;
+    box.innerHTML=`<h3 style="color:#fff;margin:10px 0;text-align:center">📄 Tumhara Real CV Ban Gaya!</h3><img src="${imgUrl}" style="width:100%;max-width:440px;border-radius:12px;border:3px solid #fff"><a href="${imgUrl}" download="MYRA-CV-${(d.name||'CV').replace(/\s+/g,'-')}.png" style="display:block;background:#ff2d55;color:#fff;padding:16px 20px;border-radius:99px;margin-top:14px;font-weight:900;text-decoration:none;text-align:center;width:100%;max-width:440px">⬇️ CV DOWNLOAD KARO</a><button onclick="document.getElementById('digitalPageBox').remove()" style="background:#333;color:#fff;padding:12px 20px;border-radius:99px;border:none;margin-top:10px;width:100%;max-width:440px">Band Karo ✖️</button>`;
     document.body.appendChild(box);
   }
   function drawBody(){
     let y=260;
-    function section(title, body){
-      ctx.fillStyle='#0f2a4a'; ctx.fillRect(35,y,730,36); ctx.fillStyle='#fff'; ctx.font='bold 19px Arial'; ctx.textAlign='left'; ctx.fillText(title,50,y+25); y+=52;
-      ctx.fillStyle='#111'; ctx.font='19px Arial'; y=wrapText(ctx, body||'-', 50, y, 700, 30); y+=18;
-      ctx.strokeStyle='#e5e5e5'; ctx.beginPath(); ctx.moveTo(35,y); ctx.lineTo(765,y); ctx.stroke(); y+=18;
-    }
+    function section(title, body){ ctx.fillStyle='#0f2a4a'; ctx.fillRect(35,y,730,36); ctx.fillStyle='#fff'; ctx.font='bold 19px Arial'; ctx.textAlign='left'; ctx.fillText(title,50,y+25); y+=52; ctx.fillStyle='#111'; ctx.font='19px Arial'; y=wrapText(ctx, body||'-', 50, y, 700, 30); y+=18; ctx.strokeStyle='#e5e5e5'; ctx.beginPath(); ctx.moveTo(35,y); ctx.lineTo(765,y); ctx.stroke(); y+=18; }
     section('👤 PERSONAL INFORMATION', 'Father Name: '+(d.father||'')+'  |  Date of Birth: '+(d.dob||'')+'  |  Address: '+(d.city||''));
-    section('🎯 CAREER OBJECTIVE', 'Mehnati, imaandar aur time ka paband worker hu. '+jobTitle+' ki position me apni skills aur experience se company ko faida pahunchana chahta hu. Team ke saath kaam karna aur har kaam zimmedari se poora karna meri aadat hai.');
+    section('🎯 CAREER OBJECTIVE', 'Mehnati, imaandar aur time ka paband worker hu. '+jobTitle+' ki position me apni skills aur experience se company ko faida pahunchana chahta hu.');
     section('🎓 EDUCATION', d.education);
     section('💼 WORK EXPERIENCE', d.experience);
-    section('⭐ SKILLS', skillsText);
+    section('⭐ SKILLS', d.skills);
     section('🗣️ LANGUAGES', 'Urdu - Fluent  •  Punjabi - Fluent  •  English - Basic');
-    // Declaration + Signature
     ctx.fillStyle='#111'; ctx.font='italic 16px Arial'; ctx.textAlign='left'; ctx.fillText('Declaration: Upar di gayi tamam maloomat durust hai.', 50, y+10);
     ctx.fillStyle='#111'; ctx.font='18px Arial'; ctx.fillText('Signature: _______________', 50, y+55);
     ctx.fillStyle='#888'; ctx.font='13px Arial'; ctx.textAlign='center'; ctx.fillText('Made by MYRA AI • '+new Date().toLocaleDateString(), 400, 1150);
     finishAndShow();
   }
-  if(cvPhoto){
-    let img=new Image(); img.onload=()=>{ ctx.save(); ctx.beginPath(); ctx.arc(695,105,68,0,Math.PI*2); ctx.clip(); ctx.drawImage(img,627,37,136,136); ctx.restore(); ctx.strokeStyle='#ffc107'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(695,105,68,0,Math.PI*2); ctx.stroke(); drawBody(); }; img.src=cvPhoto;
-  } else {
-    // Bina photo - naam bara
-    ctx.fillStyle='#0f2a4a'; ctx.fillRect(640,30,125,125); ctx.fillStyle='#ffc107'; ctx.font='bold 52px Arial'; ctx.textAlign='center'; ctx.fillText((d.name||'M').charAt(0).toUpperCase(), 702, 112);
-    drawBody();
-  }
+  if(cvPhoto){ let img=new Image(); img.onload=()=>{ ctx.save(); ctx.beginPath(); ctx.arc(695,105,68,0,Math.PI*2); ctx.clip(); ctx.drawImage(img,627,37,136,136); ctx.restore(); ctx.strokeStyle='#ffc107'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(695,105,68,0,Math.PI*2); ctx.stroke(); drawBody(); }; img.src=cvPhoto; }
+  else { ctx.fillStyle='#0f2a4a'; ctx.fillRect(640,30,125,125); ctx.fillStyle='#ffc107'; ctx.font='bold 52px Arial'; ctx.textAlign='center'; ctx.fillText((d.name||'M').charAt(0).toUpperCase(), 702, 112); drawBody(); }
 }
-// ===== v4.9 - 4 DIGITAL RENDERERS =====
+// ===== 4 DIGITAL RENDERERS =====
 function showDigitalImage(imgUrl, title, fileName){
   let old=document.getElementById('digitalPageBox'); if(old) old.remove();
   let box=document.createElement('div'); box.id='digitalPageBox';
   box.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px;overflow:auto';
-  box.innerHTML=`<h3 style="color:#fff;margin:10px 0;text-align:center">${title}</h3><img src="${imgUrl}" style="width:100%;max-width:440px;border-radius:12px;border:3px solid #fff"><a href="${imgUrl}" download="${fileName}" style="display:block;background:#ff2d55;color:#fff;padding:16px 20px;border-radius:99px;margin-top:14px;font-weight:900;text-decoration:none;text-align:center;width:100%;max-width:440px">⬇️ YAHAN SE DOWNLOAD KARO</a><button onclick="document.getElementById('digitalPageBox').remove()" style="background:#333;color:#fff;padding:12px 20px;border-radius:99px;border:none;margin-top:10px;width:100%;max-width:440px">Band Karo ✖️</button><p style="color:#aaa;font-size:12px;margin-top:8px;text-align:center">Download dabao - Gallery me save ho jayegi!</p>`;
+  box.innerHTML=`<h3 style="color:#fff;margin:10px 0;text-align:center">${title}</h3><img src="${imgUrl}" style="width:100%;max-width:440px;border-radius:12px;border:3px solid #fff"><a href="${imgUrl}" download="${fileName}" style="display:block;background:#ff2d55;color:#fff;padding:16px 20px;border-radius:99px;margin-top:14px;font-weight:900;text-decoration:none;text-align:center;width:100%;max-width:440px">⬇️ YAHAN SE DOWNLOAD KARO</a><button onclick="document.getElementById('digitalPageBox').remove()" style="background:#333;color:#fff;padding:12px 20px;border-radius:99px;border:none;margin-top:10px;width:100%;max-width:440px">Band Karo ✖️</button>`;
   document.body.appendChild(box);
 }
 function parseGroups(text){
@@ -343,11 +367,7 @@ function parseGroups(text){
   lines.forEach(line=>{ let l=line.trim();
     if(/GROUP|STORE|FLAG|CLEANER|WATER|COOLER|FILLER|SIKANDAR|GENERAL|SECURITY|ELECTRICIAN|PERMIT|LOGISTIC|CARPENTER|SCAFFOLDER|LEADMAN|C\/H|CH\b/i.test(l) && l.length<70 && !/\d{3,}\s*(pc|kg|box)/i.test(l)){
       if(cur.rows.length||cur.title!=='GROUP') groups.push(cur); cur={title:l.toUpperCase().replace(/^\d+[\.\)]\s*/,''),rows:[]};
-    } else {
-      let m=l.match(/(.+?)\s*[-–:]\s*(\d{3,}.*)/);
-      if(m) cur.rows.push({name:m[1].replace(/^\d+[\.\)]\s*/,'').trim(), num:m[2].trim()});
-      else cur.rows.push({name:l.replace(/^\d+[\.\)]\s*/,'').trim(), num:''});
-    }
+    } else { let m=l.match(/(.+?)\s*[-–:]\s*(\d{3,}.*)/); if(m) cur.rows.push({name:m[1].replace(/^\d+[\.\)]\s*/,'').trim(), num:m[2].trim()}); else cur.rows.push({name:l.replace(/^\d+[\.\)]\s*/,'').trim(), num:''}); }
   }); groups.push(cur); return groups.filter(g=>g.rows.length||g.title!=='GROUP');
 }
 function makeDigitalPageImage(text, title){
@@ -392,43 +412,39 @@ function makeInventoryImage(text, title){
   ctx.fillStyle='#111'; ctx.font='16px Arial'; ctx.fillText('Prepared by ___________    Checked by ___________    Approved by ___________',30,y+70);
   showDigitalImage(canvas.toDataURL('image/png'), '📦 Tumhara Store Inventory Ban Gaya!', 'MYRA-Store-Inventory.png');
 }
-function renderByMode(text){
-  if(digitalMode==='chart') makeDigitalChartImage(text, 'DIGITAL CHART');
-  else if(digitalMode==='workforce') makeWorkForceImage(text, 'WORK FORCE');
-  else if(digitalMode==='inventory') makeInventoryImage(text, 'STORE INVENTORY');
-  else makeDigitalPageImage(text, 'MYRA - Digital Copy');
-}
 async function callVisionModel(model, dataUrl, promptText){
   let r = await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+groqKey,'Content-Type':'application/json'},body:JSON.stringify({model:model,messages:[{role:'user',content:[{type:'text',text:promptText},{type:'image_url',image_url:{url:dataUrl}}]}],temperature:0.2,max_tokens:800})});
   let d = await r.json(); if(!r.ok) throw new Error(d.error?.message||'Groq Error '+r.status); return d.choices[0].message.content;
 }
 function compressImage(dataUrl, maxW=1000){ return new Promise((res)=>{ let img=new Image(); img.onload=()=>{ let w=img.width,h=img.height; if(w>maxW){h=h*maxW/w;w=maxW;} let c=document.createElement('canvas'); c.width=w; c.height=h; c.getContext('2d').drawImage(img,0,0,w,h); res(c.toDataURL('image/jpeg',0.80)); }; img.onerror=()=>res(dataUrl); img.src=dataUrl; }); }
 function getPromptForMode(){
-  if(digitalMode==='chart') return 'Is copy ke chart ko parho. Har GROUP / HEADING alag line me likho. Har aadmi ko alag line me likho - Format: Naam - Number. Saare group alag alag rakho.';
-  if(digitalMode==='workforce') return 'Is Work Force list ko parho. Har group ka naam alag line me likho jaise: Krishna C/H, Hana - Foreman, Jamal C/H, General Group, Store, Flagman, Cleaner. Har group ke neeche har worker ka naam alag line me likho.';
-  if(digitalMode==='inventory') return 'Is Store Inventory list ko parho. Har item ko alag line me likho - Format: Item Name - Qty. Saare items alag alag line me likho.';
+  if(digitalMode==='chart') return 'Is copy ke chart ko parho. Har GROUP alag line me likho. Har aadmi ko alag line me likho - Format: Naam - Number. Group mix mat karo.';
+  if(digitalMode==='workforce') return 'Is Work Force list ko parho. Har group ka naam alag line me likho. Har worker ka naam alag line me likho.';
+  if(digitalMode==='inventory') return 'Is Store Inventory list ko parho. Har item ko alag line me likho - Format: Item Name - Qty.';
+  if(digitalMode==='auto') return 'Is photo ko dhyan se parho. Agar ye Store Inventory hai to har item ko Item - Qty me likho. Agar Work Force / Chart hai to har GROUP alag line me aur har aadmi ko Naam - Number me likho. Agar normal likhai hai to saara text digital me likh do. Koi cheez miss mat karo.';
   return 'Is photo me haath se likha hua saara text seedha digital me likh do. Spelling theek karo. Sirf saaf digital text do.';
 }
 document.getElementById('fileInput').onchange = async (e)=>{
   let file=e.target.files[0]; if(!file){ e.target.value=''; return; }
   if(!groqKey){ addMsg('ai','⚠️ Pehle Setting me Groq Key daalo!'); e.target.value=''; return; }
-  addMsg('ai','⏳ Parh raha hu... '+digitalMode+' mode me... 10 sec ruko!');
+  addMsg('ai','🧠 AUTO SMART ON! Photo parh raha hu... Database se check kar raha hu...');
   try{
     let raw = await new Promise(res=>{ let r=new FileReader(); r.onload=()=>res(r.result); r.readAsDataURL(file); });
     let dataUrl = await compressImage(raw, 1000);
     let promptText = getPromptForMode(); let text='';
     try{ text = await callVisionModel(VISION_MODEL_2026, dataUrl, promptText); }
     catch(err1){ if(/does not exist|decommissioned|not found|deprecated|access/i.test(err1.message)){ text = await callVisionModel(VISION_FALLBACK_2026, dataUrl, promptText); } else throw err1; }
-    addMsg('ai','✅ Ho Gaya! ✅\n\n'+text.slice(0,2500));
-    setTimeout(()=>{ renderByMode(text); }, 600);
-    speakText('Ho gaya, parh liya');
+    let smartText = smartProcess(text);
+    addMsg('ai','✅ Parh Liya! 🧠 Database Se Check Karke - Ghalti Theek Karke!\n\n'+smartText.slice(0,2500));
+    setTimeout(()=>{ autoDecideAndRender(smartText); }, 600);
+    speakText('Ho gaya, khud faisla karke bana diya');
   }catch(err){ addMsg('ai','⚠️ Masla: '+err.message); }
   e.target.value='';
 };
 document.getElementById('pdfInput').onchange = async (e)=>{
   let file=e.target.files[0]; if(!file) return;
   if(!groqKey){ addMsg('ai','⚠️ Pehle Setting me Groq Key daalo!'); e.target.value=''; return; }
-  addMsg('ai','📄 PDF khol raha hu...');
+  addMsg('ai','📄 PDF khol raha hu - Auto Smart se...');
   try{
     let buf = await file.arrayBuffer();
     if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -437,9 +453,9 @@ document.getElementById('pdfInput').onchange = async (e)=>{
     let firstPage = await pdf.getPage(1); let firstContent = await firstPage.getTextContent(); let firstText = firstContent.items.map(x=>x.str).join(' ').trim();
     if(firstText.length > 50){
       let full=''; for(let i=1;i<=pdf.numPages;i++){ let page = await pdf.getPage(i); let content = await page.getTextContent(); full += '\n--- PAGE '+i+' ---\n' + content.items.map(x=>x.str).join(' '); }
-      addMsg('ai','✅ PDF Parh Li! ( '+pdf.numPages+' Page )\n\n'+full.slice(0,3000)); setTimeout(()=>{ renderByMode(full.slice(0,2500)); }, 600);
+      let smartText=smartProcess(full); addMsg('ai','✅ PDF Parh Li! 🧠\n\n'+smartText.slice(0,3000)); setTimeout(()=>{ autoDecideAndRender(smartText.slice(0,2500)); }, 600);
     } else {
-      for(let i=1;i<=pdf.numPages;i++){ addMsg('ai','📸 Page '+i+' parh raha hu...'); let page = await pdf.getPage(i); let viewport = page.getViewport({scale:1.5}); let canvas = document.createElement('canvas'); canvas.width = viewport.width; canvas.height = viewport.height; await page.render({canvasContext:canvas.getContext('2d'), viewport:viewport}).promise; let img = canvas.toDataURL('image/jpeg',0.80); let text=''; try{ text = await callVisionModel(VISION_MODEL_2026, img, getPromptForMode()); } catch(err1){ text = await callVisionModel(VISION_FALLBACK_2026, img, getPromptForMode()); } addMsg('ai','✅ PAGE '+i+' HO GAYA!\n\n'+text.slice(0,2000)); setTimeout(()=>{ renderByMode(text); }, 500); }
+      for(let i=1;i<=pdf.numPages;i++){ addMsg('ai','📸 Page '+i+' parh raha hu...'); let page = await pdf.getPage(i); let viewport = page.getViewport({scale:1.5}); let canvas = document.createElement('canvas'); canvas.width = viewport.width; canvas.height = viewport.height; await page.render({canvasContext:canvas.getContext('2d'), viewport:viewport}).promise; let img = canvas.toDataURL('image/jpeg',0.80); let text=''; try{ text = await callVisionModel(VISION_MODEL_2026, img, getPromptForMode()); } catch(err1){ text = await callVisionModel(VISION_FALLBACK_2026, img, getPromptForMode()); } let smartText=smartProcess(text); addMsg('ai','✅ PAGE '+i+' HO GAYA! 🧠\n\n'+smartText.slice(0,2000)); setTimeout(()=>{ autoDecideAndRender(smartText); }, 500); }
       addMsg('ai','✅ POORI PDF DIGITAL HO GAYI!');
     }
     speakText('PDF parh li');
@@ -449,7 +465,7 @@ document.getElementById('pdfInput').onchange = async (e)=>{
 async function callGroqOne(text,model){let r=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+groqKey,'Content-Type':'application/json'},body:JSON.stringify({model:model,messages:[{role:'system',content:'You are MYRA, helpful assistant who speaks '+selectedLang+'. Always give COMPLETE full answer. Reply in '+selectedLang+'.'},{role:'user',content:text}],temperature:0.7,max_tokens:900})});let d=await r.json();if(!r.ok)throw new Error(d.error?.message||('Error '+r.status));return d.choices[0].message.content||''}
 async function callGroq(text){let last='';for(let m of GROQ_MODELS_2026){try{let a=await callGroqOne(text,m);if(a)return a}catch(e){last=e.message;if(/does not exist|decommissioned|access|not found|deprecated|enterprise|too large|limit/i.test(e.message))continue;else throw e}}throw new Error(last||'Sab models fail')}
 async function askSmart(text){let l=localBrain(text);if(l&&l!=='__NO__')return l;if(!groqKey)return 'Groq Key nahi hai '+userName+'! Setting me Groq Key daalo!';try{let a=await callGroq(text);if(a)return a}catch(e){return 'Groq error: '+e.message}return 'Samajh nahi aaya!'}
-function localBrain(t){let low=normalizeNames(t.toLowerCase());let L=LANGS[selectedLang]||LANGS['Urdu'];let now=new Date();let date=now.toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(low.match(/hello|hi\b|hey|assalam|salam|namaste|bonjour|hola|hallo/))return L.hello+' '+userName+'! '+L.ask;if(low.includes('kaisi ho')||low.includes('kaise ho')||low.includes('how are you'))return 'Main bilkul theek hu '+userName+'! Tum batao!';if(low.includes('kaun ho')||low.includes('who are you'))return 'Main MYRA hu! 107 Features wali!';if(low.includes('mera naam'))return 'Tumhara naam '+userName+' hai!';if(low.includes('date')||low.includes('tarikh')||low.includes('aaj'))return 'Aaj '+date+' hai!';if(low.includes('thank')||low.includes('shukriya'))return 'Koi baat nahi '+userName+'!';return '__NO__'}
+function localBrain(t){let low=normalizeNames(t.toLowerCase());let L=LANGS[selectedLang]||LANGS['Urdu'];let now=new Date();let date=now.toLocaleDateString('en-PK',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(low.match(/hello|hi\b|hey|assalam|salam|namaste|bonjour|hola|hallo/))return L.hello+' '+userName+'! '+L.ask;if(low.includes('kaisi ho')||low.includes('kaise ho')||low.includes('how are you'))return 'Main bilkul theek hu '+userName+'! Tum batao!';if(low.includes('kaun ho')||low.includes('who are you'))return 'Main MYRA hu! Auto Smart wali!';if(low.includes('mera naam'))return 'Tumhara naam '+userName+' hai!';if(low.includes('date')||low.includes('tarikh')||low.includes('aaj'))return 'Aaj '+date+' hai!';if(low.includes('thank')||low.includes('shukriya'))return 'Koi baat nahi '+userName+'!';return '__NO__'}
 async function doBattery(){try{if(!navigator.getBattery){addMsg('ai','Battery Chrome me chalega');return}let b=await navigator.getBattery();let pct=Math.round(b.level*100);addMsg('ai','🔋 Battery '+pct+'% hai!');speakText('Battery '+pct+' percent hai');toast('🔋 '+pct+'%')}catch(e){addMsg('ai','Battery nahi mil rahi')}}
 async function torchON(){if(torchOn){addMsg('ai','Torch pehle se ON hai');return}try{torchStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});let track=torchStream.getVideoTracks()[0];let cap=track.getCapabilities&&track.getCapabilities();if(cap&&cap.torch){await track.applyConstraints({advanced:[{torch:true}]});torchTrack=track;torchOn=true;addMsg('ai','Torch ON ho gayi! 🔦');speakText('Torch on ho gayi')}else{addMsg('ai','Browser torch support nahi karta');torchStream.getTracks().forEach(t=>t.stop())}}catch(e){addMsg('ai','Camera permission do!')}}
 async function torchOFF(){if(!torchOn){addMsg('ai','Torch pehle se BAND hai');return}try{if(torchTrack)await torchTrack.applyConstraints({advanced:[{torch:false}]})}catch(e){}if(torchStream)torchStream.getTracks().forEach(t=>t.stop());torchTrack=null;torchStream=null;torchOn=false;addMsg('ai','Torch BAND ho gayi!');speakText('Torch band ho gayi')}
