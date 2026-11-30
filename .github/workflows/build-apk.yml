@@ -1,4 +1,4 @@
-name: MYRA v5.0 - CAMERA + FULL PERMISSION - SAB AUTO
+name: MYRA v5.0 - TTS ENGLISH INDIA - SAB AUTO
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + CAMERA + FULL PERMISSION + LOADING + DOWNLOAD - SAB AUTO!
+      - name: 5 - WWW Folder + TTS ENGLISH INDIA + CAMERA + FULL PERMISSION - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -46,10 +46,56 @@ jobs:
           import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # Purana splash hatao
+          # ===== TTS FIX - YEHI WALA LANGUAGE - ENGLISH (INDIA) =====
+          # Pehle wala TTS hatao - jo Urdu dhoondta tha!
+          t = re.sub(r'// MYRA_TTS_FIX_V2.*?testTTS = function.*?};', '', t, flags=re.DOTALL)
+          if "MYRA_TTS_EN_IN" not in t:
+              tts = """
+          <script>
+          // MYRA_TTS_EN_IN - YEHI WALA LANGUAGE - English (India) - Jo phone me laga hai!
+          let _ttsVoices = [];
+          function loadTTSVoices(){ try{ _ttsVoices = window.speechSynthesis.getVoices() || []; console.log('Voices:', _ttsVoices.map(v=>v.lang+' - '+v.name).join(' | ')); }catch(e){} }
+          try{ window.speechSynthesis.onvoiceschanged = loadTTSVoices; }catch(e){}
+          setTimeout(loadTTSVoices, 500);
+          setTimeout(loadTTSVoices, 1500);
+          window._oldSpeakText = window.speakText;
+          window.speakText = function(text){
+            try{
+              if(!text) return;
+              // Roman Urdu ko English wale lafzon me hi bolo - taake English (India) wali awaz saaf bole!
+              text = String(text).replace(/[#*`_\\[\\]{}<>|]/g,' ').replace(/\\s+/g,' ').slice(0, 400);
+              if(!text.trim()) return;
+              if(!('speechSynthesis' in window)){ alert('⚠️ Is phone me TTS nahi hai!'); return; }
+              window.speechSynthesis.cancel();
+              setTimeout(()=>{
+                try{ window.speechSynthesis.resume(); }catch(e){}
+                let u = new SpeechSynthesisUtterance(text);
+                let voices = window.speechSynthesis.getVoices() || [];
+                // PEHLE - English (India) wali awaz dhoondo - YEHI WALA!
+                let v = voices.find(v=>v.lang === 'en-IN' || v.lang === 'en_IN') || voices.find(v=>/en[-_]IN/i.test(v.lang)) || voices.find(v=>/English.*India/i.test(v.name)) || voices.find(v=>/en/i.test(v.lang)) || voices[0];
+                if(v) u.voice = v;
+                // LANG BHI YEHI WALA - English (India) - Phone wali setting se match!
+                u.lang = 'en-IN';
+                u.rate = 0.95;
+                u.pitch = 1.0;
+                u.volume = 1.0;
+                u.onend = ()=>{ console.log('✅ TTS bol diya - English (India) me!'); };
+                u.onerror = (e)=>{ console.log('TTS error:', e.error); };
+                window.speechSynthesis.speak(u);
+                setTimeout(()=>{ try{ window.speechSynthesis.resume(); }catch(e){} }, 250);
+                console.log('🔊 TTS bol raha hai - English (India):', text.slice(0,50));
+              }, 120);
+            }catch(e){ console.log('TTS masla:', e.message); }
+          };
+          // TTS Test - English (India) me bolegi!
+          window.testTTS = function(){ speakText('Hello! I am MYRA! Ab main English India wali zuban me bol rahi hoon!'); };
+          </script>
+          """
+              t = t.replace("</body>", tts + "\n</body>")
+              print("✅ TTS ENGLISH (INDIA) fix lag gaya!")
+          # Purana splash hatao, naya LOADING ONLY lagao
           t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
           t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
-          # Naya LOADING ONLY splash
           if "MYRA_LOADING_ONLY" not in t:
               splash = """
           <!-- MYRA_LOADING_ONLY -->
@@ -65,7 +111,7 @@ jobs:
             let w = 0;
             let bar = document.getElementById('splashBar');
             let txt = document.getElementById('splashText');
-            let msgs = ['MYRA khul rahi hai...', 'Camera ready ho raha hai...', 'Ready hai!'];
+            let msgs = ['MYRA khul rahi hai...', 'English India wali awaz ready ho rahi hai...', 'Ready hai!'];
             let i = setInterval(()=>{
               w += 18;
               if(bar) bar.style.width = Math.min(w, 100) + '%';
@@ -81,10 +127,32 @@ jobs:
           """
               t = t.replace("<body>", "<body>\n" + splash)
               print("✅ LOADING ONLY Splash lag gaya!")
-          # ===== CAMERA FEATURE - SAB SE KAAM KA! =====
+          # GROQ PERSIST
+          if "MYRA_GROQ_PERSIST" not in t:
+              fix = """
+          <script>
+          async function saveGroqKeyPersist(key){ try{ localStorage.setItem('groqKey', key); }catch(e){} try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){ await window.Capacitor.Plugins.Preferences.set({key:'groqKey', value:key}); } }catch(e){} }
+          async function loadGroqKeyPersist(){ try{ let k = localStorage.getItem('groqKey') || ''; if(!k && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){ let r = await window.Capacitor.Plugins.Preferences.get({key:'groqKey'}); if(r && r.value){ k = r.value; localStorage.setItem('groqKey', k); } } if(k){ groqKey = k; } return k; }catch(e){ return localStorage.getItem('groqKey') || ''; } }
+          window.addEventListener('load', ()=>{ setTimeout(loadGroqKeyPersist, 500); });
+          </script>
+          """
+              t = t.replace("</body>", fix + "\n</body>")
+              t = t.replace("localStorage.setItem('groqKey',groqKey);", "saveGroqKeyPersist(groqKey);")
+              print("✅ GROQ PERSIST lag gaya!")
+          # FETCH RETRY
+          if "MYRA_FETCH_FIX" not in t:
+              fetch_fix = """
+          <script>
+          let _origFetch = window.fetch;
+          window.fetch = async function(url, opts){ try{ return await _origFetch(url, opts); }catch(e){ await new Promise(r=>setTimeout(r, 1000)); return await _origFetch(url, opts); } };
+          </script>
+          """
+              t = t.replace("</body>", fetch_fix + "\n</body>")
+              print("✅ FETCH RETRY lag gaya!")
+          # CAMERA
           if "MYRA_CAMERA_FEATURE" not in t:
               cam = """
-          <!-- MYRA_CAMERA_FEATURE - Camera se photo lo, parho, error theek karo! -->
+          <!-- MYRA_CAMERA_FEATURE -->
           <div id="cameraBox" style="position:fixed;inset:0;background:#000;z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px">
             <video id="camVideo" autoplay playsinline style="width:100%;max-width:480px;border-radius:16px;border:2px solid #ff2d55;background:#111"></video>
             <canvas id="camCanvas" style="display:none"></canvas>
@@ -98,101 +166,32 @@ jobs:
               <button onclick="setCamPrompt('error')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">🛠️ Error Theek Karo</button>
               <button onclick="setCamPrompt('make')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">✨ Is Se Kuch Banao</button>
             </div>
-            <p id="camModeText" style="color:#ff8fa3;font-size:12px;margin-top:8px">Mode: Photo Parho - Photo lo, MYRA parh degi!</p>
+            <p id="camModeText" style="color:#ff8fa3;font-size:12px;margin-top:8px">Mode: Photo Parho!</p>
           </div>
           <script>
-          // MYRA_CAMERA_FEATURE
-          let camStream = null;
-          let camMode = 'read';
-          function setCamPrompt(m){
-            camMode = m;
-            let txt = document.getElementById('camModeText');
-            if(m === 'read') txt.innerText = 'Mode: Photo Parho - Photo lo, MYRA batayegi isme kya hai!';
-            if(m === 'error') txt.innerText = 'Mode: Error Theek Karo - Photo lo, MYRA error dhoond ke theek karegi!';
-            if(m === 'make') txt.innerText = 'Mode: Is Se Kuch Banao - Photo lo, MYRA is se naya bana degi!';
-            if(txt) txt.style.color = '#22c55e';
-          }
-          async function openCamera(){
-            try{
-              let box = document.getElementById('cameraBox');
-              box.style.display = 'flex';
-              camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false});
-              document.getElementById('camVideo').srcObject = camStream;
-            }catch(e){
-              alert('⚠️ Camera Permission Do!\\nSettings > Apps > MYRA > Permissions > Camera > Allow Karo!');
-            }
-          }
-          function closeCamera(){
-            if(camStream){ camStream.getTracks().forEach(tr=>tr.stop()); camStream = null; }
-            document.getElementById('cameraBox').style.display = 'none';
-          }
+          let camStream = null; let camMode = 'read';
+          function setCamPrompt(m){ camMode = m; let txt = document.getElementById('camModeText'); if(m==='read') txt.innerText='Mode: Photo Parho!'; if(m==='error') txt.innerText='Mode: Error Theek Karo!'; if(m==='make') txt.innerText='Mode: Is Se Kuch Banao!'; }
+          async function openCamera(){ try{ let box=document.getElementById('cameraBox'); box.style.display='flex'; camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false}); document.getElementById('camVideo').srcObject = camStream; }catch(e){ alert('⚠️ Camera Permission Do! Settings > Apps > MYRA > Permissions > Camera > Allow Karo!'); } }
+          function closeCamera(){ if(camStream){ camStream.getTracks().forEach(tr=>tr.stop()); camStream=null; } document.getElementById('cameraBox').style.display='none'; }
           async function capturePhoto(){
             try{
-              let v = document.getElementById('camVideo');
-              let c = document.getElementById('camCanvas');
-              c.width = v.videoWidth; c.height = v.videoHeight;
-              c.getContext('2d').drawImage(v, 0, 0);
-              let dataUrl = c.toDataURL('image/jpeg', 0.85);
-              closeCamera();
-              addMsg('ai', '📸 Photo le li! Ab parh raha hu... Mode: ' + camMode);
-              // Groq Vision se parho!
-              let prompt = '';
-              if(camMode === 'read') prompt = 'Is photo ko gaur se parho. Isme kya hai, kya likha hai, sab kuch detail me batao. Agar koi cheez, bill, copy, chart, board, machine, wiring hai to uske baare me poora batao. Urdu/Hindi me jawab do.';
-              if(camMode === 'error') prompt = 'Is photo ko gaur se dekho. Isme koi error, galti, galat hisaab, galat spelling, galat wiring, galat connection, galat bill hai to usko dhoondo. Error kya hai, kyun hai, aur usko kaise theek karna hai - step by step batao. Urdu/Hindi me jawab do.';
-              if(camMode === 'make') prompt = 'Is photo se naya kuch banao. Agar ye copy hai to isko digital me bana do. Agar ye koi cheez hai to iska naam, kaam, aur is se kya ban sakta hai - sab batao. Agar is photo se CV, list, chart, ya koi text ban sakta hai to wo bana do. Urdu/Hindi me jawab do.';
-              if(!groqKey){ addMsg('ai', '⚠️ Pehle Setting me Groq Key daalo!'); return; }
-              addMsg('ai', '⏳ Photo parh raha hu... 10 sec ruko!');
+              let v=document.getElementById('camVideo'); let c=document.getElementById('camCanvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+              let dataUrl=c.toDataURL('image/jpeg',0.85); closeCamera();
+              addMsg('ai','📸 Photo le li! Ab parh raha hu... Mode: '+camMode);
+              let prompt=''; if(camMode==='read') prompt='Is photo ko gaur se parho. Isme kya hai, kya likha hai, sab detail me batao. Roman Urdu me jawab do.'; if(camMode==='error') prompt='Is photo ko gaur se dekho. Isme koi error, galti, galat hisaab, galat spelling, galat wiring hai to dhoondo. Error kya hai, kyun hai, kaise theek karna hai - step by step batao. Roman Urdu me jawab do.'; if(camMode==='make') prompt='Is photo se naya kuch banao. Agar copy hai to digital me bana do. Roman Urdu me jawab do.';
+              if(!groqKey){ addMsg('ai','⚠️ Pehle Setting me Groq Key daalo!'); return; }
+              addMsg('ai','⏳ Photo parh raha hu... 10 sec ruko!');
               let small = await compressImage(dataUrl, 1000);
-              let text = '';
-              try{ text = await callVisionModel(VISION_MODEL_2026, small, prompt); }
-              catch(e){ text = await callVisionModel(VISION_FALLBACK_2026, small, prompt); }
-              // Agar error mode hai to smart database se bhi check karo!
-              if(camMode === 'error' || camMode === 'read'){
-                let smart = smartProcess(text);
-                text = smart;
-              }
-              addMsg('ai', '✅ Photo Parh Li!\\n\\n' + text.slice(0, 3000));
-              speakText(text.slice(0, 300));
-              // Agar copy/chart jaisa laga to digital bhi bana do!
-              if(camMode === 'make' || /copy|chart|list|bill|hisaab/i.test(text)){
-                setTimeout(()=>{ autoDecideAndRender(text); }, 800);
-              }
-            }catch(e){ addMsg('ai', '⚠️ Photo me masla: ' + e.message); }
+              let text=''; try{ text = await callVisionModel(VISION_MODEL_2026, small, prompt); }catch(e){ text = await callVisionModel(VISION_FALLBACK_2026, small, prompt); }
+              addMsg('ai','✅ Photo Parh Li!\\n\\n'+text.slice(0,3000)); speakText(text.slice(0,300));
+              if(camMode==='make') setTimeout(()=>{ autoDecideAndRender(text); }, 800);
+            }catch(e){ addMsg('ai','⚠️ Photo me masla: '+e.message); }
           }
           </script>
           """
               t = t.replace("</body>", cam + "\n</body>")
-              print("✅ CAMERA FEATURE lag gaya!")
-              # Chips me Camera button bhi add karo!
               t = t.replace('<button onclick="runFeature(\'pdfread\')">', '<button onclick="openCamera()">📸 Camera Se Photo Lo</button><button onclick="runFeature(\'pdfread\')">')
-              print("✅ Chips me Camera button lag gaya!")
-          # FULL PERMISSION ASK
-          if "MYRA_FULL_PERMISSION" not in t:
-              perm = """
-          <script>
-          async function askAllPermissions(){
-            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(tr=>tr.stop()); } }catch(e){}
-            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({video:true}); s.getTracks().forEach(tr=>tr.stop()); } }catch(e){}
-            try{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(()=>{}, ()=>{}, {timeout:3000}); } }catch(e){}
-            try{ if('Notification' in window && Notification.requestPermission){ await Notification.requestPermission(); } }catch(e){}
-          }
-          window.addEventListener('load', ()=>{ setTimeout(askAllPermissions, 1200); });
-          async function askMicPermission(){
-            try{
-              if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
-                let s = await navigator.mediaDevices.getUserMedia({audio:true});
-                s.getTracks().forEach(tr=>tr.stop());
-                return true;
-              }
-              return true;
-            }catch(e){ alert('⚠️ Mic Permission Do!\\nSettings > Apps > MYRA > Permissions > Microphone > Allow Karo!'); return false; }
-          }
-          </script>
-          """
-              t = t.replace("</body>", perm + "\n</body>")
-              if "function toggleMic" in t:
-                  t = t.replace("function toggleMic(){", "async function toggleMic(){ let _ok = await askMicPermission(); if(!_ok) return;")
-              print("✅ FULL PERMISSION lag gaya!")
+              print("✅ CAMERA lag gaya!")
           if "downloadFile" not in t:
               func = """
           <script>
@@ -226,14 +225,14 @@ jobs:
           PYEOF
           ls -R www
 
-      - name: 6 - Capacitor 6 + Filesystem + Share + Splash Banao
+      - name: 6 - Capacitor 6 + Filesystem + Share + Splash + Preferences Banao
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON + FULL PHONE PERMISSION + SPLASH Banao!
+      - name: 7 - YEHI WALA ICON + FULL PERMISSION + NETWORK FIX Banao!
         run: |
           npm install @capacitor/assets@3
           pip3 install Pillow
@@ -266,18 +265,25 @@ jobs:
           cfg = json.loads(p.read_text()) if p.exists() else {}
           cfg['plugins'] = cfg.get('plugins', {})
           cfg['plugins']['SplashScreen'] = {'launchShowDuration': 0, 'launchAutoHide': True, 'backgroundColor': '#000000', 'showSpinner': False, 'androidScaleType': 'CENTER_CROP', 'splashFullScreen': True, 'splashImmersive': True}
+          cfg['server'] = {'androidScheme': 'https', 'cleartext': True}
           p.write_text(json.dumps(cfg, indent=2))
-          print('✅ Splash 0 sec!')
+          print('✅ Splash 0 sec + cleartext True!')
           man = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           mt = man.read_text()
-          FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
+          if 'usesCleartextTraffic' not in mt:
+              mt = mt.replace('<application', '<application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config"', 1)
+          FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.ACCESS_WIFI_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
           for perm in FULL_PERMS:
               if perm not in mt:
                   mt = mt.replace('<application', f'    <uses-permission android:name="{perm}" />\n    <application', 1)
           if 'android.hardware.microphone' not in mt:
-              mt = mt.replace('<application', '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.location" android:required="false" />\n    <application', 1)
+              mt = mt.replace('<application', '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application', 1)
           man.write_text(mt)
-          print('✅ FULL PHONE PERMISSION LAG GAYI!')
+          print('✅ FULL PERMISSION LAG GAYI!')
+          net_dir = pathlib.Path('android/app/src/main/res/xml')
+          net_dir.mkdir(parents=True, exist_ok=True)
+          (net_dir / 'network_security_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n    <base-config cleartextTrafficPermitted="true">\n        <trust-anchors><certificates src="system" /><certificates src="user" /></trust-anchors>\n    </base-config>\n    <domain-config cleartextTrafficPermitted="true">\n        <domain includeSubdomains="true">api.groq.com</domain>\n        <domain includeSubdomains="true">localhost</domain>\n    </domain-config>\n</network-security-config>\n')
+          print('✅ network_security_config ban gaya!')
           for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
               Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
           src = Image.open('resources/icon.png')
@@ -296,7 +302,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + FULL PERMISSION + CAMERA + SYNC HO GAYA!"
+          echo "✅ ICON + FULL PERMISSION + TTS EN-IN + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -316,12 +322,10 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - CAMERA WALA!
-            📸 Camera Se Photo Lo - MYRA Parhegi - Batayegi - Error Theek Karegi!
-            ✅ Mic + Camera + Full Permission - Sab!
-            ✅ Loading - Sirf Logo + Loading Bar!
-            ✅ Icon - YEHI WALA MYRA AI WALA!
-            ✅ Download - Share se Gallery me Save Hoga!
+            🔥 MYRA v5.0 - TTS English India!
+            🔊 Ab MYRA English (India) wali zuban me bolegi - Jo phone me lagi hai!
+            📸 Camera - Photo lo, parho, error theek karo!
+            ✅ Full Permission - Sab!
             Neeche se APK Download Karo!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
