@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3 - Java Setup
+      - name: 3 - Java Setup - Java 17 FIX!
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -31,31 +31,27 @@ jobs:
 
       - name: 4 - Files Check Karo
         run: |
-          echo "===== MYRA CHECK ====="
           ls -R
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; fi
           if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK"; else echo "❌ myra.jpg NAHI MILA!"; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; fi
 
-      - name: 5 - WWW Folder Banao - FIX!
+      - name: 5 - WWW Folder Banao
         run: |
-          echo "www folder bana raha hu - Yehi FIX hai!"
           mkdir -p www
           cp index.html www/index.html
           cp -r assets www/assets
-          echo "www me kya hai:"
           ls -R www
-          echo "✅ www Ready!"
 
-      - name: 6 - Capacitor Project Banao - AUTO
+      - name: 6 - Capacitor 7 Banao - Java 17 Ke Saath FIX!
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
           npx cap sync android
 
-      - name: 7 - Icon AUTO Set Karo
+      - name: 7 - Icon SAHI Tarike Se Banao - JPG Se REAL PNG!
         run: |
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
           mkdir -p android/app/src/main/res/mipmap-xxhdpi
@@ -66,25 +62,25 @@ jobs:
           if [ -f "assets/App_icon.jpg" ]; then ICON="assets/App_icon.jpg"; fi
           if [ -f "assets/App_icon.png" ]; then ICON="assets/App_icon.png"; fi
           if [ -f "assets/app_icon.png" ]; then ICON="assets/app_icon.png"; fi
-          if [ -f "assets/app_icon.jpg" ]; then ICON="assets/app_icon.jpg"; fi
           if [ -f "assets/myra.jpg" ]; then
-            if [ -z "$ICON" ]; then ICON="assets/myra.jpg"; echo "Icon nahi mila to myra.jpg ko hi icon bana diya!"; fi
+            if [ -z "$ICON" ]; then ICON="assets/myra.jpg"; fi
           fi
           if [ -z "$ICON" ]; then
             echo "⚠️ Koi icon nahi mila - default icon rahega"
           else
-            echo "Icon mil gaya: $ICON"
-            cp "$ICON" android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            cp "$ICON" android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-            cp "$ICON" android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-            cp "$ICON" android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
-            cp "$ICON" android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-            cp "$ICON" android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
-            cp "$ICON" android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-            cp "$ICON" android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
-            cp "$ICON" android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-            cp "$ICON" android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
-            echo "✅ Icon Set Ho Gaya!"
+            echo "Icon mil gaya: $ICON - Ab isko REAL PNG me badal raha hu..."
+            python3 -c "
+          from PIL import Image
+          import sys
+          src = '$ICON'
+          print('Converting:', src)
+          img = Image.open(src).convert('RGBA')
+          for folder in ['mipmap-xxxhdpi','mipmap-xxhdpi','mipmap-xhdpi','mipmap-hdpi','mipmap-mdpi']:
+              img.save(f'android/app/src/main/res/{folder}/ic_launcher.png', 'PNG')
+              img.save(f'android/app/src/main/res/{folder}/ic_launcher_round.png', 'PNG')
+          print('✅ REAL PNG Icon Ban Gaya!')
+          "
+            ls -l android/app/src/main/res/mipmap-xxxhdpi/
           fi
 
       - name: 8 - APK Banao - AUTO
