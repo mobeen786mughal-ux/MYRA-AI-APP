@@ -1,1 +1,171 @@
+name: MYRA v5.0 - SAB AUTO - YEHI WALA ICON
 
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1 - Code Lana
+        uses: actions/checkout@v4
+
+      - name: 2 - Node Setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3 - Java Setup - Java 17 + Capacitor 6 STABLE
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 3.5 - Android SDK FIX
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          java -version
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
+          echo "✅ SDK Ready!"
+
+      - name: 4 - Files Check Karo - YEHI WALA ICON CHECK!
+        run: |
+          ls -R
+          if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; exit 1; fi
+          if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK"; else echo "❌ myra.jpg NAHI MILA!"; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - YEHI WALA MYRA AI WALA ICON!"; ls -lh assets/App_icon.jpg; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
+
+      - name: 5 - WWW Folder + DOWNLOAD FIX - SAB AUTO!
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cp -r assets www/assets
+          echo "DOWNLOAD FIX AUTO LAGA RAHA HU..."
+          python3 << 'PYEOF'
+          import pathlib
+          p = pathlib.Path("www/index.html")
+          t = p.read_text(encoding="utf-8", errors="ignore")
+          if "downloadFile" not in t:
+              func = """
+          <script>
+          async function downloadFile(dataUrl, fileName){
+            try{
+              let base64 = dataUrl.split(',')[1];
+              if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem){
+                await window.Capacitor.Plugins.Filesystem.writeFile({path: fileName, data: base64, directory: 'DOCUMENTS'});
+                alert('✅ Download Ho Gaya! Documents me dekh lo: ' + fileName);
+                return;
+              }
+              let a = document.createElement('a');
+              a.href = dataUrl;
+              a.download = fileName;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(()=>{ window.open(dataUrl, '_blank'); }, 500);
+            }catch(e){
+              window.open(dataUrl, '_blank');
+              alert('Photo khul gayi hai - Upar 3 dot dabake Save kar lo!');
+            }
+          }
+          </script>
+          """
+              t = t.replace("</body>", func + "\n</body>")
+              print("✅ downloadFile add ho gaya!")
+          if "AUTO_DOWNLOAD_FIX" not in t:
+              fix = """
+          <script>
+          // AUTO_DOWNLOAD_FIX
+          document.addEventListener('click', function(e){
+            let a = e.target.closest('a[download]');
+            if(!a) return;
+            e.preventDefault();
+            let href = a.getAttribute('href');
+            let name = a.getAttribute('download') || 'MYRA.png';
+            if(href && href.startsWith('data:')) downloadFile(href, name);
+            else if(href) window.open(href, '_blank');
+          }, true);
+          </script>
+          """
+              t = t.replace("</body>", fix + "\n</body>")
+              print("✅ AUTO_DOWNLOAD_FIX lag gaya!")
+          p.write_text(t, encoding="utf-8")
+          print("✅ WWW + DOWNLOAD FIX READY!")
+          PYEOF
+          ls -R www
+
+      - name: 6 - Capacitor 6 Banao - STABLE
+        run: |
+          npm init -y
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init MYRA com.mobeen.myra --web-dir=www
+          npx cap add android
+
+      - name: 7 - YEHI WALA ICON Banao - MYRA AI WALA - POORA, KAATA HUA NAHI!
+        run: |
+          npm install @capacitor/assets@3
+          pip3 install Pillow
+          mkdir -p resources
+          python3 -c "
+          from PIL import Image
+          src = 'assets/App_icon.jpg'
+          print('Icon Source:', src, '- YEHI WALA MYRA AI WALA!')
+          img = Image.open(src).convert('RGB')
+          print('Original Size:', img.size)
+          # KAATNA NAHI HAI! - Poori photo ko kaale background pe chipkana hai!
+          # Taake MYRA AI likha hua + poori larki - sab nazar aaye!
+          canvas = Image.new('RGB', (1024, 1024), (0, 0, 0))
+          # Photo ko 1024 ke andar fit karo - lambi wali side 1024, chhoti side us hisaab se
+          img.thumbnail((1024, 1024), Image.LANCZOS)
+          x = (1024 - img.size[0]) // 2
+          y = (1024 - img.size[1]) // 2
+          canvas.paste(img, (x, y))
+          canvas.save('resources/icon.png', 'PNG')
+          canvas.save('resources/splash.png', 'PNG')
+          # Background ke liye bhi yehi wala - kaala
+          canvas.save('resources/icon-background.png', 'PNG')
+          canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
+          print('✅ icon.png READY - POORA ICON - KAATA HUA NAHI!')
+          print('✅ splash.png READY!')
+          print('✅ icon-background.png READY!')
+          print('✅ icon-foreground.png READY!')
+          "
+          ls -lh resources/
+          npx @capacitor/assets generate --android
+          echo '===== ICON KE BAAD SYNC - YEHI ASLI FIX HAI! ====='
+          npx cap sync android
+          echo '✅ YEHI WALA ICON + SYNC HO GAYA!'
+
+      - name: 8 - APK Banao - AUTO
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 9 - APK Upload Karo
+        uses: actions/upload-artifact@v4
+        with:
+          name: MYRA-v5.0-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: 10 - Release Me APK Daalo - AUTO
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            🔥 MYRA v5.0 - AUTO SMART!
+            🧠 AUTO - Photo Bhejo Khud Faisla Karegi
+            📄 Real CV + Photo
+            ✍️ Copy + 📊 Chart + 👷 Work Force + 📦 Store
+            ✅ Icon Fix - YEHI WALA MYRA AI WALA ICON!
+            ✅ Download Fix - Ab Download Hoga!
+            Neeche se APK Download Karo!
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
