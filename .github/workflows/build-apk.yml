@@ -48,7 +48,7 @@ jobs:
           cp -r assets www/assets
           ls -R www
 
-      - name: 6 - Capacitor 6 Banao - STABLE! - Duplicate Wala Masla Nahi Hoga!
+      - name: 6 - Capacitor 6 Banao - STABLE!
         run: |
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
@@ -58,7 +58,7 @@ jobs:
 
       - name: 7 - TERA WALA ICON Banao - Koi Cheez Miss Nahi!
         run: |
-          npm install @capacitor/assets@6
+          npm install @capacitor/assets@3
           pip3 install Pillow
           mkdir -p resources
           python3 -c "
