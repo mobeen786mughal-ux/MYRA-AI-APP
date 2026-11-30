@@ -1,4 +1,4 @@
-name: MYRA v5.0 - TTS ENGLISH INDIA - SAB AUTO
+name: MYRA v5.0 - NATIVE TTS - PHONE WALA - SAB AUTO
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + TTS ENGLISH INDIA + CAMERA + FULL PERMISSION - SAB AUTO!
+      - name: 5 - WWW Folder + NATIVE TTS + CAMERA + FULL PERMISSION - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -46,53 +46,65 @@ jobs:
           import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # ===== TTS FIX - YEHI WALA LANGUAGE - ENGLISH (INDIA) =====
-          # Pehle wala TTS hatao - jo Urdu dhoondta tha!
-          t = re.sub(r'// MYRA_TTS_FIX_V2.*?testTTS = function.*?};', '', t, flags=re.DOTALL)
-          if "MYRA_TTS_EN_IN" not in t:
+          # ===== NATIVE TTS FIX - WebView wala chhoro, Phone wala lagao! =====
+          # Pehle wala TTS hatao - jo kehta tha "Is phone me TTS nahi hai!"
+          t = re.sub(r'// MYRA_TTS.*?testTTS = function.*?};', '', t, flags=re.DOTALL)
+          t = t.replace("if(!('speechSynthesis' in window)){ alert('⚠️ Is phone me TTS nahi hai!'); return; }", "")
+          if "MYRA_NATIVE_TTS" not in t:
               tts = """
           <script>
-          // MYRA_TTS_EN_IN - YEHI WALA LANGUAGE - English (India) - Jo phone me laga hai!
-          let _ttsVoices = [];
-          function loadTTSVoices(){ try{ _ttsVoices = window.speechSynthesis.getVoices() || []; console.log('Voices:', _ttsVoices.map(v=>v.lang+' - '+v.name).join(' | ')); }catch(e){} }
-          try{ window.speechSynthesis.onvoiceschanged = loadTTSVoices; }catch(e){}
-          setTimeout(loadTTSVoices, 500);
-          setTimeout(loadTTSVoices, 1500);
-          window._oldSpeakText = window.speakText;
-          window.speakText = function(text){
+          // MYRA_NATIVE_TTS - Phone wala TTS - English (India) - WebView wala nahi!
+          window.speakText = async function(text){
             try{
               if(!text) return;
-              // Roman Urdu ko English wale lafzon me hi bolo - taake English (India) wali awaz saaf bole!
               text = String(text).replace(/[#*`_\\[\\]{}<>|]/g,' ').replace(/\\s+/g,' ').slice(0, 400);
               if(!text.trim()) return;
-              if(!('speechSynthesis' in window)){ alert('⚠️ Is phone me TTS nahi hai!'); return; }
-              window.speechSynthesis.cancel();
-              setTimeout(()=>{
-                try{ window.speechSynthesis.resume(); }catch(e){}
-                let u = new SpeechSynthesisUtterance(text);
-                let voices = window.speechSynthesis.getVoices() || [];
-                // PEHLE - English (India) wali awaz dhoondo - YEHI WALA!
-                let v = voices.find(v=>v.lang === 'en-IN' || v.lang === 'en_IN') || voices.find(v=>/en[-_]IN/i.test(v.lang)) || voices.find(v=>/English.*India/i.test(v.name)) || voices.find(v=>/en/i.test(v.lang)) || voices[0];
-                if(v) u.voice = v;
-                // LANG BHI YEHI WALA - English (India) - Phone wali setting se match!
-                u.lang = 'en-IN';
-                u.rate = 0.95;
-                u.pitch = 1.0;
-                u.volume = 1.0;
-                u.onend = ()=>{ console.log('✅ TTS bol diya - English (India) me!'); };
-                u.onerror = (e)=>{ console.log('TTS error:', e.error); };
-                window.speechSynthesis.speak(u);
-                setTimeout(()=>{ try{ window.speechSynthesis.resume(); }catch(e){} }, 250);
-                console.log('🔊 TTS bol raha hai - English (India):', text.slice(0,50));
-              }, 120);
+              console.log('🔊 Native TTS bol raha hai - English (India):', text.slice(0,50));
+              // 1. PEHLE - Phone wala Native TTS - YEHI ASLI HAI!
+              if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){
+                try{
+                  await window.Capacitor.Plugins.TextToSpeech.stop();
+                }catch(e){}
+                await window.Capacitor.Plugins.TextToSpeech.speak({
+                  text: text,
+                  lang: 'en-IN',
+                  rate: 1.0,
+                  pitch: 1.0,
+                  volume: 1.0,
+                  category: 'ambient'
+                });
+                console.log('✅ Native TTS bol diya - English (India) me!');
+                return;
+              }
+              // 2. Agar Native na ho to - WebView wala try karo - Alert mat dikhao!
+              if('speechSynthesis' in window){
+                try{
+                  window.speechSynthesis.cancel();
+                  setTimeout(()=>{
+                    try{ window.speechSynthesis.resume(); }catch(e){}
+                    let u = new SpeechSynthesisUtterance(text);
+                    let voices = window.speechSynthesis.getVoices() || [];
+                    let v = voices.find(v=>v.lang === 'en-IN') || voices.find(v=>/en[-_]IN/i.test(v.lang)) || voices.find(v=>/en/i.test(v.lang)) || voices[0];
+                    if(v) u.voice = v;
+                    u.lang = 'en-IN';
+                    u.rate = 0.95; u.pitch = 1.0; u.volume = 1.0;
+                    window.speechSynthesis.speak(u);
+                    setTimeout(()=>{ try{ window.speechSynthesis.resume(); }catch(e){} }, 250);
+                  }, 120);
+                  return;
+                }catch(e){ console.log('WebView TTS fail:', e.message); }
+              }
+              // 3. Dono na chale to - Chup mat raho - bas console me likho - Alert mat dikhao!
+              console.log('⚠️ TTS available nahi - koi alert nahi dikhana!');
             }catch(e){ console.log('TTS masla:', e.message); }
           };
-          // TTS Test - English (India) me bolegi!
           window.testTTS = function(){ speakText('Hello! I am MYRA! Ab main English India wali zuban me bol rahi hoon!'); };
+          // App khulte hi TTS ko jaga do - taake pehli baar bhi bole!
+          window.addEventListener('load', ()=>{ setTimeout(()=>{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){ window.Capacitor.Plugins.TextToSpeech.getSupportedLanguages().then(r=>console.log('TTS Languages:', r)).catch(()=>{}); } }, 1500); });
           </script>
           """
               t = t.replace("</body>", tts + "\n</body>")
-              print("✅ TTS ENGLISH (INDIA) fix lag gaya!")
+              print("✅ NATIVE TTS lag gaya - Phone wala - English (India)!")
           # Purana splash hatao, naya LOADING ONLY lagao
           t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
           t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
@@ -111,7 +123,7 @@ jobs:
             let w = 0;
             let bar = document.getElementById('splashBar');
             let txt = document.getElementById('splashText');
-            let msgs = ['MYRA khul rahi hai...', 'English India wali awaz ready ho rahi hai...', 'Ready hai!'];
+            let msgs = ['MYRA khul rahi hai...', 'Phone wali awaz ready ho rahi hai...', 'Ready hai!'];
             let i = setInterval(()=>{
               w += 18;
               if(bar) bar.style.width = Math.min(w, 100) + '%';
@@ -225,10 +237,10 @@ jobs:
           PYEOF
           ls -R www
 
-      - name: 6 - Capacitor 6 + Filesystem + Share + Splash + Preferences Banao
+      - name: 6 - Capacitor 6 + Native TTS + Filesystem + Share + Splash + Preferences Banao
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6 @capacitor-community/text-to-speech@6
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
@@ -302,7 +314,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + FULL PERMISSION + TTS EN-IN + SYNC HO GAYA!"
+          echo "✅ ICON + FULL PERMISSION + NATIVE TTS + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -322,8 +334,8 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - TTS English India!
-            🔊 Ab MYRA English (India) wali zuban me bolegi - Jo phone me lagi hai!
+            🔥 MYRA v5.0 - NATIVE TTS - Phone Wala!
+            🔊 Ab MYRA Phone Wale TTS se Bolegi - English (India) - Jo phone me laga hai!
             📸 Camera - Photo lo, parho, error theek karo!
             ✅ Full Permission - Sab!
             Neeche se APK Download Karo!
