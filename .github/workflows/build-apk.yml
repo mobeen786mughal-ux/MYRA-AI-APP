@@ -68,10 +68,10 @@ jobs:
           if [ -z "$ICON" ]; then
             echo "⚠️ Koi icon nahi mila - default icon rahega"
           else
-            echo "Icon mil gaya: $ICON - Ab isko REAL PNG me badal raha hu..."
+            echo "Icon mil gaya: $ICON - Pehle Pillow Install Kar Raha Hu - YEHI FIX HAI!"
+            pip3 install Pillow
             python3 -c "
           from PIL import Image
-          import sys
           src = '$ICON'
           print('Converting:', src)
           img = Image.open(src).convert('RGBA')
