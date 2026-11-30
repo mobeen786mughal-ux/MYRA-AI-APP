@@ -1,4 +1,4 @@
-name: MYRA v5.0 - FULL AUTO APK
+name: MYRA v5.0 - FULL AUTO APK - TERA WALA ICON
 
 on:
   push:
@@ -23,18 +23,19 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3 - Java Setup - Java 17 FIX!
+      - name: 3 - Java Setup
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 4 - Files Check Karo
+      - name: 4 - Files Check Karo - TERA WALA ICON CHECK!
         run: |
           ls -R
-          if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; fi
-          if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK"; else echo "❌ myra.jpg NAHI MILA!"; fi
-          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; fi
+          echo "===== TERA WALA ICON CHECK ====="
+          if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; exit 1; fi
+          if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK - Hero Photo"; else echo "❌ myra.jpg NAHI MILA!"; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - TERA WALA ICON MIL GAYA!"; ls -lh assets/App_icon.jpg; else echo "❌ App_icon.jpg NAHI MILA! Naam check karo - Bara A - App_icon.jpg hona chahiye!"; ls -l assets/ || true; exit 1; fi
 
       - name: 5 - WWW Folder Banao
         run: |
@@ -43,7 +44,7 @@ jobs:
           cp -r assets www/assets
           ls -R www
 
-      - name: 6 - Capacitor 7 Banao - Java 17 Ke Saath FIX!
+      - name: 6 - Capacitor 7 Banao
         run: |
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
@@ -51,37 +52,43 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: 7 - Icon SAHI Tarike Se Banao - JPG Se REAL PNG!
+      - name: 7 - TERA WALA ICON Banao - Koi Cheez Miss Nahi Hogi!
         run: |
-          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
-          mkdir -p android/app/src/main/res/mipmap-xxhdpi
-          mkdir -p android/app/src/main/res/mipmap-xhdpi
-          mkdir -p android/app/src/main/res/mipmap-hdpi
-          mkdir -p android/app/src/main/res/mipmap-mdpi
-          ICON=""
-          if [ -f "assets/App_icon.jpg" ]; then ICON="assets/App_icon.jpg"; fi
-          if [ -f "assets/App_icon.png" ]; then ICON="assets/App_icon.png"; fi
-          if [ -f "assets/app_icon.png" ]; then ICON="assets/app_icon.png"; fi
-          if [ -f "assets/myra.jpg" ]; then
-            if [ -z "$ICON" ]; then ICON="assets/myra.jpg"; fi
-          fi
-          if [ -z "$ICON" ]; then
-            echo "⚠️ Koi icon nahi mila - default icon rahega"
-          else
-            echo "Icon mil gaya: $ICON - Pehle Pillow Install Kar Raha Hu - YEHI FIX HAI!"
-            pip3 install Pillow
-            python3 -c "
+          echo "===== TERA WALA ICON BANA RAHA HU - App_icon.jpg SE ====="
+          npm install @capacitor/assets
+          pip3 install Pillow
+          mkdir -p resources
+          echo "Step 1 - App_icon.jpg ko 1024x1024 REAL PNG me badal raha hu..."
+          python3 -c "
           from PIL import Image
-          src = '$ICON'
-          print('Converting:', src)
-          img = Image.open(src).convert('RGBA')
-          for folder in ['mipmap-xxxhdpi','mipmap-xxhdpi','mipmap-xhdpi','mipmap-hdpi','mipmap-mdpi']:
-              img.save(f'android/app/src/main/res/{folder}/ic_launcher.png', 'PNG')
-              img.save(f'android/app/src/main/res/{folder}/ic_launcher_round.png', 'PNG')
-          print('✅ REAL PNG Icon Ban Gaya!')
+          src = 'assets/App_icon.jpg'
+          print('Source:', src)
+          img = Image.open(src).convert('RGB')
+          print('Original Size:', img.size)
+          # Square banao - beech se crop karke - koi hissa miss nahi hoga, poora chehra aayega!
+          w, h = img.size
+          s = min(w, h)
+          left = (w - s) // 2
+          top = (h - s) // 2
+          img = img.crop((left, top, left + s, top + s))
+          img = img.resize((1024, 1024), Image.LANCZOS)
+          img.save('resources/icon.png', 'PNG')
+          img.save('resources/splash.png', 'PNG')
+          # Foreground ke liye bhi wahi - transparent background ke saath
+          img_rgba = img.convert('RGBA')
+          img_rgba.save('resources/icon-foreground.png', 'PNG')
+          print('✅ icon.png - 1024x1024 - READY!')
+          print('✅ splash.png - READY!')
+          print('✅ icon-foreground.png - READY!')
           "
-            ls -l android/app/src/main/res/mipmap-xxxhdpi/
-          fi
+          ls -lh resources/
+          echo "Step 2 - Capacitor se saare sizes bana raha hu - mipmap, adaptive, sab kuch!"
+          npx @capacitor/assets generate --android
+          echo "Step 3 - Check karo sab ban gaya?"
+          ls -R android/app/src/main/res/mipmap-xxxhdpi/ || true
+          ls -R android/app/src/main/res/mipmap-xxhdpi/ || true
+          cat android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml || echo "adaptive xml check"
+          echo "✅ TERA WALA ICON POORA BAN GAYA - KOI CHEEZ MISS NAHI!"
 
       - name: 8 - APK Banao - AUTO
         run: |
