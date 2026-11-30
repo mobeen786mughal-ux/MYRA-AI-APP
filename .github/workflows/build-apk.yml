@@ -1,7 +1,9 @@
-name: MYRA v5.0 - Auto APK Build
+name: MYRA v5.0 - FULL AUTO APK
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -10,24 +12,37 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Code Lana
+      # 1. Code Lana
+      - name: 1 - Code Lana
         uses: actions/checkout@v4
 
-      - name: Node Setup Karo
+      # 2. Node + Java + Android Setup - AUTO
+      - name: 2 - Node Setup
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Java Setup Karo
+      - name: 3 - Java Setup
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Android SDK Setup Karo
+      - name: 4 - Android SDK Setup
         uses: android-actions/setup-android@v3
 
-      - name: Capacitor Project Banao
+      # 5. Sab Files Check Karo - AUTO
+      - name: 5 - Files Check Karo
+        run: |
+          echo "===== MYRA CHECK ====="
+          ls -R
+          echo "-----"
+          if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; fi
+          if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK"; else echo "❌ myra.jpg NAHI MILA!"; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA - Check karo naam!"; ls -l assets/ || true; fi
+
+      # 6. Capacitor Project AUTO Banao
+      - name: 6 - Capacitor Project Banao - AUTO
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -35,41 +50,55 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: App Icon Set Karo
+      # 7. Icon AUTO Set Karo - App_icon.jpg Wala
+      - name: 7 - Icon AUTO Set Karo
         run: |
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
           mkdir -p android/app/src/main/res/mipmap-xxhdpi
           mkdir -p android/app/src/main/res/mipmap-xhdpi
           mkdir -p android/app/src/main/res/mipmap-hdpi
           mkdir -p android/app/src/main/res/mipmap-mdpi
-          if [ -f "assets/app_icon.png" ]; then
-            cp assets/app_icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-            cp assets/app_icon.png android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-            echo "Icon Set Ho Gaya!"
-          else
-            echo "app_icon.png nahi mila - default icon rahega"
+          ICON=""
+          if [ -f "assets/App_icon.jpg" ]; then ICON="assets/App_icon.jpg"; fi
+          if [ -f "assets/App_icon.png" ]; then ICON="assets/App_icon.png"; fi
+          if [ -f "assets/app_icon.png" ]; then ICON="assets/app_icon.png"; fi
+          if [ -f "assets/app_icon.jpg" ]; then ICON="assets/app_icon.jpg"; fi
+          if [ -f "assets/myra.jpg" ]; then
+            if [ -z "$ICON" ]; then ICON="assets/myra.jpg"; echo "Icon nahi mila to myra.jpg ko hi icon bana diya!"; fi
           fi
-          ls -R assets || echo "assets folder nahi mila"
+          if [ -z "$ICON" ]; then
+            echo "⚠️ Koi icon nahi mila - default icon rahega"
+          else
+            echo "Icon mil gaya: $ICON - Copy ho raha hai..."
+            cp "$ICON" android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            cp "$ICON" android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            cp "$ICON" android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            cp "$ICON" android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+            cp "$ICON" android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            cp "$ICON" android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+            cp "$ICON" android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            cp "$ICON" android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+            cp "$ICON" android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            cp "$ICON" android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+            echo "✅ Icon Set Ho Gaya!"
+          fi
 
-      - name: APK Banao
+      # 8. APK AUTO Banao
+      - name: 8 - APK Banao - AUTO
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      - name: APK Upload Karo
+      # 9. APK Ko Artifacts Me Daalo - Taake Download Ho Sake
+      - name: 9 - APK Upload Karo
         uses: actions/upload-artifact@v4
         with:
           name: MYRA-v5.0-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
-      - name: Release Me APK Daalo
+      # 10. Agar Release Banaya Hai To Usi Me APK Daal Do - AUTO
+      - name: 10 - Release Me APK Daalo - AUTO
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
