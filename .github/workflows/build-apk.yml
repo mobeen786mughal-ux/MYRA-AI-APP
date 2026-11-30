@@ -1,0 +1,84 @@
+name: MYRA v5.0 - Auto APK Build
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Lana
+        uses: actions/checkout@v4
+
+      - name: Node Setup Karo
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java Setup Karo
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android SDK Setup Karo
+        uses: android-actions/setup-android@v3
+
+      - name: Capacitor Project Banao
+        run: |
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init MYRA com.mobeen.myra --web-dir=.
+          npx cap add android
+          npx cap sync android
+
+      - name: App Icon Set Karo
+        run: |
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+          mkdir -p android/app/src/main/res/mipmap-xxhdpi
+          mkdir -p android/app/src/main/res/mipmap-xhdpi
+          mkdir -p android/app/src/main/res/mipmap-hdpi
+          mkdir -p android/app/src/main/res/mipmap-mdpi
+          if [ -f "assets/app_icon.png" ]; then
+            cp assets/app_icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            cp assets/app_icon.png android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            echo "Icon Set Ho Gaya!"
+          else
+            echo "app_icon.png nahi mila - default icon rahega"
+          fi
+          ls -R assets || echo "assets folder nahi mila"
+
+      - name: APK Banao
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: APK Upload Karo
+        uses: actions/upload-artifact@v4
+        with:
+          name: MYRA-v5.0-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Release Me APK Daalo
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            🔥 MYRA v5.0 - AUTO SMART!
+            🧠 AUTO - Photo Bhejo Khud Faisla Karegi
+            📄 Real CV + Photo
+            ✍️ Copy + 📊 Chart + 👷 Work Force + 📦 Store
+            Neeche se APK Download Karo!
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
