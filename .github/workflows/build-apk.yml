@@ -1,4 +1,4 @@
-name: MYRA v5.0 - FULL SCREEN LOADING - SAB AUTO
+name: MYRA v5.0 - FULL PERMISSION + SAB AUTO
 
 on:
   push:
@@ -35,43 +35,37 @@ jobs:
         run: |
           ls -R
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
-          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - YEHI WALA!"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + FULL SCREEN LOADING + DOWNLOAD FIX - SAB AUTO!
+      - name: 5 - WWW Folder + FULL PERMISSION ASK + LOADING ONLY + DOWNLOAD FIX - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
           cp -r assets www/assets
           python3 << 'PYEOF'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # Purana chhota wala splash hatao!
-          if "MYRA_SPLASH_SCREEN" in t:
-              import re
-              t = re.sub(r'<!-- MYRA_SPLASH_SCREEN -->.*?MYRA_SPLASH_SCREEN.*?</script>', '', t, flags=re.DOTALL)
-              t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
-              print("Purana chhota splash hata diya!")
-          # Naya FULL SCREEN splash lagao!
-          if "MYRA_FULLSCREEN_SPLASH" not in t:
+          # Purana full photo splash hatao
+          t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
+          t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
+          # Naya LOADING ONLY splash
+          if "MYRA_LOADING_ONLY" not in t:
               splash = """
-          <!-- MYRA_FULLSCREEN_SPLASH - Jese hi app kholo - seedha FULL SCREEN loading! -->
-          <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden">
-            <img src="assets/App_icon.jpg" style="width:100%;height:100%;object-fit:cover;display:block">
-            <div style="position:absolute;inset:0;background:linear-gradient(to bottom, transparent 55%, rgba(0,0,0,.85) 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:70px;gap:12px">
-              <div style="font-size:36px;font-weight:900;letter-spacing:8px;color:#fff;text-shadow:0 2px 20px #000">MY<span style="color:#ff2d55">R</span>A</div>
-              <div style="font-size:11px;letter-spacing:4px;color:#ccc">AI ASSISTANT • v5.0</div>
-              <div style="width:180px;height:4px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff2d55,#ff9a00,#00e5ff);transition:width .3s"></div></div>
-              <div id="splashText" style="font-size:12px;color:#fff">Loading...</div>
-            </div>
+          <!-- MYRA_LOADING_ONLY -->
+          <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+            <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:3px solid #ff2d55;box-shadow:0 0 40px rgba(255,45,85,.9)"><img src="assets/App_icon.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+            <div style="font-size:36px;font-weight:900;letter-spacing:8px;color:#fff">MY<span style="color:#ff2d55">R</span>A</div>
+            <div style="font-size:11px;letter-spacing:4px;color:#888">AI ASSISTANT • v5.0</div>
+            <div style="width:170px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff2d55,#ff9a00,#00e5ff);transition:width .3s"></div></div>
+            <div id="splashText" style="font-size:12px;color:#ff8fa3">Loading...</div>
           </div>
           <script>
-          // MYRA_FULLSCREEN_SPLASH - 1.8 sec me hat jayega!
           (function(){
             let w = 0;
             let bar = document.getElementById('splashBar');
             let txt = document.getElementById('splashText');
-            let msgs = ['MYRA khul rahi hai...', 'Database load ho raha hai...', 'Ready hai!'];
+            let msgs = ['MYRA khul rahi hai...', 'Permissions check ho raha hai...', 'Ready hai!'];
             let i = setInterval(()=>{
               w += 18;
               if(bar) bar.style.width = Math.min(w, 100) + '%';
@@ -86,7 +80,46 @@ jobs:
           </script>
           """
               t = t.replace("<body>", "<body>\n" + splash)
-              print("✅ FULL SCREEN Splash lag gaya!")
+              print("✅ LOADING ONLY Splash lag gaya!")
+          # FULL PERMISSION ASK - App khulte hi sab permission mango!
+          if "MYRA_FULL_PERMISSION" not in t:
+              perm = """
+          <script>
+          // MYRA_FULL_PERMISSION - Sab permission ek saath mango - taake kabhi Not Allowed na aaye!
+          async function askAllPermissions(){
+            // Mic
+            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(tr=>tr.stop()); console.log('✅ Mic Allowed'); } }catch(e){ console.log('Mic not allowed:', e.message); }
+            // Camera - sirf check karo, stream band kar do
+            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({video:true}); s.getTracks().forEach(tr=>tr.stop()); console.log('✅ Camera Allowed'); } }catch(e){ console.log('Camera not allowed:', e.message); }
+            // Location
+            try{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(()=>console.log('✅ Location Allowed'), ()=>console.log('Location not allowed'), {timeout:3000}); } }catch(e){}
+            // Notification
+            try{ if('Notification' in window && Notification.requestPermission){ await Notification.requestPermission(); } }catch(e){}
+          }
+          // App khulte hi 1 sec baad sab mango!
+          window.addEventListener('load', ()=>{ setTimeout(askAllPermissions, 1200); });
+          // Mic dabane se pehle bhi mango!
+          async function askMicPermission(){
+            try{
+              if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+                let s = await navigator.mediaDevices.getUserMedia({audio:true});
+                s.getTracks().forEach(tr=>tr.stop());
+                return true;
+              }
+              return true;
+            }catch(e){
+              alert('⚠️ Mic Permission Do!\\n\\nSettings > Apps > MYRA > Permissions > Microphone > Allow Karo!\\n\\nPhir Dobara Mic Dabao!');
+              return false;
+            }
+          }
+          </script>
+          """
+              t = t.replace("</body>", perm + "\n</body>")
+              print("✅ FULL PERMISSION ASK lag gaya!")
+              # toggleMic me permission check daalo
+              if "function toggleMic" in t and "askMicPermission" not in t.split("function toggleMic")[1].split("}")[0]:
+                  t = t.replace("function toggleMic(){", "async function toggleMic(){ let _ok = await askMicPermission(); if(!_ok) return;")
+                  print("✅ toggleMic me permission check lag gaya!")
           if "downloadFile" not in t:
               func = """
           <script>
@@ -127,7 +160,7 @@ jobs:
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON + FULL SCREEN SPLASH Banao - Kaala Hissa Khatam!
+      - name: 7 - YEHI WALA ICON + FULL PHONE PERMISSION + SPLASH Banao!
         run: |
           npm install @capacitor/assets@3
           pip3 install Pillow
@@ -136,8 +169,6 @@ jobs:
           from PIL import Image
           src = 'assets/App_icon.jpg'
           img = Image.open(src).convert('RGB')
-          print('Original:', img.size)
-          # ICON ke liye - poora, kaata hua nahi - kaale background pe!
           canvas = Image.new('RGB', (1024, 1024), (0, 0, 0))
           img2 = img.copy()
           img2.thumbnail((1024, 1024), Image.LANCZOS)
@@ -148,59 +179,78 @@ jobs:
           canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
           bg = Image.new('RGB', (1024, 1024), (0, 0, 0))
           bg.save('resources/icon-background.png', 'PNG')
-          # SPLASH ke liye - FULL SCREEN COVER! - Kaat ke poora bharo - kaala hissa nahi rahega!
-          # 2732x2732 ko poora bharna hai - COVER mode!
-          def cover(im, tw, th):
-              w, h = im.size
-              scale = max(tw / w, th / h)
-              nw, nh = int(w * scale), int(h * scale)
-              im2 = im.resize((nw, nh), Image.LANCZOS)
-              left = (nw - tw) // 2
-              top = (nh - th) // 2
-              return im2.crop((left, top, left + tw, top + th))
-          splash = cover(img.copy(), 2732, 2732)
+          splash = Image.new('RGB', (2732, 2732), (0, 0, 0))
           splash.save('resources/splash.png', 'PNG')
           splash.save('resources/splash-dark.png', 'PNG')
-          print('✅ icon READY!')
-          print('✅ splash READY - FULL SCREEN COVER - Kaala hissa khatam!')
+          print('✅ icon + splash READY!')
           "
           ls -lh resources/
           npx @capacitor/assets generate --android
           python3 << 'PYEOF'
           import json, pathlib, glob, os
           from PIL import Image
-          # Native splash ko 0 sec ka - taake seedha in-app FULL SCREEN splash aaye!
+          # Splash 0 sec
           p = pathlib.Path('capacitor.config.json')
           cfg = json.loads(p.read_text()) if p.exists() else {}
           cfg['plugins'] = cfg.get('plugins', {})
           cfg['plugins']['SplashScreen'] = {'launchShowDuration': 0, 'launchAutoHide': True, 'backgroundColor': '#000000', 'showSpinner': False, 'androidScaleType': 'CENTER_CROP', 'splashFullScreen': True, 'splashImmersive': True}
           p.write_text(json.dumps(cfg, indent=2))
-          print('✅ SplashScreen 0 sec - Native band!')
-          # Drawable wale splash ko bhi FULL SCREEN COVER bana do!
-          splash_img = Image.open('resources/splash.png')
-          def cover(im, tw, th):
-              w, h = im.size
-              scale = max(tw / w, th / h)
-              nw, nh = int(w * scale), int(h * scale)
-              im2 = im.resize((nw, nh), Image.LANCZOS)
-              left = (nw - tw) // 2
-              top = (nh - th) // 2
-              return im2.crop((left, top, left + tw, top + th))
-          count = 0
+          print('✅ Splash 0 sec!')
+          # ===== FULL PHONE PERMISSION - SAB KUCH - KOI CHEEZ MISS NAHI! =====
+          man = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          mt = man.read_text()
+          FULL_PERMS = [
+            'android.permission.INTERNET',
+            'android.permission.ACCESS_NETWORK_STATE',
+            'android.permission.RECORD_AUDIO',
+            'android.permission.MODIFY_AUDIO_SETTINGS',
+            'android.permission.CAMERA',
+            'android.permission.FLASHLIGHT',
+            'android.permission.ACCESS_FINE_LOCATION',
+            'android.permission.ACCESS_COARSE_LOCATION',
+            'android.permission.ACCESS_LOCATION_EXTRA_COMMANDS',
+            'android.permission.CALL_PHONE',
+            'android.permission.READ_PHONE_STATE',
+            'android.permission.SEND_SMS',
+            'android.permission.RECEIVE_SMS',
+            'android.permission.READ_SMS',
+            'android.permission.READ_CONTACTS',
+            'android.permission.WRITE_CONTACTS',
+            'android.permission.READ_EXTERNAL_STORAGE',
+            'android.permission.WRITE_EXTERNAL_STORAGE',
+            'android.permission.READ_MEDIA_IMAGES',
+            'android.permission.READ_MEDIA_VIDEO',
+            'android.permission.READ_MEDIA_AUDIO',
+            'android.permission.POST_NOTIFICATIONS',
+            'android.permission.VIBRATE',
+            'android.permission.WAKE_LOCK',
+            'android.permission.BLUETOOTH',
+            'android.permission.BLUETOOTH_ADMIN',
+            'android.permission.BLUETOOTH_CONNECT',
+            'android.permission.BLUETOOTH_SCAN',
+            'android.permission.NFC',
+            'android.permission.REQUEST_INSTALL_PACKAGES',
+            'android.permission.SYSTEM_ALERT_WINDOW',
+            'android.permission.FOREGROUND_SERVICE',
+            'android.permission.RECEIVE_BOOT_COMPLETED',
+          ]
+          for perm in FULL_PERMS:
+              if perm not in mt:
+                  # <application se pehle daal do!
+                  mt = mt.replace('<application', f'    <uses-permission android:name="{perm}" />\n    <application', 1)
+                  print(f'✅ Added: {perm}')
+              else:
+                  print(f'Already: {perm}')
+          # Mic / Camera ke liye uses-feature bhi
+          if 'android.hardware.microphone' not in mt:
+              mt = mt.replace('<application', '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.location" android:required="false" />\n    <application', 1)
+          man.write_text(mt)
+          print('✅ FULL PHONE PERMISSION LAG GAYI - KOI CHEEZ MISS NAHI!')
+          print(man.read_text()[:4000])
+          # Drawable splash kaala
           for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
-              folder = os.path.dirname(f)
-              if 'xxxhdpi' in folder: size = (1920, 1920)
-              elif 'xxhdpi' in folder: size = (1440, 1440)
-              elif 'xhdpi' in folder: size = (960, 960)
-              elif 'hdpi' in folder: size = (720, 720)
-              elif 'mdpi' in folder: size = (480, 480)
-              else: size = (1080, 1080)
-              out = cover(splash_img.copy(), size[0], size[1])
-              out.save(f, 'PNG')
-              count += 1
-              print('Fixed drawable:', f)
-          print(f'✅ Total {count} drawable FULL SCREEN kar diye!')
-          # Icon mipmap pakka karo!
+              Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
+          # Icon mipmap pakka
           src = Image.open('resources/icon.png')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
               folder = os.path.dirname(f)
@@ -217,7 +267,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + FULL SCREEN SPLASH + SYNC HO GAYA!"
+          echo "✅ ICON + FULL PERMISSION + SPLASH + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -237,9 +287,10 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - FULL SCREEN Loading!
+            🔥 MYRA v5.0 - FULL PERMISSION!
+            ✅ Mic + Camera + Location + SMS + Call + Contacts + Storage + Bluetooth + NFC - SAB!
+            ✅ Loading - Sirf Logo + Loading Bar - Full Photo Khatam!
             ✅ Icon - YEHI WALA MYRA AI WALA!
-            ✅ Splash - FULL SCREEN - Kaala Hissa Khatam!
             ✅ Download - Share se Gallery me Save Hoga!
             Neeche se APK Download Karo!
         env:
