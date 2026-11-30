@@ -1,4 +1,4 @@
-name: MYRA v5.0 - SAB AUTO - SPLASH FIX
+name: MYRA v5.0 - SAB AUTO - NEELA X KHATAM!
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - YEHI WALA!"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + SPLASH + DOWNLOAD FIX - SAB AUTO!
+      - name: 5 - WWW Folder + IN-APP SPLASH + DOWNLOAD FIX - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -46,19 +46,17 @@ jobs:
           import pathlib
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # 1. App ke andar wala Professional Loading Screen - MYRA wala!
           if "MYRA_SPLASH_SCREEN" not in t:
               splash = """
-          <!-- MYRA_SPLASH_SCREEN - Professional Loading Screen -->
+          <!-- MYRA_SPLASH_SCREEN -->
           <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
-            <img src="assets/App_icon.jpg" style="width:160px;height:160px;object-fit:cover;border-radius:32px;border:3px solid #ff2d55;box-shadow:0 0 40px rgba(255,45,85,.8)">
-            <div style="font-size:32px;font-weight:900;letter-spacing:5px;color:#fff">MY<span style="color:#ff2d55">R</span>A</div>
-            <div style="font-size:12px;letter-spacing:3px;color:#888">AI ASSISTANT • v5.0</div>
-            <div style="width:120px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff2d55,#ff9a00,#00e5ff);transition:width .3s"></div></div>
+            <img src="assets/App_icon.jpg" style="width:170px;height:170px;object-fit:cover;border-radius:34px;border:3px solid #ff2d55;box-shadow:0 0 40px rgba(255,45,85,.8)">
+            <div style="font-size:34px;font-weight:900;letter-spacing:6px;color:#fff">MY<span style="color:#ff2d55">R</span>A</div>
+            <div style="font-size:12px;letter-spacing:4px;color:#888">AI ASSISTANT • v5.0</div>
+            <div style="width:140px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff2d55,#ff9a00,#00e5ff);transition:width .3s"></div></div>
             <div id="splashText" style="font-size:12px;color:#ff8fa3">Loading...</div>
           </div>
           <script>
-          // MYRA_SPLASH_SCREEN - 1.5 sec me hat jayega!
           (function(){
             let w = 0;
             let bar = document.getElementById('splashBar');
@@ -70,20 +68,15 @@ jobs:
               if(txt) txt.innerText = msgs[Math.min(Math.floor(w/40), 2)];
               if(w >= 100){
                 clearInterval(i);
-                setTimeout(()=>{
-                  let s = document.getElementById('myraSplash');
-                  if(s){ s.style.transition='opacity .4s'; s.style.opacity='0'; setTimeout(()=>s.remove(), 400); }
-                }, 200);
+                setTimeout(()=>{ let s=document.getElementById('myraSplash'); if(s){ s.style.transition='opacity .4s'; s.style.opacity='0'; setTimeout(()=>s.remove(), 400); } }, 200);
               }
             }, 250);
-            // Safety - 3 sec me pakka hat jayega!
             setTimeout(()=>{ let s=document.getElementById('myraSplash'); if(s) s.remove(); }, 3000);
           })();
           </script>
           """
               t = t.replace("<body>", "<body>\n" + splash)
               print("✅ In-App MYRA Splash lag gaya!")
-          # 2. Download fix bhi
           if "downloadFile" not in t:
               func = """
           <script>
@@ -92,12 +85,8 @@ jobs:
               let base64 = dataUrl.split(',')[1];
               if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem){
                 let res = await window.Capacitor.Plugins.Filesystem.writeFile({path: fileName, data: base64, directory: 'CACHE'});
-                if(window.Capacitor.Plugins.Share){
-                  await window.Capacitor.Plugins.Share.share({title: 'MYRA', text: 'MYRA se banaya!', url: res.uri, dialogTitle: 'Save / Share Karo'});
-                  return;
-                }
-                alert('✅ Save Ho Gaya!');
-                return;
+                if(window.Capacitor.Plugins.Share){ await window.Capacitor.Plugins.Share.share({title: 'MYRA', text: 'MYRA se banaya!', url: res.uri, dialogTitle: 'Save / Share Karo'}); return; }
+                alert('✅ Save Ho Gaya!'); return;
               }
               let a = document.createElement('a'); a.href = dataUrl; a.download = fileName;
               document.body.appendChild(a); a.click(); a.remove();
@@ -128,7 +117,7 @@ jobs:
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON + SPLASH Banao - Neela X Khatam!
+      - name: 7 - YEHI WALA ICON + SPLASH Banao - NEELA X KHATAM!
         run: |
           npm install @capacitor/assets@3
           pip3 install Pillow
@@ -136,9 +125,8 @@ jobs:
           python3 -c "
           from PIL import Image
           src = 'assets/App_icon.jpg'
-          print('Splash Source:', src)
           img = Image.open(src).convert('RGB')
-          # Icon ke liye - poora, kaata hua nahi!
+          # Icon - poora, kaata hua nahi!
           canvas = Image.new('RGB', (1024, 1024), (0, 0, 0))
           img2 = img.copy()
           img2.thumbnail((1024, 1024), Image.LANCZOS)
@@ -149,7 +137,7 @@ jobs:
           canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
           bg = Image.new('RGB', (1024, 1024), (0, 0, 0))
           bg.save('resources/icon-background.png', 'PNG')
-          # SPLASH ke liye - poori screen wala - 2732x2732 - kaale background pe beech me icon!
+          # Splash - poori screen kaala + beech me MYRA AI wala!
           splash = Image.new('RGB', (2732, 2732), (0, 0, 0))
           big = img.copy()
           big.thumbnail((1200, 1200), Image.LANCZOS)
@@ -158,19 +146,20 @@ jobs:
           splash.paste(big, (sx, sy))
           splash.save('resources/splash.png', 'PNG')
           splash.save('resources/splash-dark.png', 'PNG')
-          print('✅ icon.png READY!')
-          print('✅ splash.png READY - YEHI WALA MYRA AI WALA - Neela X Nahi!')
+          print('✅ icon + splash READY!')
           "
           ls -lh resources/
           npx @capacitor/assets generate --android
-          echo '===== SPLASH CONFIG - Kaala Background + No Spinner! ====='
-          python3 -c "
-          import json, pathlib
+          echo '===== AB ASLI FIX - Native Splash KO BAND KARO + Drawable KO HAATH SE BADLO! ====='
+          python3 << 'PYEOF'
+          import json, pathlib, glob, os
+          from PIL import Image
+          # 1. Native Splash ko 0 second ka kar do - taake Neela X aaye hi nahi!
           p = pathlib.Path('capacitor.config.json')
           cfg = json.loads(p.read_text()) if p.exists() else {}
           cfg['plugins'] = cfg.get('plugins', {})
           cfg['plugins']['SplashScreen'] = {
-            'launchShowDuration': 2000,
+            'launchShowDuration': 0,
             'launchAutoHide': True,
             'backgroundColor': '#000000',
             'showSpinner': False,
@@ -179,13 +168,31 @@ jobs:
             'splashImmersive': True
           }
           p.write_text(json.dumps(cfg, indent=2))
-          print('✅ capacitor.config.json me SplashScreen kaala kar diya!')
-          print(p.read_text())
-          "
-          # Adaptive + Legacy dono ko pakka karo!
-          python3 -c "
-          from PIL import Image
-          import glob, os
+          print('✅ SplashScreen launchShowDuration = 0 - Native splash band!')
+          # 2. Drawable wale saare purane Neela X wale splash ko TERA WALA bana do!
+          splash_img = Image.open('resources/splash.png')
+          count = 0
+          for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
+              folder = os.path.dirname(f)
+              # Har drawable ke hisaab se size
+              if 'xxxhdpi' in folder: size = (1920, 1920)
+              elif 'xxhdpi' in folder: size = (1440, 1440)
+              elif 'xhdpi' in folder: size = (960, 960)
+              elif 'hdpi' in folder: size = (720, 720)
+              elif 'mdpi' in folder: size = (480, 480)
+              else: size = (1080, 1080)
+              s = splash_img.copy()
+              s.thumbnail(size, Image.LANCZOS)
+              # Kaale background pe beech me
+              out = Image.new('RGB', size, (0,0,0))
+              ox = (size[0]-s.size[0])//2
+              oy = (size[1]-s.size[1])//2
+              out.paste(s, (ox, oy))
+              out.save(f, 'PNG')
+              count += 1
+              print('Fixed drawable splash:', f)
+          print(f'✅ Total {count} drawable splash badal diye - Neela X khatam!')
+          # 3. Icon ke mipmap bhi pakka karo!
           src = Image.open('resources/icon.png')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
               folder = os.path.dirname(f)
@@ -200,7 +207,7 @@ jobs:
               out.paste(s.convert('RGBA'), (0,0))
               out.save(f, 'PNG')
           print('✅ SAB MIPMAP - TERA WALA ICON!')
-          "
+          PYEOF
           npx cap sync android
           echo "✅ ICON + SPLASH + SYNC HO GAYA!"
 
@@ -222,9 +229,9 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - Splash Fix!
+            🔥 MYRA v5.0 - Neela X Khatam!
             ✅ Icon - YEHI WALA MYRA AI WALA!
-            ✅ Splash - Professional Loading Screen - Neela X Khatam!
+            ✅ Splash - Professional Loading - Kaala + MYRA AI Wala!
             ✅ Download - Share se Gallery me Save Hoga!
             Neeche se APK Download Karo!
         env:
