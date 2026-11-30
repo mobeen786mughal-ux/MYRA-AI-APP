@@ -1,4 +1,4 @@
-name: MYRA v5.0 - SAB AUTO - ICON + DOWNLOAD PAKKA
+name: MYRA v5.0 - SAB AUTO - SPLASH FIX
 
 on:
   push:
@@ -37,49 +37,72 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - YEHI WALA!"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + DOWNLOAD FIX AUTO!
+      - name: 5 - WWW Folder + SPLASH + DOWNLOAD FIX - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
           cp -r assets www/assets
           python3 << 'PYEOF'
-          import pathlib, re
+          import pathlib
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # Purane download wale <a> ko naye BUTTON me badlo - jo pakka kaam karega!
-          # showDigitalImage me <a href=... download> hai - usko button bana do
-          t = t.replace('downloadFile', 'downloadFile')
-          # Download function add karo - Filesystem + Share wala - PAKKA WALA!
-          if "MYRA_DOWNLOAD_PAKKA" not in t:
+          # 1. App ke andar wala Professional Loading Screen - MYRA wala!
+          if "MYRA_SPLASH_SCREEN" not in t:
+              splash = """
+          <!-- MYRA_SPLASH_SCREEN - Professional Loading Screen -->
+          <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+            <img src="assets/App_icon.jpg" style="width:160px;height:160px;object-fit:cover;border-radius:32px;border:3px solid #ff2d55;box-shadow:0 0 40px rgba(255,45,85,.8)">
+            <div style="font-size:32px;font-weight:900;letter-spacing:5px;color:#fff">MY<span style="color:#ff2d55">R</span>A</div>
+            <div style="font-size:12px;letter-spacing:3px;color:#888">AI ASSISTANT • v5.0</div>
+            <div style="width:120px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff2d55,#ff9a00,#00e5ff);transition:width .3s"></div></div>
+            <div id="splashText" style="font-size:12px;color:#ff8fa3">Loading...</div>
+          </div>
+          <script>
+          // MYRA_SPLASH_SCREEN - 1.5 sec me hat jayega!
+          (function(){
+            let w = 0;
+            let bar = document.getElementById('splashBar');
+            let txt = document.getElementById('splashText');
+            let msgs = ['MYRA khul rahi hai...', 'Database load ho raha hai...', 'Ready hai!'];
+            let i = setInterval(()=>{
+              w += 20;
+              if(bar) bar.style.width = Math.min(w, 100) + '%';
+              if(txt) txt.innerText = msgs[Math.min(Math.floor(w/40), 2)];
+              if(w >= 100){
+                clearInterval(i);
+                setTimeout(()=>{
+                  let s = document.getElementById('myraSplash');
+                  if(s){ s.style.transition='opacity .4s'; s.style.opacity='0'; setTimeout(()=>s.remove(), 400); }
+                }, 200);
+              }
+            }, 250);
+            // Safety - 3 sec me pakka hat jayega!
+            setTimeout(()=>{ let s=document.getElementById('myraSplash'); if(s) s.remove(); }, 3000);
+          })();
+          </script>
+          """
+              t = t.replace("<body>", "<body>\n" + splash)
+              print("✅ In-App MYRA Splash lag gaya!")
+          # 2. Download fix bhi
+          if "downloadFile" not in t:
               func = """
           <script>
-          // MYRA_DOWNLOAD_PAKKA - App me download ka pakka tareeka!
           async function downloadFile(dataUrl, fileName){
             try{
-              // 1. Capacitor Filesystem hai to - pehle save karo, phir Share karo!
+              let base64 = dataUrl.split(',')[1];
               if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem){
-                let base64 = dataUrl.split(',')[1];
                 let res = await window.Capacitor.Plugins.Filesystem.writeFile({path: fileName, data: base64, directory: 'CACHE'});
-                // Share karo - taake Gallery / WhatsApp me save ho jaye!
                 if(window.Capacitor.Plugins.Share){
                   await window.Capacitor.Plugins.Share.share({title: 'MYRA', text: 'MYRA se banaya!', url: res.uri, dialogTitle: 'Save / Share Karo'});
-                  alert('✅ Ho Gaya! Share se Gallery me Save kar lo!');
                   return;
                 }
-                alert('✅ Save Ho Gaya! File: ' + fileName);
+                alert('✅ Save Ho Gaya!');
                 return;
               }
-              // 2. Browser wala
-              let a = document.createElement('a');
-              a.href = dataUrl; a.download = fileName;
+              let a = document.createElement('a'); a.href = dataUrl; a.download = fileName;
               document.body.appendChild(a); a.click(); a.remove();
-            }catch(e){
-              // 3. Last option - nayi tab
-              window.open(dataUrl, '_blank');
-              alert('Photo khul gayi - Upar 3 dot se Save kar lo!');
-            }
+            }catch(e){ window.open(dataUrl, '_blank'); }
           }
-          // Har purane Download <a> ko pakdo!
           document.addEventListener('click', function(e){
             let a = e.target.closest('a[download]');
             if(!a) return;
@@ -92,20 +115,20 @@ jobs:
           </script>
           """
               t = t.replace("</body>", func + "\n</body>")
-              print("✅ DOWNLOAD PAKKA FIX lag gaya!")
+              print("✅ Download fix lag gaya!")
           p.write_text(t, encoding="utf-8")
           print("✅ WWW READY!")
           PYEOF
           ls -R www
 
-      - name: 6 - Capacitor 6 + Filesystem + Share Banao - DOWNLOAD KE LIYE ZAROORI!
+      - name: 6 - Capacitor 6 + Filesystem + Share + Splash Banao
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON Banao - ADAPTIVE + LEGACY - DONO!
+      - name: 7 - YEHI WALA ICON + SPLASH Banao - Neela X Khatam!
         run: |
           npm install @capacitor/assets@3
           pip3 install Pillow
@@ -113,52 +136,73 @@ jobs:
           python3 -c "
           from PIL import Image
           src = 'assets/App_icon.jpg'
-          print('Icon:', src)
+          print('Splash Source:', src)
           img = Image.open(src).convert('RGB')
-          # POORA RAKHNA HAI - KAATNA NAHI!
+          # Icon ke liye - poora, kaata hua nahi!
           canvas = Image.new('RGB', (1024, 1024), (0, 0, 0))
-          img.thumbnail((1024, 1024), Image.LANCZOS)
-          x = (1024 - img.size[0]) // 2
-          y = (1024 - img.size[1]) // 2
-          canvas.paste(img, (x, y))
+          img2 = img.copy()
+          img2.thumbnail((1024, 1024), Image.LANCZOS)
+          x = (1024 - img2.size[0]) // 2
+          y = (1024 - img2.size[1]) // 2
+          canvas.paste(img2, (x, y))
           canvas.save('resources/icon.png', 'PNG')
-          canvas.save('resources/splash.png', 'PNG')
-          # Background - kaala solid - taake adaptive me sahi lage!
+          canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
           bg = Image.new('RGB', (1024, 1024), (0, 0, 0))
           bg.save('resources/icon-background.png', 'PNG')
-          canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
-          print('✅ icon.png + splash + background + foreground READY!')
+          # SPLASH ke liye - poori screen wala - 2732x2732 - kaale background pe beech me icon!
+          splash = Image.new('RGB', (2732, 2732), (0, 0, 0))
+          big = img.copy()
+          big.thumbnail((1200, 1200), Image.LANCZOS)
+          sx = (2732 - big.size[0]) // 2
+          sy = (2732 - big.size[1]) // 2
+          splash.paste(big, (sx, sy))
+          splash.save('resources/splash.png', 'PNG')
+          splash.save('resources/splash-dark.png', 'PNG')
+          print('✅ icon.png READY!')
+          print('✅ splash.png READY - YEHI WALA MYRA AI WALA - Neela X Nahi!')
           "
           ls -lh resources/
           npx @capacitor/assets generate --android
-          echo '===== AB ADAPTIVE + LEGACY DONO KO HAATH SE BHI PAKKA KARO! ====='
+          echo '===== SPLASH CONFIG - Kaala Background + No Spinner! ====='
+          python3 -c "
+          import json, pathlib
+          p = pathlib.Path('capacitor.config.json')
+          cfg = json.loads(p.read_text()) if p.exists() else {}
+          cfg['plugins'] = cfg.get('plugins', {})
+          cfg['plugins']['SplashScreen'] = {
+            'launchShowDuration': 2000,
+            'launchAutoHide': True,
+            'backgroundColor': '#000000',
+            'showSpinner': False,
+            'androidScaleType': 'CENTER_CROP',
+            'splashFullScreen': True,
+            'splashImmersive': True
+          }
+          p.write_text(json.dumps(cfg, indent=2))
+          print('✅ capacitor.config.json me SplashScreen kaala kar diya!')
+          print(p.read_text())
+          "
+          # Adaptive + Legacy dono ko pakka karo!
           python3 -c "
           from PIL import Image
           import glob, os
-          # Har mipmap folder me legacy + foreground dono ko TERA WALA bana do!
           src = Image.open('resources/icon.png')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
-              # Legacy icon - chhota size - 192 ke hisaab se resize
               folder = os.path.dirname(f)
               size = 192 if 'xxxhdpi' in folder else 144 if 'xxhdpi' in folder else 96 if 'xhdpi' in folder else 72 if 'hdpi' in folder else 48
-              s = src.resize((size, size), Image.LANCZOS)
-              s.save(f, 'PNG')
-              s.save(os.path.join(folder, 'ic_launcher_round.png'), 'PNG')
-              print('Fixed:', f)
+              src.resize((size, size), Image.LANCZOS).save(f, 'PNG')
+              src.resize((size, size), Image.LANCZOS).save(os.path.join(folder, 'ic_launcher_round.png'), 'PNG')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher_foreground.png'):
-              # Foreground - poora icon
               folder = os.path.dirname(f)
               size = 432 if 'xxxhdpi' in folder else 324 if 'xxhdpi' in folder else 216 if 'xhdpi' in folder else 162 if 'hdpi' in folder else 108
               s = src.resize((size, size), Image.LANCZOS)
-              # Foreground ko transparent background pe
               out = Image.new('RGBA', (size, size), (0,0,0,0))
               out.paste(s.convert('RGBA'), (0,0))
               out.save(f, 'PNG')
-              print('Fixed foreground:', f)
-          print('✅ SAB MIPMAP - TERA WALA ICON LAG GAYA!')
+          print('✅ SAB MIPMAP - TERA WALA ICON!')
           "
           npx cap sync android
-          echo "✅ ICON + SYNC HO GAYA!"
+          echo "✅ ICON + SPLASH + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -178,9 +222,10 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - Icon + Download PAKKA FIX!
+            🔥 MYRA v5.0 - Splash Fix!
             ✅ Icon - YEHI WALA MYRA AI WALA!
-            ✅ Download - Ab Share se Gallery me Save Hoga!
+            ✅ Splash - Professional Loading Screen - Neela X Khatam!
+            ✅ Download - Share se Gallery me Save Hoga!
             Neeche se APK Download Karo!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
