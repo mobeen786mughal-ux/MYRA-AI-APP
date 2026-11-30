@@ -11,12 +11,15 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       # 1. Code Lana
       - name: 1 - Code Lana
         uses: actions/checkout@v4
 
-      # 2. Node + Java + Android Setup - AUTO
+      # 2. Node + Java Setup - AUTO - SDK Wala Step HATA DIYA HAI!
       - name: 2 - Node Setup
         uses: actions/setup-node@v4
         with:
@@ -28,21 +31,28 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 4 - Android SDK Setup
-        uses: android-actions/setup-android@v3
+      # 3.5 - Pehle Se Pada SDK Check Karo - Install Nahi Karenge!
+      - name: 3.5 - Android SDK Check Karo
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls $ANDROID_HOME || echo "SDK yahan nahi, doosri jagah check karo"
+          ls /opt/android-sdk || true
+          ls ~/Android/Sdk || true
+          which java
+          java -version
 
-      # 5. Sab Files Check Karo - AUTO
-      - name: 5 - Files Check Karo
+      # 4. Sab Files Check Karo - AUTO
+      - name: 4 - Files Check Karo
         run: |
           echo "===== MYRA CHECK ====="
           ls -R
           echo "-----"
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; fi
           if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK"; else echo "❌ myra.jpg NAHI MILA!"; fi
-          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA - Check karo naam!"; ls -l assets/ || true; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; fi
 
-      # 6. Capacitor Project AUTO Banao
-      - name: 6 - Capacitor Project Banao - AUTO
+      # 5. Capacitor Project AUTO Banao
+      - name: 5 - Capacitor Project Banao - AUTO
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -50,8 +60,8 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      # 7. Icon AUTO Set Karo - App_icon.jpg Wala
-      - name: 7 - Icon AUTO Set Karo
+      # 6. Icon AUTO Set Karo - App_icon.jpg Wala
+      - name: 6 - Icon AUTO Set Karo
         run: |
           mkdir -p android/app/src/main/res/mipmap-xxxhdpi
           mkdir -p android/app/src/main/res/mipmap-xxhdpi
@@ -83,22 +93,22 @@ jobs:
             echo "✅ Icon Set Ho Gaya!"
           fi
 
-      # 8. APK AUTO Banao
-      - name: 8 - APK Banao - AUTO
+      # 7. APK AUTO Banao
+      - name: 7 - APK Banao - AUTO
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      # 9. APK Ko Artifacts Me Daalo - Taake Download Ho Sake
-      - name: 9 - APK Upload Karo
+      # 8. APK Ko Artifacts Me Daalo
+      - name: 8 - APK Upload Karo
         uses: actions/upload-artifact@v4
         with:
           name: MYRA-v5.0-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
-      # 10. Agar Release Banaya Hai To Usi Me APK Daal Do - AUTO
-      - name: 10 - Release Me APK Daalo - AUTO
+      # 9. Agar Release Banaya Hai To Usi Me APK Daal Do - AUTO
+      - name: 9 - Release Me APK Daalo - AUTO
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
