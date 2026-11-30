@@ -20,11 +20,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3 - Java Setup - JAVA 21 FIX! YEHI ASLI FIX HAI!
+      - name: 3 - Java Setup - Java 17 + Capacitor 6 - STABLE WALA!
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
       - name: 3.5 - Android SDK FIX
         run: |
@@ -48,17 +48,17 @@ jobs:
           cp -r assets www/assets
           ls -R www
 
-      - name: 6 - Capacitor Banao - LATEST - Java 21 Ke Saath!
+      - name: 6 - Capacitor 6 Banao - STABLE! - Duplicate Wala Masla Nahi Hoga!
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
           npx cap sync android
 
       - name: 7 - TERA WALA ICON Banao - Koi Cheez Miss Nahi!
         run: |
-          npm install @capacitor/assets
+          npm install @capacitor/assets@6
           pip3 install Pillow
           mkdir -p resources
           python3 -c "
