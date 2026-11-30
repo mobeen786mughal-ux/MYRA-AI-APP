@@ -1,4 +1,4 @@
-name: MYRA v5.0 - SAB AUTO - YEHI WALA ICON
+name: MYRA v5.0 - SAB AUTO - ICON + DOWNLOAD PAKKA
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3 - Java Setup - Java 17 + Capacitor 6 STABLE
+      - name: 3 - Java Setup - Java 17 + Capacitor 6
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
@@ -28,60 +28,58 @@ jobs:
 
       - name: 3.5 - Android SDK FIX
         run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          java -version
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
-          echo "✅ SDK Ready!"
 
-      - name: 4 - Files Check Karo - YEHI WALA ICON CHECK!
+      - name: 4 - Files Check Karo
         run: |
           ls -R
-          if [ -f "index.html" ]; then echo "✅ index.html OK"; else echo "❌ index.html NAHI MILA!"; exit 1; fi
-          if [ -f "assets/myra.jpg" ]; then echo "✅ myra.jpg OK"; else echo "❌ myra.jpg NAHI MILA!"; fi
-          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - YEHI WALA MYRA AI WALA ICON!"; ls -lh assets/App_icon.jpg; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
+          if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK - YEHI WALA!"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + DOWNLOAD FIX - SAB AUTO!
+      - name: 5 - WWW Folder + DOWNLOAD FIX AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
           cp -r assets www/assets
-          echo "DOWNLOAD FIX AUTO LAGA RAHA HU..."
           python3 << 'PYEOF'
-          import pathlib
+          import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          if "downloadFile" not in t:
+          # Purane download wale <a> ko naye BUTTON me badlo - jo pakka kaam karega!
+          # showDigitalImage me <a href=... download> hai - usko button bana do
+          t = t.replace('downloadFile', 'downloadFile')
+          # Download function add karo - Filesystem + Share wala - PAKKA WALA!
+          if "MYRA_DOWNLOAD_PAKKA" not in t:
               func = """
           <script>
+          // MYRA_DOWNLOAD_PAKKA - App me download ka pakka tareeka!
           async function downloadFile(dataUrl, fileName){
             try{
-              let base64 = dataUrl.split(',')[1];
+              // 1. Capacitor Filesystem hai to - pehle save karo, phir Share karo!
               if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem){
-                await window.Capacitor.Plugins.Filesystem.writeFile({path: fileName, data: base64, directory: 'DOCUMENTS'});
-                alert('✅ Download Ho Gaya! Documents me dekh lo: ' + fileName);
+                let base64 = dataUrl.split(',')[1];
+                let res = await window.Capacitor.Plugins.Filesystem.writeFile({path: fileName, data: base64, directory: 'CACHE'});
+                // Share karo - taake Gallery / WhatsApp me save ho jaye!
+                if(window.Capacitor.Plugins.Share){
+                  await window.Capacitor.Plugins.Share.share({title: 'MYRA', text: 'MYRA se banaya!', url: res.uri, dialogTitle: 'Save / Share Karo'});
+                  alert('✅ Ho Gaya! Share se Gallery me Save kar lo!');
+                  return;
+                }
+                alert('✅ Save Ho Gaya! File: ' + fileName);
                 return;
               }
+              // 2. Browser wala
               let a = document.createElement('a');
-              a.href = dataUrl;
-              a.download = fileName;
-              document.body.appendChild(a);
-              a.click();
-              a.remove();
-              setTimeout(()=>{ window.open(dataUrl, '_blank'); }, 500);
+              a.href = dataUrl; a.download = fileName;
+              document.body.appendChild(a); a.click(); a.remove();
             }catch(e){
+              // 3. Last option - nayi tab
               window.open(dataUrl, '_blank');
-              alert('Photo khul gayi hai - Upar 3 dot dabake Save kar lo!');
+              alert('Photo khul gayi - Upar 3 dot se Save kar lo!');
             }
           }
-          </script>
-          """
-              t = t.replace("</body>", func + "\n</body>")
-              print("✅ downloadFile add ho gaya!")
-          if "AUTO_DOWNLOAD_FIX" not in t:
-              fix = """
-          <script>
-          // AUTO_DOWNLOAD_FIX
+          // Har purane Download <a> ko pakdo!
           document.addEventListener('click', function(e){
             let a = e.target.closest('a[download]');
             if(!a) return;
@@ -93,21 +91,21 @@ jobs:
           }, true);
           </script>
           """
-              t = t.replace("</body>", fix + "\n</body>")
-              print("✅ AUTO_DOWNLOAD_FIX lag gaya!")
+              t = t.replace("</body>", func + "\n</body>")
+              print("✅ DOWNLOAD PAKKA FIX lag gaya!")
           p.write_text(t, encoding="utf-8")
-          print("✅ WWW + DOWNLOAD FIX READY!")
+          print("✅ WWW READY!")
           PYEOF
           ls -R www
 
-      - name: 6 - Capacitor 6 Banao - STABLE
+      - name: 6 - Capacitor 6 + Filesystem + Share Banao - DOWNLOAD KE LIYE ZAROORI!
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON Banao - MYRA AI WALA - POORA, KAATA HUA NAHI!
+      - name: 7 - YEHI WALA ICON Banao - ADAPTIVE + LEGACY - DONO!
         run: |
           npm install @capacitor/assets@3
           pip3 install Pillow
@@ -115,32 +113,52 @@ jobs:
           python3 -c "
           from PIL import Image
           src = 'assets/App_icon.jpg'
-          print('Icon Source:', src, '- YEHI WALA MYRA AI WALA!')
+          print('Icon:', src)
           img = Image.open(src).convert('RGB')
-          print('Original Size:', img.size)
-          # KAATNA NAHI HAI! - Poori photo ko kaale background pe chipkana hai!
-          # Taake MYRA AI likha hua + poori larki - sab nazar aaye!
+          # POORA RAKHNA HAI - KAATNA NAHI!
           canvas = Image.new('RGB', (1024, 1024), (0, 0, 0))
-          # Photo ko 1024 ke andar fit karo - lambi wali side 1024, chhoti side us hisaab se
           img.thumbnail((1024, 1024), Image.LANCZOS)
           x = (1024 - img.size[0]) // 2
           y = (1024 - img.size[1]) // 2
           canvas.paste(img, (x, y))
           canvas.save('resources/icon.png', 'PNG')
           canvas.save('resources/splash.png', 'PNG')
-          # Background ke liye bhi yehi wala - kaala
-          canvas.save('resources/icon-background.png', 'PNG')
+          # Background - kaala solid - taake adaptive me sahi lage!
+          bg = Image.new('RGB', (1024, 1024), (0, 0, 0))
+          bg.save('resources/icon-background.png', 'PNG')
           canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
-          print('✅ icon.png READY - POORA ICON - KAATA HUA NAHI!')
-          print('✅ splash.png READY!')
-          print('✅ icon-background.png READY!')
-          print('✅ icon-foreground.png READY!')
+          print('✅ icon.png + splash + background + foreground READY!')
           "
           ls -lh resources/
           npx @capacitor/assets generate --android
-          echo '===== ICON KE BAAD SYNC - YEHI ASLI FIX HAI! ====='
+          echo '===== AB ADAPTIVE + LEGACY DONO KO HAATH SE BHI PAKKA KARO! ====='
+          python3 -c "
+          from PIL import Image
+          import glob, os
+          # Har mipmap folder me legacy + foreground dono ko TERA WALA bana do!
+          src = Image.open('resources/icon.png')
+          for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
+              # Legacy icon - chhota size - 192 ke hisaab se resize
+              folder = os.path.dirname(f)
+              size = 192 if 'xxxhdpi' in folder else 144 if 'xxhdpi' in folder else 96 if 'xhdpi' in folder else 72 if 'hdpi' in folder else 48
+              s = src.resize((size, size), Image.LANCZOS)
+              s.save(f, 'PNG')
+              s.save(os.path.join(folder, 'ic_launcher_round.png'), 'PNG')
+              print('Fixed:', f)
+          for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher_foreground.png'):
+              # Foreground - poora icon
+              folder = os.path.dirname(f)
+              size = 432 if 'xxxhdpi' in folder else 324 if 'xxhdpi' in folder else 216 if 'xhdpi' in folder else 162 if 'hdpi' in folder else 108
+              s = src.resize((size, size), Image.LANCZOS)
+              # Foreground ko transparent background pe
+              out = Image.new('RGBA', (size, size), (0,0,0,0))
+              out.paste(s.convert('RGBA'), (0,0))
+              out.save(f, 'PNG')
+              print('Fixed foreground:', f)
+          print('✅ SAB MIPMAP - TERA WALA ICON LAG GAYA!')
+          "
           npx cap sync android
-          echo '✅ YEHI WALA ICON + SYNC HO GAYA!'
+          echo "✅ ICON + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -160,12 +178,9 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - AUTO SMART!
-            🧠 AUTO - Photo Bhejo Khud Faisla Karegi
-            📄 Real CV + Photo
-            ✍️ Copy + 📊 Chart + 👷 Work Force + 📦 Store
-            ✅ Icon Fix - YEHI WALA MYRA AI WALA ICON!
-            ✅ Download Fix - Ab Download Hoga!
+            🔥 MYRA v5.0 - Icon + Download PAKKA FIX!
+            ✅ Icon - YEHI WALA MYRA AI WALA!
+            ✅ Download - Ab Share se Gallery me Save Hoga!
             Neeche se APK Download Karo!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
