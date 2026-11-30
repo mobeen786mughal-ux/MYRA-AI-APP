@@ -20,15 +20,16 @@ jobs:
         with:
           node-version: '20'
 
-      - name: 3 - Java Setup
+      - name: 3 - Java Setup - JAVA 21 FIX! YEHI ASLI FIX HAI!
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: 3.5 - Android SDK FIX
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
+          java -version
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
           echo "✅ SDK Ready!"
@@ -47,10 +48,10 @@ jobs:
           cp -r assets www/assets
           ls -R www
 
-      - name: 6 - Capacitor 7 Banao
+      - name: 6 - Capacitor Banao - LATEST - Java 21 Ke Saath!
         run: |
           npm init -y
-          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
           npx cap sync android
@@ -78,17 +79,11 @@ jobs:
           ls -lh resources/
           npx @capacitor/assets generate --android || echo "Assets me masla - phir bhi build chalega!"
 
-      - name: 8 - APK Banao - CHHOTA ERROR DIKHAYEGA!
+      - name: 8 - APK Banao - AUTO
         run: |
           cd android
           chmod +x gradlew
-          echo "===== BUILD START - STACK TRACE NAHI HOGA ====="
-          ./gradlew assembleDebug 2>&1 | tee ../build.log || true
-          echo "===== ===== ===== ASLI ERROR YAHAN HAI ===== ===== ====="
-          grep -A 25 "What went wrong" ../build.log || echo "What went wrong nahi mila - poora log dekho:"
-          echo "===== AAKHRI 30 LINE ====="
-          tail -n 30 ../build.log
-          if [ -f "app/build/outputs/apk/debug/app-debug.apk" ]; then echo "✅ APK BAN GAYA!"; else echo "❌ APK NAHI BANA"; exit 1; fi
+          ./gradlew assembleDebug
 
       - name: 9 - APK Upload Karo
         uses: actions/upload-artifact@v4
