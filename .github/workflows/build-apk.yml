@@ -1,4 +1,4 @@
-name: MYRA v5.0 - NATIVE TTS - PHONE WALA - SAB AUTO
+name: MYRA v5.0 - NATIVE TTS FIXED - SAB AUTO
 
 on:
   push:
@@ -46,8 +46,7 @@ jobs:
           import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # ===== NATIVE TTS FIX - WebView wala chhoro, Phone wala lagao! =====
-          # Pehle wala TTS hatao - jo kehta tha "Is phone me TTS nahi hai!"
+          # NATIVE TTS - Phone wala - English (India)
           t = re.sub(r'// MYRA_TTS.*?testTTS = function.*?};', '', t, flags=re.DOTALL)
           t = t.replace("if(!('speechSynthesis' in window)){ alert('⚠️ Is phone me TTS nahi hai!'); return; }", "")
           if "MYRA_NATIVE_TTS" not in t:
@@ -60,23 +59,12 @@ jobs:
               text = String(text).replace(/[#*`_\\[\\]{}<>|]/g,' ').replace(/\\s+/g,' ').slice(0, 400);
               if(!text.trim()) return;
               console.log('🔊 Native TTS bol raha hai - English (India):', text.slice(0,50));
-              // 1. PEHLE - Phone wala Native TTS - YEHI ASLI HAI!
               if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){
-                try{
-                  await window.Capacitor.Plugins.TextToSpeech.stop();
-                }catch(e){}
-                await window.Capacitor.Plugins.TextToSpeech.speak({
-                  text: text,
-                  lang: 'en-IN',
-                  rate: 1.0,
-                  pitch: 1.0,
-                  volume: 1.0,
-                  category: 'ambient'
-                });
+                try{ await window.Capacitor.Plugins.TextToSpeech.stop(); }catch(e){}
+                await window.Capacitor.Plugins.TextToSpeech.speak({ text: text, lang: 'en-IN', rate: 1.0, pitch: 1.0, volume: 1.0, category: 'ambient' });
                 console.log('✅ Native TTS bol diya - English (India) me!');
                 return;
               }
-              // 2. Agar Native na ho to - WebView wala try karo - Alert mat dikhao!
               if('speechSynthesis' in window){
                 try{
                   window.speechSynthesis.cancel();
@@ -86,26 +74,21 @@ jobs:
                     let voices = window.speechSynthesis.getVoices() || [];
                     let v = voices.find(v=>v.lang === 'en-IN') || voices.find(v=>/en[-_]IN/i.test(v.lang)) || voices.find(v=>/en/i.test(v.lang)) || voices[0];
                     if(v) u.voice = v;
-                    u.lang = 'en-IN';
-                    u.rate = 0.95; u.pitch = 1.0; u.volume = 1.0;
+                    u.lang = 'en-IN'; u.rate = 0.95; u.pitch = 1.0; u.volume = 1.0;
                     window.speechSynthesis.speak(u);
                     setTimeout(()=>{ try{ window.speechSynthesis.resume(); }catch(e){} }, 250);
                   }, 120);
                   return;
                 }catch(e){ console.log('WebView TTS fail:', e.message); }
               }
-              // 3. Dono na chale to - Chup mat raho - bas console me likho - Alert mat dikhao!
               console.log('⚠️ TTS available nahi - koi alert nahi dikhana!');
             }catch(e){ console.log('TTS masla:', e.message); }
           };
           window.testTTS = function(){ speakText('Hello! I am MYRA! Ab main English India wali zuban me bol rahi hoon!'); };
-          // App khulte hi TTS ko jaga do - taake pehli baar bhi bole!
-          window.addEventListener('load', ()=>{ setTimeout(()=>{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){ window.Capacitor.Plugins.TextToSpeech.getSupportedLanguages().then(r=>console.log('TTS Languages:', r)).catch(()=>{}); } }, 1500); });
           </script>
           """
               t = t.replace("</body>", tts + "\n</body>")
-              print("✅ NATIVE TTS lag gaya - Phone wala - English (India)!")
-          # Purana splash hatao, naya LOADING ONLY lagao
+              print("✅ NATIVE TTS lag gaya!")
           t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
           t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
           if "MYRA_LOADING_ONLY" not in t:
@@ -139,7 +122,6 @@ jobs:
           """
               t = t.replace("<body>", "<body>\n" + splash)
               print("✅ LOADING ONLY Splash lag gaya!")
-          # GROQ PERSIST
           if "MYRA_GROQ_PERSIST" not in t:
               fix = """
           <script>
@@ -151,7 +133,6 @@ jobs:
               t = t.replace("</body>", fix + "\n</body>")
               t = t.replace("localStorage.setItem('groqKey',groqKey);", "saveGroqKeyPersist(groqKey);")
               print("✅ GROQ PERSIST lag gaya!")
-          # FETCH RETRY
           if "MYRA_FETCH_FIX" not in t:
               fetch_fix = """
           <script>
@@ -161,7 +142,6 @@ jobs:
           """
               t = t.replace("</body>", fetch_fix + "\n</body>")
               print("✅ FETCH RETRY lag gaya!")
-          # CAMERA
           if "MYRA_CAMERA_FEATURE" not in t:
               cam = """
           <!-- MYRA_CAMERA_FEATURE -->
@@ -237,16 +217,16 @@ jobs:
           PYEOF
           ls -R www
 
-      - name: 6 - Capacitor 6 + Native TTS + Filesystem + Share + Splash + Preferences Banao
+      - name: 6 - Capacitor 6 + Native TTS FIXED + Filesystem + Share + Splash + Preferences Banao
         run: |
           npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6 @capacitor-community/text-to-speech@6
+          npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6 @capacitor-community/text-to-speech@5.0.0
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
       - name: 7 - YEHI WALA ICON + FULL PERMISSION + NETWORK FIX Banao!
         run: |
-          npm install @capacitor/assets@3
+          npm install --legacy-peer-deps @capacitor/assets@3
           pip3 install Pillow
           mkdir -p resources
           python3 -c "
@@ -314,7 +294,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + FULL PERMISSION + NATIVE TTS + SYNC HO GAYA!"
+          echo "✅ ICON + FULL PERMISSION + NATIVE TTS FIXED + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -334,8 +314,8 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - NATIVE TTS - Phone Wala!
-            🔊 Ab MYRA Phone Wale TTS se Bolegi - English (India) - Jo phone me laga hai!
+            🔥 MYRA v5.0 - NATIVE TTS FIXED!
+            🔊 Ab MYRA Phone Wale TTS se Bolegi - English (India) - Build Error Fix!
             📸 Camera - Photo lo, parho, error theek karo!
             ✅ Full Permission - Sab!
             Neeche se APK Download Karo!
