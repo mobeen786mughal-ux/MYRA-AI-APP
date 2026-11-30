@@ -1,4 +1,4 @@
-name: MYRA v5.0 - FULL PERMISSION + SAB AUTO
+name: MYRA v5.0 - CAMERA + FULL PERMISSION - SAB AUTO
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + FULL PERMISSION ASK + LOADING ONLY + DOWNLOAD FIX - SAB AUTO!
+      - name: 5 - WWW Folder + CAMERA + FULL PERMISSION + LOADING + DOWNLOAD - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -46,7 +46,7 @@ jobs:
           import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # Purana full photo splash hatao
+          # Purana splash hatao
           t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
           t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
           # Naya LOADING ONLY splash
@@ -65,7 +65,7 @@ jobs:
             let w = 0;
             let bar = document.getElementById('splashBar');
             let txt = document.getElementById('splashText');
-            let msgs = ['MYRA khul rahi hai...', 'Permissions check ho raha hai...', 'Ready hai!'];
+            let msgs = ['MYRA khul rahi hai...', 'Camera ready ho raha hai...', 'Ready hai!'];
             let i = setInterval(()=>{
               w += 18;
               if(bar) bar.style.width = Math.min(w, 100) + '%';
@@ -81,24 +81,102 @@ jobs:
           """
               t = t.replace("<body>", "<body>\n" + splash)
               print("✅ LOADING ONLY Splash lag gaya!")
-          # FULL PERMISSION ASK - App khulte hi sab permission mango!
+          # ===== CAMERA FEATURE - SAB SE KAAM KA! =====
+          if "MYRA_CAMERA_FEATURE" not in t:
+              cam = """
+          <!-- MYRA_CAMERA_FEATURE - Camera se photo lo, parho, error theek karo! -->
+          <div id="cameraBox" style="position:fixed;inset:0;background:#000;z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px">
+            <video id="camVideo" autoplay playsinline style="width:100%;max-width:480px;border-radius:16px;border:2px solid #ff2d55;background:#111"></video>
+            <canvas id="camCanvas" style="display:none"></canvas>
+            <p style="color:#fff;font-size:13px;margin:10px 0;text-align:center">📸 Photo ke andar jo bhi hai - MYRA parhegi - batayegi - error hoga to theek karegi!</p>
+            <div style="display:flex;gap:10px;width:100%;max-width:480px">
+              <button onclick="capturePhoto()" style="flex:1;background:#ff2d55;color:#fff;padding:16px;border:none;border-radius:99px;font-weight:900;font-size:16px">📸 PHOTO LO</button>
+              <button onclick="closeCamera()" style="flex:1;background:#333;color:#fff;padding:16px;border:none;border-radius:99px;font-weight:700">✖️ Band Karo</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+              <button onclick="setCamPrompt('read')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">📖 Photo Parho</button>
+              <button onclick="setCamPrompt('error')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">🛠️ Error Theek Karo</button>
+              <button onclick="setCamPrompt('make')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">✨ Is Se Kuch Banao</button>
+            </div>
+            <p id="camModeText" style="color:#ff8fa3;font-size:12px;margin-top:8px">Mode: Photo Parho - Photo lo, MYRA parh degi!</p>
+          </div>
+          <script>
+          // MYRA_CAMERA_FEATURE
+          let camStream = null;
+          let camMode = 'read';
+          function setCamPrompt(m){
+            camMode = m;
+            let txt = document.getElementById('camModeText');
+            if(m === 'read') txt.innerText = 'Mode: Photo Parho - Photo lo, MYRA batayegi isme kya hai!';
+            if(m === 'error') txt.innerText = 'Mode: Error Theek Karo - Photo lo, MYRA error dhoond ke theek karegi!';
+            if(m === 'make') txt.innerText = 'Mode: Is Se Kuch Banao - Photo lo, MYRA is se naya bana degi!';
+            if(txt) txt.style.color = '#22c55e';
+          }
+          async function openCamera(){
+            try{
+              let box = document.getElementById('cameraBox');
+              box.style.display = 'flex';
+              camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false});
+              document.getElementById('camVideo').srcObject = camStream;
+            }catch(e){
+              alert('⚠️ Camera Permission Do!\\nSettings > Apps > MYRA > Permissions > Camera > Allow Karo!');
+            }
+          }
+          function closeCamera(){
+            if(camStream){ camStream.getTracks().forEach(tr=>tr.stop()); camStream = null; }
+            document.getElementById('cameraBox').style.display = 'none';
+          }
+          async function capturePhoto(){
+            try{
+              let v = document.getElementById('camVideo');
+              let c = document.getElementById('camCanvas');
+              c.width = v.videoWidth; c.height = v.videoHeight;
+              c.getContext('2d').drawImage(v, 0, 0);
+              let dataUrl = c.toDataURL('image/jpeg', 0.85);
+              closeCamera();
+              addMsg('ai', '📸 Photo le li! Ab parh raha hu... Mode: ' + camMode);
+              // Groq Vision se parho!
+              let prompt = '';
+              if(camMode === 'read') prompt = 'Is photo ko gaur se parho. Isme kya hai, kya likha hai, sab kuch detail me batao. Agar koi cheez, bill, copy, chart, board, machine, wiring hai to uske baare me poora batao. Urdu/Hindi me jawab do.';
+              if(camMode === 'error') prompt = 'Is photo ko gaur se dekho. Isme koi error, galti, galat hisaab, galat spelling, galat wiring, galat connection, galat bill hai to usko dhoondo. Error kya hai, kyun hai, aur usko kaise theek karna hai - step by step batao. Urdu/Hindi me jawab do.';
+              if(camMode === 'make') prompt = 'Is photo se naya kuch banao. Agar ye copy hai to isko digital me bana do. Agar ye koi cheez hai to iska naam, kaam, aur is se kya ban sakta hai - sab batao. Agar is photo se CV, list, chart, ya koi text ban sakta hai to wo bana do. Urdu/Hindi me jawab do.';
+              if(!groqKey){ addMsg('ai', '⚠️ Pehle Setting me Groq Key daalo!'); return; }
+              addMsg('ai', '⏳ Photo parh raha hu... 10 sec ruko!');
+              let small = await compressImage(dataUrl, 1000);
+              let text = '';
+              try{ text = await callVisionModel(VISION_MODEL_2026, small, prompt); }
+              catch(e){ text = await callVisionModel(VISION_FALLBACK_2026, small, prompt); }
+              // Agar error mode hai to smart database se bhi check karo!
+              if(camMode === 'error' || camMode === 'read'){
+                let smart = smartProcess(text);
+                text = smart;
+              }
+              addMsg('ai', '✅ Photo Parh Li!\\n\\n' + text.slice(0, 3000));
+              speakText(text.slice(0, 300));
+              // Agar copy/chart jaisa laga to digital bhi bana do!
+              if(camMode === 'make' || /copy|chart|list|bill|hisaab/i.test(text)){
+                setTimeout(()=>{ autoDecideAndRender(text); }, 800);
+              }
+            }catch(e){ addMsg('ai', '⚠️ Photo me masla: ' + e.message); }
+          }
+          </script>
+          """
+              t = t.replace("</body>", cam + "\n</body>")
+              print("✅ CAMERA FEATURE lag gaya!")
+              # Chips me Camera button bhi add karo!
+              t = t.replace('<button onclick="runFeature(\'pdfread\')">', '<button onclick="openCamera()">📸 Camera Se Photo Lo</button><button onclick="runFeature(\'pdfread\')">')
+              print("✅ Chips me Camera button lag gaya!")
+          # FULL PERMISSION ASK
           if "MYRA_FULL_PERMISSION" not in t:
               perm = """
           <script>
-          // MYRA_FULL_PERMISSION - Sab permission ek saath mango - taake kabhi Not Allowed na aaye!
           async function askAllPermissions(){
-            // Mic
-            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(tr=>tr.stop()); console.log('✅ Mic Allowed'); } }catch(e){ console.log('Mic not allowed:', e.message); }
-            // Camera - sirf check karo, stream band kar do
-            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({video:true}); s.getTracks().forEach(tr=>tr.stop()); console.log('✅ Camera Allowed'); } }catch(e){ console.log('Camera not allowed:', e.message); }
-            // Location
-            try{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(()=>console.log('✅ Location Allowed'), ()=>console.log('Location not allowed'), {timeout:3000}); } }catch(e){}
-            // Notification
+            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({audio:true}); s.getTracks().forEach(tr=>tr.stop()); } }catch(e){}
+            try{ if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){ let s = await navigator.mediaDevices.getUserMedia({video:true}); s.getTracks().forEach(tr=>tr.stop()); } }catch(e){}
+            try{ if(navigator.geolocation){ navigator.geolocation.getCurrentPosition(()=>{}, ()=>{}, {timeout:3000}); } }catch(e){}
             try{ if('Notification' in window && Notification.requestPermission){ await Notification.requestPermission(); } }catch(e){}
           }
-          // App khulte hi 1 sec baad sab mango!
           window.addEventListener('load', ()=>{ setTimeout(askAllPermissions, 1200); });
-          // Mic dabane se pehle bhi mango!
           async function askMicPermission(){
             try{
               if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
@@ -107,19 +185,14 @@ jobs:
                 return true;
               }
               return true;
-            }catch(e){
-              alert('⚠️ Mic Permission Do!\\n\\nSettings > Apps > MYRA > Permissions > Microphone > Allow Karo!\\n\\nPhir Dobara Mic Dabao!');
-              return false;
-            }
+            }catch(e){ alert('⚠️ Mic Permission Do!\\nSettings > Apps > MYRA > Permissions > Microphone > Allow Karo!'); return false; }
           }
           </script>
           """
               t = t.replace("</body>", perm + "\n</body>")
-              print("✅ FULL PERMISSION ASK lag gaya!")
-              # toggleMic me permission check daalo
-              if "function toggleMic" in t and "askMicPermission" not in t.split("function toggleMic")[1].split("}")[0]:
+              if "function toggleMic" in t:
                   t = t.replace("function toggleMic(){", "async function toggleMic(){ let _ok = await askMicPermission(); if(!_ok) return;")
-                  print("✅ toggleMic me permission check lag gaya!")
+              print("✅ FULL PERMISSION lag gaya!")
           if "downloadFile" not in t:
               func = """
           <script>
@@ -189,68 +262,24 @@ jobs:
           python3 << 'PYEOF'
           import json, pathlib, glob, os
           from PIL import Image
-          # Splash 0 sec
           p = pathlib.Path('capacitor.config.json')
           cfg = json.loads(p.read_text()) if p.exists() else {}
           cfg['plugins'] = cfg.get('plugins', {})
           cfg['plugins']['SplashScreen'] = {'launchShowDuration': 0, 'launchAutoHide': True, 'backgroundColor': '#000000', 'showSpinner': False, 'androidScaleType': 'CENTER_CROP', 'splashFullScreen': True, 'splashImmersive': True}
           p.write_text(json.dumps(cfg, indent=2))
           print('✅ Splash 0 sec!')
-          # ===== FULL PHONE PERMISSION - SAB KUCH - KOI CHEEZ MISS NAHI! =====
           man = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           mt = man.read_text()
-          FULL_PERMS = [
-            'android.permission.INTERNET',
-            'android.permission.ACCESS_NETWORK_STATE',
-            'android.permission.RECORD_AUDIO',
-            'android.permission.MODIFY_AUDIO_SETTINGS',
-            'android.permission.CAMERA',
-            'android.permission.FLASHLIGHT',
-            'android.permission.ACCESS_FINE_LOCATION',
-            'android.permission.ACCESS_COARSE_LOCATION',
-            'android.permission.ACCESS_LOCATION_EXTRA_COMMANDS',
-            'android.permission.CALL_PHONE',
-            'android.permission.READ_PHONE_STATE',
-            'android.permission.SEND_SMS',
-            'android.permission.RECEIVE_SMS',
-            'android.permission.READ_SMS',
-            'android.permission.READ_CONTACTS',
-            'android.permission.WRITE_CONTACTS',
-            'android.permission.READ_EXTERNAL_STORAGE',
-            'android.permission.WRITE_EXTERNAL_STORAGE',
-            'android.permission.READ_MEDIA_IMAGES',
-            'android.permission.READ_MEDIA_VIDEO',
-            'android.permission.READ_MEDIA_AUDIO',
-            'android.permission.POST_NOTIFICATIONS',
-            'android.permission.VIBRATE',
-            'android.permission.WAKE_LOCK',
-            'android.permission.BLUETOOTH',
-            'android.permission.BLUETOOTH_ADMIN',
-            'android.permission.BLUETOOTH_CONNECT',
-            'android.permission.BLUETOOTH_SCAN',
-            'android.permission.NFC',
-            'android.permission.REQUEST_INSTALL_PACKAGES',
-            'android.permission.SYSTEM_ALERT_WINDOW',
-            'android.permission.FOREGROUND_SERVICE',
-            'android.permission.RECEIVE_BOOT_COMPLETED',
-          ]
+          FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
           for perm in FULL_PERMS:
               if perm not in mt:
-                  # <application se pehle daal do!
                   mt = mt.replace('<application', f'    <uses-permission android:name="{perm}" />\n    <application', 1)
-                  print(f'✅ Added: {perm}')
-              else:
-                  print(f'Already: {perm}')
-          # Mic / Camera ke liye uses-feature bhi
           if 'android.hardware.microphone' not in mt:
               mt = mt.replace('<application', '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <uses-feature android:name="android.hardware.location" android:required="false" />\n    <application', 1)
           man.write_text(mt)
-          print('✅ FULL PHONE PERMISSION LAG GAYI - KOI CHEEZ MISS NAHI!')
-          print(man.read_text()[:4000])
-          # Drawable splash kaala
+          print('✅ FULL PHONE PERMISSION LAG GAYI!')
           for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
               Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
-          # Icon mipmap pakka
           src = Image.open('resources/icon.png')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
               folder = os.path.dirname(f)
@@ -267,7 +296,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + FULL PERMISSION + SPLASH + SYNC HO GAYA!"
+          echo "✅ ICON + FULL PERMISSION + CAMERA + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -287,9 +316,10 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - FULL PERMISSION!
-            ✅ Mic + Camera + Location + SMS + Call + Contacts + Storage + Bluetooth + NFC - SAB!
-            ✅ Loading - Sirf Logo + Loading Bar - Full Photo Khatam!
+            🔥 MYRA v5.0 - CAMERA WALA!
+            📸 Camera Se Photo Lo - MYRA Parhegi - Batayegi - Error Theek Karegi!
+            ✅ Mic + Camera + Full Permission - Sab!
+            ✅ Loading - Sirf Logo + Loading Bar!
             ✅ Icon - YEHI WALA MYRA AI WALA!
             ✅ Download - Share se Gallery me Save Hoga!
             Neeche se APK Download Karo!
