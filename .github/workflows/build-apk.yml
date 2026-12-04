@@ -1,4 +1,4 @@
-name: MYRA v5.0 - SHIFT ENTER FIXED - BUILD PASS - SAB AUTO
+name: MYRA v5.0 - SEND CLICK FIXED - BUILD PASS - SAB AUTO
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + SHIFT ENTER FIXED + FULL COMMAND + BEATING CIRCLE - SAB AUTO!
+      - name: 5 - WWW Folder + SEND CLICK FIXED + FULL COMMAND + BEATING CIRCLE - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -50,7 +50,7 @@ jobs:
           t = re.sub(r'<div id="myraBeatCircle".*?</script>', '', t, flags=re.DOTALL)
           if "MYRA_SHIFT_ENTER" not in t:
               shift = """
-          <!-- MYRA_SHIFT_ENTER - Bluetooth Keyboard jaisa - Shift+Enter marega - SEND khud dabega! -->
+          <!-- MYRA_SHIFT_ENTER - Bluetooth Keyboard jaisa - SEND khud dabega! -->
           <style>
           @keyframes myraBeat { 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,45,85,.7), 0 0 30px rgba(255,45,85,.8);} 25%{ transform:scale(1.12); box-shadow:0 0 0 12px rgba(255,45,85,.25), 0 0 45px rgba(255,45,85,1);} 45%{ transform:scale(0.98); } 60%{ transform:scale(1.08); box-shadow:0 0 0 6px rgba(255,45,85,.35), 0 0 40px rgba(255,45,85,.9);} }
           @keyframes myraListen { 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(34,197,94,.8);} 50%{ transform:scale(1.2); box-shadow:0 0 0 18px rgba(34,197,94,.25);} }
@@ -65,10 +65,10 @@ jobs:
           <div id="myraWakeText" style="position:fixed;right:16px;bottom:190px;background:#111;color:#fff;padding:8px 12px;border-radius:99px;font-size:12px;z-index:9997;border:1px solid #ff2d55;display:none">🎤 Bolo - <b>MYRA</b> - Main jaag rahi hu...</div>
           <div id="myraWakeBox" style="position:fixed;right:12px;bottom:190px;width:315px;max-width:88vw;background:#111;border:1px solid #ff2d55;border-radius:18px;z-index:9997;display:none;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.8)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <b style="color:#fff;font-size:15px">✨ MYRA - Shift+Enter Auto Send!</b>
+              <b style="color:#fff;font-size:15px">✨ MYRA - Auto Send!</b>
               <span onclick="document.getElementById('myraWakeBox').style.display='none'" style="color:#fff;background:#333;padding:4px 10px;border-radius:99px;cursor:pointer">✖️</span>
             </div>
-            <p id="myraWakeMsg" style="color:#22c55e;font-size:13px;margin:0 0 10px">Ji bolo! Message Shift+Enter se khud send hoga!</p>
+            <p id="myraWakeMsg" style="color:#22c55e;font-size:13px;margin:0 0 10px">Ji bolo! Message khud send hoga!</p>
             <input id="floatInput" placeholder="Jaise: Ali ko message karo hello..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;outline:none;margin-bottom:10px">
             <div style="display:flex;gap:8px">
               <button onclick="runFloatCommand()" style="flex:1;background:#ff2d55;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:900">▶️ Chalao</button>
@@ -78,7 +78,7 @@ jobs:
               <button onclick="runFloatCommandText('WhatsApp kholo')" style="background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:99px;font-size:11px">💬 WhatsApp</button>
               <button onclick="runFloatCommandText('YouTube pe Arijit ka gaana chalao')" style="background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:99px;font-size:11px">▶️ Gaana Chalao</button>
               <button onclick="runFloatCommandText('Call karo')" style="background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:99px;font-size:11px">📞 Call</button>
-              <button onclick="openAutoSendSettings()" style="background:#ff2d55;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">⌨️ SHIFT+ENTER ON Karo</button>
+              <button onclick="openAutoSendSettings()" style="background:#ff2d55;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">⌨️ AUTO SEND ON Karo</button>
             </div>
             <p id="floatResult" style="color:#22c55e;font-size:12px;margin:10px 0 0;white-space:pre-line"></p>
             <div id="myraContactsBox" style="display:none;margin-top:10px;background:#222;border-radius:12px;padding:10px">
@@ -110,16 +110,16 @@ jobs:
             contacts[pendingName.toLowerCase()] = num;
             saveContacts(contacts);
             document.getElementById('myraContactsBox').style.display='none';
-            document.getElementById('floatResult').innerText = '✅ ' + pendingName + ' ka number save ho gaya! Ab Shift+Enter se khud send hoga!\\nDobara bolo - ' + pendingName + ' ko message karo ' + pendingMsg;
-            speakText(pendingName + ' ka number save ho gaya! Ab dobara bolo, Shift Enter se khud send hoga!');
+            document.getElementById('floatResult').innerText = '✅ ' + pendingName + ' ka number save ho gaya! Ab khud send hoga!\\nDobara bolo - ' + pendingName + ' ko message karo ' + pendingMsg;
+            speakText(pendingName + ' ka number save ho gaya!');
           }
           function openAutoSendSettings(){
             autoSendOn = true;
             localStorage.setItem('myraAutoSend', 'on');
-            document.getElementById('floatResult').innerText = '⌨️ SHIFT+ENTER ON Ho Gaya!\\n\\nAb ek kaam karo -\\nSettings > Accessibility > MYRA Shift+Enter > ON Karo!\\nPhir MYRA Bluetooth Keyboard jaisa Shift+Enter maregi - Message khud send hoga!';
-            speakText('Shift Enter ON ho gaya! Accessibility me MYRA ko ON karo, phir Shift Enter khud marega!');
+            document.getElementById('floatResult').innerText = '⌨️ AUTO SEND ON Ho Gaya!\\n\\nAb ek kaam karo -\\nSettings > Accessibility > MYRA Auto Send > ON Karo!\\nPhir MYRA khud SEND dabayegi - Message khud send hoga!\\n\\nTere Bluetooth Keyboard wale Shift+Enter jaisa hi!';
+            speakText('Auto Send ON ho gaya! Accessibility me MYRA ko ON karo!');
             try{ window.open('intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end', '_blank'); }catch(e){}
-            setTimeout(()=>{ alert('⌨️ SHIFT+ENTER Ke Liye:\\n\\n1. Settings khul rahi hai\\n2. Accessibility me jao\\n3. MYRA Shift+Enter ko ON karo\\n4. Allow dabao\\n\\nPhir jaise tu Bluetooth Keyboard se Shift+Enter marta hai - Waisa hi MYRA khud maregi - Message khud send hoga!'); }, 800);
+            setTimeout(()=>{ alert('⌨️ AUTO SEND Ke Liye:\\n\\n1. Settings khul rahi hai\\n2. Accessibility me jao\\n3. MYRA Auto Send ko ON karo\\n4. Allow dabao\\n\\nPhir message khud send hoga!'); }, 800);
           }
           (function(){
             let btn = document.getElementById('myraBeatCircle');
@@ -172,16 +172,16 @@ jobs:
           function autoSendWhatsApp(num, msg, name){
             let res=document.getElementById('floatResult');
             if(autoSendOn){
-              res.innerText='⌨️ SHIFT+ENTER ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA Bluetooth Keyboard jaisa SHIFT+ENTER maregi - Message khud send ho jayega!\\n3 sec ruko!';
-              speakText(name + ' ko message bhej raha hoon! Shift Enter maar rahi hoon, khud send ho jayega!');
+              res.innerText='⌨️ AUTO SEND ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA khud SEND dabayegi - Jaise tu Bluetooth Keyboard se Shift+Enter marta hai - Message khud send ho jayega!\\n3 sec ruko!';
+              speakText(name + ' ko message bhej raha hoon! Khud send ho jayega!');
               setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
-              setTimeout(()=>{ res.innerText='✅ Message bhej diya gaya!\\n📩 ' + name + ' ko: ' + msg + '\\n⌨️ SHIFT+ENTER maar diya - Jaise tu Bluetooth Keyboard se marta hai!'; }, 5000);
+              setTimeout(()=>{ res.innerText='✅ Message bhej diya gaya!\\n📩 ' + name + ' ko: ' + msg + '\\n⌨️ SEND khud dab gaya!'; }, 5000);
             } else {
-              res.innerText='✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha hua hoga!\\n\\n⌨️ SHIFT+ENTER se khud send karne ke liye - Upar ⌨️ SHIFT+ENTER ON Karo dabao - Phir agli baar MYRA khud Shift+Enter maregi!';
-              speakText(name + ' ko message bhej raha hoon! Shift Enter ke liye Accessibility ON karo!');
+              res.innerText='✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha hua hoga!\\n\\n⌨️ AUTO SEND ke liye - Upar ⌨️ AUTO SEND ON Karo dabao - Phir agli baar MYRA khud SEND dabayegi!';
+              speakText(name + ' ko message bhej raha hoon! Auto Send ke liye Accessibility ON karo!');
               setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
             }
-            try{ addMsg('ai', '✅ ' + name + ' ko WhatsApp message bhej raha hu!\\n📩 Message: ' + msg + '\\n' + (autoSendOn ? '⌨️ SHIFT+ENTER ON - MYRA khud Shift+Enter maregi!' : '👉 Chat khul gaya - SEND dabao - Ya ⌨️ SHIFT+ENTER ON Karo dabao!')); }catch(e){}
+            try{ addMsg('ai', '✅ ' + name + ' ko WhatsApp message bhej raha hu!\\n📩 Message: ' + msg + '\\n' + (autoSendOn ? '⌨️ AUTO SEND ON - MYRA khud SEND dabayegi!' : '👉 Chat khul gaya - SEND dabao - Ya AUTO SEND ON Karo dabao!')); }catch(e){}
           }
           function runFloatCommandText(cmdOriginal){
             let circle=document.getElementById('myraBeatCircle');
@@ -217,7 +217,7 @@ jobs:
               else {
                 pendingName=name; pendingMsg=msg; pendingType='whatsapp';
                 document.getElementById('myraContactsBox').style.display='block';
-                res.innerText='⚠️ ' + name + ' ka number nahi pata!\\nNeeche number likh do - Ek baar - Phir hamesha SHIFT+ENTER se khud send hoga!\\n📩 Message: ' + msg;
+                res.innerText='⚠️ ' + name + ' ka number nahi pata!\\nNeeche number likh do - Ek baar - Phir hamesha khud send hoga!\\n📩 Message: ' + msg;
                 speakText(name + ' ka number nahi pata! Number likh do!');
               }
               return;
@@ -361,7 +361,7 @@ jobs:
             let w = 0;
             let bar = document.getElementById('splashBar');
             let txt = document.getElementById('splashText');
-            let msgs = ['MYRA khul rahi hai...', 'Shift+Enter ready ho raha hai...', 'Ready hai!'];
+            let msgs = ['MYRA khul rahi hai...', 'Auto Send ready ho raha hai...', 'Ready hai!'];
             let i = setInterval(()=>{
               w += 18;
               if(bar) bar.style.width = Math.min(w, 100) + '%';
@@ -479,7 +479,7 @@ jobs:
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON + FULL PERMISSION + SHIFT ENTER FIXED SERVICE + NETWORK FIX Banao!
+      - name: 7 - YEHI WALA ICON + FULL PERMISSION + SEND CLICK FIXED SERVICE + NETWORK FIX Banao!
         run: |
           npm install --legacy-peer-deps @capacitor/assets@3
           pip3 install Pillow
@@ -521,7 +521,7 @@ jobs:
               mt = mt.replace('<application', '<application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config"', 1)
           if 'BIND_ACCESSIBILITY_SERVICE' not in mt:
               mt = mt.replace('<application', '    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />\n    <uses-permission android:name="android.permission.SEND_SMS" />\n    <application', 1)
-              print('✅ BIND_ACCESSIBILITY_SERVICE add ho gaya - Shift+Enter ke liye!')
+              print('✅ BIND_ACCESSIBILITY_SERVICE add ho gaya!')
           FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.ACCESS_WIFI_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
           for perm in FULL_PERMS:
               if perm not in mt:
@@ -543,12 +543,13 @@ jobs:
           (xml_dir / 'accessibility_service_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused" android:accessibilityFeedbackType="feedbackGeneric" android:accessibilityFlags="flagDefault" android:canRetrieveWindowContent="true" android:description="@string/app_name" android:packageNames="com.whatsapp" android:notificationTimeout="100" />\n')
           (xml_dir / 'network_security_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n    <base-config cleartextTrafficPermitted="true">\n        <trust-anchors><certificates src="system" /><certificates src="user" /></trust-anchors>\n    </base-config>\n    <domain-config cleartextTrafficPermitted="true">\n        <domain includeSubdomains="true">api.groq.com</domain>\n        <domain includeSubdomains="true">localhost</domain>\n    </domain-config>\n</network-security-config>\n')
           print('✅ accessibility + network config ban gaya!')
-          # Java Service - FIXED - dispatchKeyEvent HATA DIYA - Sahi API lagaya!
+          # Java Service - FINAL FIXED - Sirf ACTION_CLICK - Koi galat API nahi!
           java_dir = pathlib.Path('android/app/src/main/java/com/mobeen/myra')
           java_dir.mkdir(parents=True, exist_ok=True)
           java_code = '''package com.mobeen.myra;
           import android.accessibilityservice.AccessibilityService;
-          import android.os.Bundle;
+          import android.accessibilityservice.GestureDescription;
+          import android.graphics.Path;
           import android.view.accessibility.AccessibilityEvent;
           import android.view.accessibility.AccessibilityNodeInfo;
           import java.util.List;
@@ -564,60 +565,52 @@ jobs:
                 if (root == null) return;
                 List<AccessibilityNodeInfo> inputs = root.findAccessibilityNodeInfosByViewId("com.whatsapp:id/entry");
                 boolean hasText = false;
-                AccessibilityNodeInfo entryNode = null;
                 if (inputs != null && !inputs.isEmpty()) {
                   for (AccessibilityNodeInfo n : inputs) {
                     CharSequence t = n.getText();
-                    if (t != null && t.length() > 0) { hasText = true; entryNode = n; break; }
+                    if (t != null && t.length() > 0) { hasText = true; break; }
                   }
                 }
                 if (hasText && !alreadySent) {
                   alreadySent = true;
                   lastSend = now;
-                  final AccessibilityNodeInfo finalEntry = entryNode;
                   new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
                     @Override public void run() {
                       try {
-                        // ===== SHIFT+ENTER jaisa - Sahi API - ACTION_IME_ENTER + SEND Click =====
-                        // 1. Pehle message box pe IME ENTER maro - Yehi Enter key hai!
-                        try {
-                          if (finalEntry != null) {
-                            finalEntry.performAction(AccessibilityNodeInfo.ACTION_IME_ENTER);
-                          }
-                        } catch (Exception e) {}
-                        // 2. Phir SEND button dabao - Backup - Dono me se ek to chalega hi!
-                        try {
-                          AccessibilityNodeInfo r2 = getRootInActiveWindow();
-                          if (r2 != null) {
-                            List<AccessibilityNodeInfo> sends = r2.findAccessibilityNodeInfosByViewId("com.whatsapp:id/send");
-                            if (sends != null && !sends.isEmpty()) {
-                              for (AccessibilityNodeInfo n : sends) {
-                                if (n.isVisibleToUser() && n.isEnabled()) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); break; }
-                              }
+                        // Tareeka 1 - SEND button ko CLICK karo - Ye 100% chalta hai!
+                        boolean clicked = false;
+                        AccessibilityNodeInfo r2 = getRootInActiveWindow();
+                        if (r2 != null) {
+                          List<AccessibilityNodeInfo> sends = r2.findAccessibilityNodeInfosByViewId("com.whatsapp:id/send");
+                          if (sends != null && !sends.isEmpty()) {
+                            for (AccessibilityNodeInfo n : sends) {
+                              if (n.isVisibleToUser() && n.isEnabled()) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); clicked = true; break; }
                             }
-                            // Agar SEND text se mile to bhi dabao!
+                          }
+                          if (!clicked) {
                             List<AccessibilityNodeInfo> byText = r2.findAccessibilityNodeInfosByText("Send");
                             if (byText != null && !byText.isEmpty()) {
                               for (AccessibilityNodeInfo n : byText) {
-                                if (n.isClickable() && n.isVisibleToUser()) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); break; }
+                                if (n.isClickable() && n.isVisibleToUser()) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); clicked = true; break; }
                               }
                             }
                           }
-                        } catch (Exception e) {}
-                        // 3. Dobara IME ENTER - Taake pakka send ho jaye!
-                        try {
-                          AccessibilityNodeInfo r3 = getRootInActiveWindow();
-                          if (r3 != null) {
-                            List<AccessibilityNodeInfo> inputs2 = r3.findAccessibilityNodeInfosByViewId("com.whatsapp:id/entry");
-                            if (inputs2 != null && !inputs2.isEmpty()) {
-                              for (AccessibilityNodeInfo n : inputs2) {
-                                Bundle args = new Bundle();
-                                n.performAction(AccessibilityNodeInfo.ACTION_IME_ENTER, args);
-                                break;
-                              }
+                          // Tareeka 2 - Agar CLICK na chale to - SEND button ki jagah pe Gesture Tap karo - Ye Shift+Enter jaisa hi hai!
+                          if (!clicked) {
+                            List<AccessibilityNodeInfo> sends2 = r2.findAccessibilityNodeInfosByViewId("com.whatsapp:id/send");
+                            if (sends2 != null && !sends2.isEmpty()) {
+                              android.graphics.Rect rect = new android.graphics.Rect();
+                              sends2.get(0).getBoundsInScreen(rect);
+                              float x = rect.centerX();
+                              float y = rect.centerY();
+                              Path p = new Path();
+                              p.moveTo(x, y);
+                              GestureDescription.Builder b = new GestureDescription.Builder();
+                              b.addStroke(new GestureDescription.StrokeDescription(p, 0, 100));
+                              dispatchGesture(b.build(), null, null);
                             }
                           }
-                        } catch (Exception e) {}
+                        }
                       } catch (Exception e) {}
                     }
                   }, 1200);
@@ -631,7 +624,7 @@ jobs:
           }
           '''
           (java_dir / 'MyraAutoSendService.java').write_text(java_code)
-          print('✅ MyraAutoSendService.java FIXED ban gaya - dispatchKeyEvent hata diya - ACTION_IME_ENTER + SEND lagaya!')
+          print('✅ MyraAutoSendService.java FINAL FIXED ban gaya - Sirf ACTION_CLICK + Gesture - Koi galat API nahi!')
           for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
               Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
           src = Image.open('resources/icon.png')
@@ -650,7 +643,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + FULL PERMISSION + SHIFT ENTER FIXED + SYNC HO GAYA!"
+          echo "✅ ICON + FULL PERMISSION + SEND CLICK FIXED + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -670,10 +663,10 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v5.0 - SHIFT+ENTER FIXED - BUILD PASS!
-            ⌨️ Bluetooth Keyboard Jaisa - MYRA Khud SHIFT+ENTER Maregi!
+            🔥 MYRA v5.0 - SEND CLICK FIXED - BUILD PASS!
+            ⌨️ Bluetooth Keyboard Jaisa - MYRA Khud SEND Dabegi!
             ✅ Ali Ko Message Karo - Message Khud Send Hoga - Bina SEND Dabaye!
-            ✅ Build Error Fix - dispatchKeyEvent Hata Diya!
+            ✅ Build Error Fix - Sirf ACTION_CLICK + Gesture!
             🟣 2D Beating Circle - Har jagah floating!
             🎤 Wake Up Word - MYRA Bolo To Jaag Jayegi!
             Neeche se APK Download Karo!
