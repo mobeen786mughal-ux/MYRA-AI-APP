@@ -1,1 +1,671 @@
+name: MYRA v5.0 - SHIFT ENTER AUTO SEND - SAB AUTO
 
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1 - Code Lana
+        uses: actions/checkout@v4
+
+      - name: 2 - Node Setup
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3 - Java Setup - Java 17 + Capacitor 6
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 3.5 - Android SDK FIX
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" || true
+
+      - name: 4 - Files Check Karo
+        run: |
+          ls -R
+          if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
+          if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
+
+      - name: 5 - WWW Folder + SHIFT ENTER AUTO SEND + FULL COMMAND + BEATING CIRCLE - SAB AUTO!
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          cp -r assets www/assets
+          python3 << 'PYEOF'
+          import pathlib, re
+          p = pathlib.Path("www/index.html")
+          t = p.read_text(encoding="utf-8", errors="ignore")
+          # Purana auto send hatao - naya SHIFT+ENTER wala lagayenge!
+          t = re.sub(r'<!-- MYRA_AUTO_SEND.*?MYRA_AUTO_SEND.*?-->', '', t, flags=re.DOTALL)
+          t = re.sub(r'<div id="myraBeatCircle".*?</script>', '', t, flags=re.DOTALL)
+          if "MYRA_SHIFT_ENTER" not in t:
+              shift = """
+          <!-- MYRA_SHIFT_ENTER - Bluetooth Keyboard jaisa - Shift+Enter marega - SEND khud dabega! -->
+          <style>
+          @keyframes myraBeat { 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(255,45,85,.7), 0 0 30px rgba(255,45,85,.8);} 25%{ transform:scale(1.12); box-shadow:0 0 0 12px rgba(255,45,85,.25), 0 0 45px rgba(255,45,85,1);} 45%{ transform:scale(0.98); } 60%{ transform:scale(1.08); box-shadow:0 0 0 6px rgba(255,45,85,.35), 0 0 40px rgba(255,45,85,.9);} }
+          @keyframes myraListen { 0%,100%{ transform:scale(1); box-shadow:0 0 0 0 rgba(34,197,94,.8);} 50%{ transform:scale(1.2); box-shadow:0 0 0 18px rgba(34,197,94,.25);} }
+          #myraBeatCircle{ animation: myraBeat 1.6s ease-in-out infinite; }
+          #myraBeatCircle.listen{ animation: myraListen 0.8s ease-in-out infinite !important; background: linear-gradient(135deg,#22c55e,#00e5ff) !important; }
+          #myraBeatCircle.working{ animation: myraListen 0.4s ease-in-out infinite !important; background: linear-gradient(135deg,#ff9a00,#ff2d55) !important; }
+          </style>
+          <div id="myraBeatCircle" style="position:fixed;right:16px;bottom:110px;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ff2d55,#ff9a00);display:flex;align-items:center;justify-content:center;z-index:9997;cursor:grab;border:3px solid #fff;touch-action:none;overflow:hidden">
+            <img src="assets/App_icon.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+            <div id="myraBeatDot" style="position:absolute;bottom:4px;right:4px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #fff"></div>
+          </div>
+          <div id="myraWakeText" style="position:fixed;right:16px;bottom:190px;background:#111;color:#fff;padding:8px 12px;border-radius:99px;font-size:12px;z-index:9997;border:1px solid #ff2d55;display:none">🎤 Bolo - <b>MYRA</b> - Main jaag rahi hu...</div>
+          <div id="myraWakeBox" style="position:fixed;right:12px;bottom:190px;width:315px;max-width:88vw;background:#111;border:1px solid #ff2d55;border-radius:18px;z-index:9997;display:none;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.8)">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+              <b style="color:#fff;font-size:15px">✨ MYRA - Shift+Enter Auto Send!</b>
+              <span onclick="document.getElementById('myraWakeBox').style.display='none'" style="color:#fff;background:#333;padding:4px 10px;border-radius:99px;cursor:pointer">✖️</span>
+            </div>
+            <p id="myraWakeMsg" style="color:#22c55e;font-size:13px;margin:0 0 10px">Ji bolo! Message Shift+Enter se khud send hoga!</p>
+            <input id="floatInput" placeholder="Jaise: Ali ko message karo hello..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;outline:none;margin-bottom:10px">
+            <div style="display:flex;gap:8px">
+              <button onclick="runFloatCommand()" style="flex:1;background:#ff2d55;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:900">▶️ Chalao</button>
+              <button onclick="startFloatMic()" style="flex:1;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:700">🎤 Bolo</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+              <button onclick="runFloatCommandText('WhatsApp kholo')" style="background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:99px;font-size:11px">💬 WhatsApp</button>
+              <button onclick="runFloatCommandText('YouTube pe Arijit ka gaana chalao')" style="background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:99px;font-size:11px">▶️ Gaana Chalao</button>
+              <button onclick="runFloatCommandText('Call karo')" style="background:#222;color:#fff;border:1px solid #333;padding:8px 10px;border-radius:99px;font-size:11px">📞 Call</button>
+              <button onclick="openAutoSendSettings()" style="background:#ff2d55;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">⌨️ SHIFT+ENTER ON Karo</button>
+            </div>
+            <p id="floatResult" style="color:#22c55e;font-size:12px;margin:10px 0 0;white-space:pre-line"></p>
+            <div id="myraContactsBox" style="display:none;margin-top:10px;background:#222;border-radius:12px;padding:10px">
+              <p style="color:#fff;font-size:12px;margin:0 0 8px">👤 Is bande ka number kya hai? Ek baar bata do, phir hamesha yaad rahega!</p>
+              <input id="contactNumberInput" placeholder="0300 1234567" style="width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;outline:none;margin-bottom:8px">
+              <button onclick="saveContactNumber()" style="width:100%;background:#22c55e;color:#fff;border:none;padding:10px;border-radius:99px;font-weight:900">✅ Save Karo - Phir Seedha Message Jayega!</button>
+            </div>
+            <button onclick="toggleWakeWord()" id="wakeBtn" style="width:100%;margin-top:12px;background:#222;color:#fff;border:1px solid #444;padding:10px;border-radius:99px;font-size:12px">🔔 Wake Word ON Hai - MYRA Bolo To Jaag Jayegi!</button>
+          </div>
+          <script>
+          // MYRA_SHIFT_ENTER - Bluetooth Keyboard jaisa!
+          let wakeOn = true, wakeRec = null, isAwake = false;
+          let pendingName = '', pendingMsg = '', pendingType = '';
+          let autoSendOn = localStorage.getItem('myraAutoSend') === 'on';
+          function getContacts(){ try{ return JSON.parse(localStorage.getItem('myraContacts')||'{}'); }catch(e){ return {}; } }
+          function saveContacts(c){ localStorage.setItem('myraContacts', JSON.stringify(c)); }
+          function findNumber(name){
+            let contacts = getContacts();
+            let key = String(name||'').toLowerCase().trim();
+            if(!key) return null;
+            if(contacts[key]) return contacts[key];
+            for(let k in contacts){ if(k.includes(key) || key.includes(k)) return contacts[k]; }
+            return null;
+          }
+          function saveContactNumber(){
+            let num = document.getElementById('contactNumberInput').value.replace(/\\D/g,'');
+            if(num.startsWith('0')) num = '92' + num.slice(1);
+            if(num.length < 10){ alert('⚠️ Number sahi likho! Jaise 03001234567'); return; }
+            let contacts = getContacts();
+            contacts[pendingName.toLowerCase()] = num;
+            saveContacts(contacts);
+            document.getElementById('myraContactsBox').style.display='none';
+            document.getElementById('floatResult').innerText = '✅ ' + pendingName + ' ka number save ho gaya! Ab Shift+Enter se khud send hoga!\\nDobara bolo - ' + pendingName + ' ko message karo ' + pendingMsg;
+            speakText(pendingName + ' ka number save ho gaya! Ab dobara bolo, Shift Enter se khud send hoga!');
+          }
+          function openAutoSendSettings(){
+            autoSendOn = true;
+            localStorage.setItem('myraAutoSend', 'on');
+            document.getElementById('floatResult').innerText = '⌨️ SHIFT+ENTER ON Ho Gaya!\\n\\nAb ek kaam karo -\\nSettings > Accessibility > MYRA Shift+Enter > ON Karo!\\nPhir MYRA Bluetooth Keyboard jaisa Shift+Enter maregi - Message khud send hoga!\\n\\nTere Bluetooth Keyboard jaisa hi - Bas MYRA khud maregi!';
+            speakText('Shift Enter ON ho gaya! Accessibility me MYRA ko ON karo, phir Shift Enter khud marega!');
+            try{ window.open('intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end', '_blank'); }catch(e){}
+            setTimeout(()=>{ alert('⌨️ SHIFT+ENTER Ke Liye:\\n\\n1. Settings khul rahi hai\\n2. Accessibility me jao\\n3. MYRA Shift+Enter ko ON karo\\n4. Allow dabao\\n\\nPhir jaise tu Bluetooth Keyboard se Shift+Enter marta hai - Waisa hi MYRA khud maregi - Message khud send hoga!'); }, 800);
+          }
+          (function(){
+            let btn = document.getElementById('myraBeatCircle');
+            let dragging=false, sx=0, sy=0, ox=0, oy=0, moved=false;
+            btn.addEventListener('touchstart', e=>{ dragging=true; moved=false; let touch=e.touches[0]; sx=touch.clientX; sy=touch.clientY; let r=btn.getBoundingClientRect(); ox=r.left; oy=r.top; }, {passive:true});
+            btn.addEventListener('touchmove', e=>{ if(!dragging) return; let touch=e.touches[0]; if(Math.abs(touch.clientX-sx)>8 || Math.abs(touch.clientY-sy)>8) moved=true; btn.style.left=(ox+touch.clientX-sx)+'px'; btn.style.right='auto'; btn.style.top=(oy+touch.clientY-sy)+'px'; btn.style.bottom='auto'; }, {passive:true});
+            btn.addEventListener('touchend', ()=>{ dragging=false; if(!moved) onBeatCircleTap(); }, {passive:true});
+            btn.addEventListener('click', ()=>{ if(!moved) onBeatCircleTap(); });
+          })();
+          function onBeatCircleTap(){
+            let box=document.getElementById('myraWakeBox');
+            if(box.style.display==='none' || !box.style.display){ box.style.display='block'; document.getElementById('myraWakeText').style.display='none'; startFloatMic(); }
+            else box.style.display='none';
+          }
+          function toggleWakeWord(){
+            wakeOn=!wakeOn;
+            let b=document.getElementById('wakeBtn');
+            if(wakeOn){ b.innerText='🔔 Wake Word ON Hai - MYRA Bolo To Jaag Jayegi!'; b.style.background='#222'; startWakeWord(); }
+            else { b.innerText='🔕 Wake Word OFF Hai - Dabake Jagao!'; b.style.background='#ff2d55'; if(wakeRec){ try{wakeRec.stop();}catch(e){} } }
+          }
+          function startWakeWord(){
+            try{
+              let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+              if(!SR || !wakeOn) return;
+              wakeRec=new SR(); wakeRec.lang='ur-PK'; wakeRec.continuous=true; wakeRec.interimResults=true;
+              wakeRec.onresult=(e)=>{ try{ let last=e.results[e.results.length-1][0].transcript.toLowerCase(); if(last.includes('myra')||last.includes('maira')||last.includes('mera')||last.includes('maya')) onWakeUp(); }catch(err){} };
+              wakeRec.onend=()=>{ if(wakeOn && !isAwake) setTimeout(startWakeWord, 800); };
+              wakeRec.onerror=()=>{ if(wakeOn && !isAwake) setTimeout(startWakeWord, 1500); };
+              wakeRec.start();
+              document.getElementById('myraWakeText').style.display='block';
+              setTimeout(()=>{ document.getElementById('myraWakeText').style.display='none'; }, 5000);
+            }catch(e){}
+          }
+          function onWakeUp(){
+            if(isAwake) return; isAwake=true;
+            try{ if(wakeRec) wakeRec.stop(); }catch(e){}
+            let circle=document.getElementById('myraBeatCircle'); circle.classList.add('listen');
+            document.getElementById('myraWakeBox').style.display='block';
+            document.getElementById('myraWakeMsg').innerText='Ji bolo! Main jaag gayi! Poora command do!';
+            document.getElementById('floatResult').innerText='✨ MYRA jaag gayi! Ab poora command do!';
+            speakText('Ji bolo! Main jaag gayi! Poora command do!');
+            startFloatMic();
+            setTimeout(()=>{ isAwake=false; circle.classList.remove('listen'); }, 12000);
+          }
+          function runFloatCommand(){
+            let txt=document.getElementById('floatInput').value.trim();
+            if(!txt){ document.getElementById('floatResult').innerText='⚠️ Pehle kuch likho ya bolo!'; return; }
+            runFloatCommandText(txt);
+          }
+          // SHIFT+ENTER ENGINE - Bluetooth Keyboard jaisa!
+          function autoSendWhatsApp(num, msg, name){
+            let res=document.getElementById('floatResult');
+            if(autoSendOn){
+              res.innerText='⌨️ SHIFT+ENTER ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA Bluetooth Keyboard jaisa SHIFT+ENTER maregi - Message khud send ho jayega!\\n3 sec ruko!';
+              speakText(name + ' ko message bhej raha hoon! Shift Enter maar rahi hoon, khud send ho jayega!');
+              setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
+              setTimeout(()=>{ res.innerText='✅ Message bhej diya gaya!\\n📩 ' + name + ' ko: ' + msg + '\\n⌨️ SHIFT+ENTER maar diya - Jaise tu Bluetooth Keyboard se marta hai!'; }, 5000);
+            } else {
+              res.innerText='✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha hua hoga!\\n\\n⌨️ SHIFT+ENTER se khud send karne ke liye - Upar ⌨️ SHIFT+ENTER ON Karo dabao - Phir agli baar MYRA khud Shift+Enter maregi - Jaise tu Bluetooth Keyboard se marta hai!';
+              speakText(name + ' ko message bhej raha hoon! Shift Enter ke liye Accessibility ON karo!');
+              setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
+            }
+            try{ addMsg('ai', '✅ ' + name + ' ko WhatsApp message bhej raha hu!\\n📩 Message: ' + msg + '\\n' + (autoSendOn ? '⌨️ SHIFT+ENTER ON - MYRA khud Shift+Enter maregi - Jaise Bluetooth Keyboard se marta hai!' : '👉 Chat khul gaya - SEND dabao - Ya ⌨️ SHIFT+ENTER ON Karo dabao taake agli baar khud send ho!')); }catch(e){}
+          }
+          function runFloatCommandText(cmdOriginal){
+            let circle=document.getElementById('myraBeatCircle');
+            circle.classList.add('working');
+            setTimeout(()=>circle.classList.remove('working'), 2500);
+            let cmd = String(cmdOriginal);
+            let c = cmd.toLowerCase();
+            let res=document.getElementById('floatResult');
+            document.getElementById('floatInput').value=cmd;
+            c=c.replace(/myra|maira|maya/g,'').trim();
+            cmd=cmd.replace(/myra|MYRA|maira|Maira/gi,'').trim() || cmd;
+            if(c.includes('ka number') && /\\d/.test(cmd)){
+              let name=cmd.split(/ka number/i)[0].replace(/ka|ko|is/gi,'').trim();
+              let num=cmd.replace(/\\D/g,'');
+              if(num.startsWith('0')) num='92'+num.slice(1);
+              let contacts=getContacts(); contacts[name.toLowerCase()]=num; saveContacts(contacts);
+              res.innerText='✅ ' + name + ' ka number yaad kar liya: ' + num + '\\nAb bolo - ' + name + ' ko message karo hello!';
+              speakText(name + ' ka number yaad kar liya!');
+              return;
+            }
+            if((c.includes('message') || c.includes('msg') || c.includes('whatsapp') || c.includes('send')) && (c.includes('karo') || c.includes('bhejo') || c.includes('kar') || c.includes('send'))){
+              let parts = cmd.split(/ko message|ko msg|ko whatsapp|message karo|msg karo|ko message karo|ko bhejo|ko send karo/i);
+              let name = (parts[0]||'').replace(/whatsapp|ko|message|msg|send|bhejo/gi,'').trim();
+              let msg = '';
+              if(parts[1]) msg = parts[1].replace(/karo|kar|bhejo|bhej|send/gi,'').trim();
+              if(!msg){ let p2 = cmd.split(/ko /i); if(p2[1]) msg = p2[1].replace(/karo|bhejo|message|msg/gi,'').trim(); }
+              if(!msg) msg='Hello! MYRA se message hai!';
+              if(!name) name='Dost';
+              let num = findNumber(name);
+              let numInCmd = cmd.replace(/\\D/g,'');
+              if(numInCmd.length >= 10) num = numInCmd.startsWith('0') ? '92'+numInCmd.slice(1) : numInCmd;
+              if(num){ autoSendWhatsApp(num, msg, name); }
+              else {
+                pendingName=name; pendingMsg=msg; pendingType='whatsapp';
+                document.getElementById('myraContactsBox').style.display='block';
+                res.innerText='⚠️ ' + name + ' ka number nahi pata!\\nNeeche number likh do - Ek baar - Phir hamesha SHIFT+ENTER se khud send hoga!\\n📩 Message: ' + msg;
+                speakText(name + ' ka number nahi pata! Number likh do!');
+              }
+              return;
+            }
+            if(c.includes('whatsapp')){ res.innerText='✅ WhatsApp khol raha hu...'; speakText('WhatsApp khol raha hoon!'); setTimeout(()=>{ window.open('https://wa.me/', '_blank'); }, 500); return; }
+            if(c.includes('youtube') || c.includes('gaana') || c.includes('gana') || c.includes('song') || c.includes('music')){
+              let song = cmd.replace(/youtube|pe|par|kholo|chalao|chala|play|gaana|gana|song|music|karo/gi,'').trim();
+              if(!song) song='latest songs';
+              res.innerText='✅ YouTube pe gaana chala raha hu...\\n🎵 ' + song;
+              speakText(song + ' wala gaana chala raha hoon!');
+              setTimeout(()=>{ window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(song), '_blank'); }, 600);
+              return;
+            }
+            if(c.includes('call') || c.includes('cal')){
+              let name = cmd.replace(/call|karo|kar|lagao|ko/gi,'').trim();
+              let num = findNumber(name);
+              let numInCmd = cmd.replace(/\\D/g,'');
+              if(numInCmd.length >= 10) num = numInCmd.startsWith('0') ? numInCmd : '0'+numInCmd;
+              if(num){ res.innerText='✅ ' + (name||'Us bande') + ' ko call laga raha hu...\\n📞 ' + num; speakText((name||'Us bande') + ' ko call laga raha hoon!'); setTimeout(()=>{ window.open('tel:' + num, '_blank'); }, 600); }
+              else if(name){ pendingName=name; pendingMsg=''; pendingType='call'; document.getElementById('myraContactsBox').style.display='block'; res.innerText='⚠️ ' + name + ' ka number nahi pata! Neeche number likh do!'; speakText(name + ' ka number nahi pata!'); }
+              else { res.innerText='✅ Dialer khol raha hu...'; speakText('Dialer khol raha hoon!'); setTimeout(()=>{ window.open('tel:', '_blank'); }, 500); }
+              return;
+            }
+            if(c.includes('sms')){
+              let name = cmd.replace(/sms|karo|kar|bhejo/gi,'').trim();
+              let num = findNumber(name);
+              if(num){ res.innerText='✅ ' + name + ' ko SMS bhej raha hu...'; speakText(name + ' ko SMS bhej raha hoon!'); setTimeout(()=>{ window.open('sms:' + num + '?body=' + encodeURIComponent('Hello! MYRA se SMS hai!'), '_blank'); }, 500); }
+              else { res.innerText='✅ SMS khol raha hu...'; window.open('sms:', '_blank'); }
+              return;
+            }
+            if(c.includes('camera') || c.includes('photo') || c.includes('pic')){ res.innerText='✅ Camera khol raha hu - Photo lo!'; speakText('Camera khol raha hoon!'); openCamera(); return; }
+            if(c.includes('google')){ res.innerText='✅ Google khol raha hu...'; window.open('https://www.google.com/', '_blank'); return; }
+            if(c.includes('map')){ res.innerText='✅ Map khol raha hu...'; window.open('https://maps.google.com/', '_blank'); return; }
+            res.innerText='✅ Samajh gaya! MYRA poora jawab de rahi hai - Neeche chat me dekho!';
+            try{ let inp=document.querySelector('input[placeholder*="Kuch bhi bolo"]') || document.getElementById('userInput'); if(inp) inp.value=cmd; if(window.sendMessage) window.sendMessage(); else if(window.sendMsg) window.sendMsg(); }catch(e){}
+            speakText('Theek hai, kar rahi hoon!');
+          }
+          function startFloatMic(){
+            try{
+              let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+              if(!SR){ alert('Mic is phone me nahi chalta!'); return; }
+              let circle=document.getElementById('myraBeatCircle'); circle.classList.add('listen');
+              let r=new SR(); r.lang='ur-PK';
+              r.onresult=(e)=>{ let txt=e.results[0][0].transcript; document.getElementById('floatInput').value=txt; circle.classList.remove('listen'); runFloatCommandText(txt); setTimeout(()=>{ if(wakeOn) startWakeWord(); }, 2000); };
+              r.onerror=(e)=>{ circle.classList.remove('listen'); document.getElementById('floatResult').innerText='🎤 Mic me masla - Dobara dabao!'; if(wakeOn) setTimeout(startWakeWord, 1500); };
+              r.onend=()=>{ circle.classList.remove('listen'); };
+              r.start();
+              document.getElementById('floatResult').innerText='🎤 Sun raha hu... Poora command bolo!';
+            }catch(e){ document.getElementById('floatResult').innerText='🎤 Mic me masla!'; }
+          }
+          window.addEventListener('load', ()=>{ setTimeout(startWakeWord, 2500); });
+          </script>
+          """
+              t = t.replace("</body>", shift + "\n</body>")
+              print("✅ SHIFT+ENTER lag gaya!")
+          if "MYRA_CLEAN_MSG" not in t:
+              clean = """
+          <script>
+          window._origAddMsg = window.addMsg;
+          window.addMsg = function(who, text){
+            try{
+              text = String(text || '');
+              text = text.replace(/✅ Save Ho Gaya!\\s*/g, '');
+              text = text.replace(/✅ Photo Lag Gayi!\\s*/g, '');
+              if(/CV \\(\\d\\/\\d\\)/.test(text)){ text = text.replace(/CV \\(\\d\\/\\d\\)/, '📋 CV - Agla Step'); text = '📋 **CV Ban Raha Hai**\\n\\n' + text.trim(); }
+              if(!text.trim() || text.trim() === '✅') return;
+              text = text.replace(/\\n{3,}/g, '\\n\\n').trim();
+              return window._origAddMsg(who, text);
+            }catch(e){ return window._origAddMsg(who, text); }
+          };
+          </script>
+          """
+              t = t.replace("</body>", clean + "\n</body>")
+              print("✅ CLEAN MSG lag gaya!")
+          if "MYRA_MIC_ABORT_FIX" not in t:
+              micfix = """
+          <script>
+          window._origToggleMic = window.toggleMic;
+          window.toggleMic = function(){
+            try{
+              try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){ window.Capacitor.Plugins.TextToSpeech.stop(); } }catch(e){}
+              try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+              if(window._micRunning){ try{ if(window._recognition) window._recognition.stop(); }catch(e){} window._micRunning=false; return; }
+              window._micRunning=true; setTimeout(()=>{ window._micRunning=false; }, 8000);
+            }catch(e){}
+            return window._origToggleMic();
+          };
+          </script>
+          """
+              t = t.replace("</body>", micfix + "\n</body>")
+              print("✅ MIC ABORT FIX lag gaya!")
+          if "MYRA_NATIVE_TTS" not in t:
+              tts = """
+          <script>
+          window.speakText = async function(text){
+            try{
+              if(!text) return;
+              text = String(text).replace(/[#*`_\\[\\]{}<>|]/g,' ').replace(/\\s+/g,' ').slice(0, 400);
+              if(!text.trim()) return;
+              if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech){
+                try{ await window.Capacitor.Plugins.TextToSpeech.stop(); }catch(e){}
+                await window.Capacitor.Plugins.TextToSpeech.speak({ text: text, lang: 'en-IN', rate: 1.0, pitch: 1.0, volume: 1.0, category: 'ambient' });
+                return;
+              }
+              if('speechSynthesis' in window){
+                try{
+                  window.speechSynthesis.cancel();
+                  setTimeout(()=>{
+                    try{ window.speechSynthesis.resume(); }catch(e){}
+                    let u = new SpeechSynthesisUtterance(text);
+                    let voices = window.speechSynthesis.getVoices() || [];
+                    let v = voices.find(v=>v.lang === 'en-IN') || voices.find(v=>/en[-_]IN/i.test(v.lang)) || voices.find(v=>/en/i.test(v.lang)) || voices[0];
+                    if(v) u.voice = v;
+                    u.lang = 'en-IN'; u.rate = 0.95; u.pitch = 1.0; u.volume = 1.0;
+                    window.speechSynthesis.speak(u);
+                  }, 120);
+                  return;
+                }catch(e){}
+              }
+            }catch(e){ console.log('TTS masla:', e.message); }
+          };
+          window.testTTS = function(){ speakText('Hello! I am MYRA! Ab main English India wali zuban me bol rahi hoon!'); };
+          </script>
+          """
+              t = t.replace("</body>", tts + "\n</body>")
+              print("✅ NATIVE TTS lag gaya!")
+          t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
+          t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
+          if "MYRA_LOADING_ONLY" not in t:
+              splash = """
+          <!-- MYRA_LOADING_ONLY -->
+          <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+            <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:3px solid #ff2d55;box-shadow:0 0 40px rgba(255,45,85,.9)"><img src="assets/App_icon.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+            <div style="font-size:36px;font-weight:900;letter-spacing:8px;color:#fff">MY<span style="color:#ff2d55">R</span>A</div>
+            <div style="font-size:11px;letter-spacing:4px;color:#888">AI ASSISTANT • v5.0</div>
+            <div style="width:170px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#ff2d55,#ff9a00,#00e5ff);transition:width .3s"></div></div>
+            <div id="splashText" style="font-size:12px;color:#ff8fa3">Loading...</div>
+          </div>
+          <script>
+          (function(){
+            let w = 0;
+            let bar = document.getElementById('splashBar');
+            let txt = document.getElementById('splashText');
+            let msgs = ['MYRA khul rahi hai...', 'Shift+Enter ready ho raha hai...', 'Ready hai!'];
+            let i = setInterval(()=>{
+              w += 18;
+              if(bar) bar.style.width = Math.min(w, 100) + '%';
+              if(txt) txt.innerText = msgs[Math.min(Math.floor(w/35), 2)];
+              if(w >= 100){
+                clearInterval(i);
+                setTimeout(()=>{ let s=document.getElementById('myraSplash'); if(s){ s.style.transition='opacity .4s'; s.style.opacity='0'; setTimeout(()=>s.remove(), 400); } }, 250);
+              }
+            }, 220);
+            setTimeout(()=>{ let s=document.getElementById('myraSplash'); if(s) s.remove(); }, 3000);
+          })();
+          </script>
+          """
+              t = t.replace("<body>", "<body>\n" + splash)
+              print("✅ LOADING ONLY Splash lag gaya!")
+          if "MYRA_GROQ_PERSIST" not in t:
+              fix = """
+          <script>
+          async function saveGroqKeyPersist(key){ try{ localStorage.setItem('groqKey', key); }catch(e){} try{ if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){ await window.Capacitor.Plugins.Preferences.set({key:'groqKey', value:key}); } }catch(e){} }
+          async function loadGroqKeyPersist(){ try{ let k = localStorage.getItem('groqKey') || ''; if(!k && window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Preferences){ let r = await window.Capacitor.Plugins.Preferences.get({key:'groqKey'}); if(r && r.value){ k = r.value; localStorage.setItem('groqKey', k); } } if(k){ groqKey = k; } return k; }catch(e){ return localStorage.getItem('groqKey') || ''; } }
+          window.addEventListener('load', ()=>{ setTimeout(loadGroqKeyPersist, 500); });
+          </script>
+          """
+              t = t.replace("</body>", fix + "\n</body>")
+              t = t.replace("localStorage.setItem('groqKey',groqKey);", "saveGroqKeyPersist(groqKey);")
+              print("✅ GROQ PERSIST lag gaya!")
+          if "MYRA_FETCH_FIX" not in t:
+              fetch_fix = """
+          <script>
+          let _origFetch = window.fetch;
+          window.fetch = async function(url, opts){ try{ return await _origFetch(url, opts); }catch(e){ await new Promise(r=>setTimeout(r, 1000)); return await _origFetch(url, opts); } };
+          </script>
+          """
+              t = t.replace("</body>", fetch_fix + "\n</body>")
+              print("✅ FETCH RETRY lag gaya!")
+          if "MYRA_CAMERA_FEATURE" not in t:
+              cam = """
+          <!-- MYRA_CAMERA_FEATURE -->
+          <div id="cameraBox" style="position:fixed;inset:0;background:#000;z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px">
+            <video id="camVideo" autoplay playsinline style="width:100%;max-width:480px;border-radius:16px;border:2px solid #ff2d55;background:#111"></video>
+            <canvas id="camCanvas" style="display:none"></canvas>
+            <p style="color:#fff;font-size:13px;margin:10px 0;text-align:center">📸 Photo ke andar jo bhi hai - MYRA parhegi - batayegi - error hoga to theek karegi!</p>
+            <div style="display:flex;gap:10px;width:100%;max-width:480px">
+              <button onclick="capturePhoto()" style="flex:1;background:#ff2d55;color:#fff;padding:16px;border:none;border-radius:99px;font-weight:900;font-size:16px">📸 PHOTO LO</button>
+              <button onclick="closeCamera()" style="flex:1;background:#333;color:#fff;padding:16px;border:none;border-radius:99px;font-weight:700">✖️ Band Karo</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center">
+              <button onclick="setCamPrompt('read')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">📖 Photo Parho</button>
+              <button onclick="setCamPrompt('error')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">🛠️ Error Theek Karo</button>
+              <button onclick="setCamPrompt('make')" style="background:#222;color:#fff;padding:10px 14px;border:1px solid #444;border-radius:99px;font-size:12px">✨ Is Se Kuch Banao</button>
+            </div>
+            <p id="camModeText" style="color:#ff8fa3;font-size:12px;margin-top:8px">Mode: Photo Parho!</p>
+          </div>
+          <script>
+          let camStream = null; let camMode = 'read';
+          function setCamPrompt(m){ camMode = m; let txt = document.getElementById('camModeText'); if(m==='read') txt.innerText='Mode: Photo Parho!'; if(m==='error') txt.innerText='Mode: Error Theek Karo!'; if(m==='make') txt.innerText='Mode: Is Se Kuch Banao!'; }
+          async function openCamera(){ try{ let box=document.getElementById('cameraBox'); box.style.display='flex'; camStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false}); document.getElementById('camVideo').srcObject = camStream; }catch(e){ alert('⚠️ Camera Permission Do! Settings > Apps > MYRA > Permissions > Camera > Allow Karo!'); } }
+          function closeCamera(){ if(camStream){ camStream.getTracks().forEach(tr=>tr.stop()); camStream=null; } document.getElementById('cameraBox').style.display='none'; }
+          async function capturePhoto(){
+            try{
+              let v=document.getElementById('camVideo'); let c=document.getElementById('camCanvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+              let dataUrl=c.toDataURL('image/jpeg',0.85); closeCamera();
+              addMsg('ai','📸 Photo le li! Ab parh raha hu... Mode: '+camMode);
+              let prompt=''; if(camMode==='read') prompt='Is photo ko gaur se parho. Isme kya hai, kya likha hai, sab detail me batao. Roman Urdu me jawab do.'; if(camMode==='error') prompt='Is photo ko gaur se dekho. Isme koi error, galti, galat hisaab, galat spelling, galat wiring hai to dhoondo. Error kya hai, kyun hai, kaise theek karna hai - step by step batao. Roman Urdu me jawab do.'; if(camMode==='make') prompt='Is photo se naya kuch banao. Agar copy hai to digital me bana do. Roman Urdu me jawab do.';
+              if(!groqKey){ addMsg('ai','⚠️ Pehle Setting me Groq Key daalo!'); return; }
+              addMsg('ai','⏳ Photo parh raha hu... 10 sec ruko!');
+              let small = await compressImage(dataUrl, 1000);
+              let text=''; try{ text = await callVisionModel(VISION_MODEL_2026, small, prompt); }catch(e){ text = await callVisionModel(VISION_FALLBACK_2026, small, prompt); }
+              addMsg('ai','✅ Photo Parh Li!\\n\\n'+text.slice(0,3000)); speakText(text.slice(0,300));
+              if(camMode==='make') setTimeout(()=>{ autoDecideAndRender(text); }, 800);
+            }catch(e){ addMsg('ai','⚠️ Photo me masla: '+e.message); }
+          }
+          </script>
+          """
+              t = t.replace("</body>", cam + "\n</body>")
+              t = t.replace('<button onclick="runFeature(\'pdfread\')">', '<button onclick="openCamera()">📸 Camera Se Photo Lo</button><button onclick="runFeature(\'pdfread\')">')
+              print("✅ CAMERA lag gaya!")
+          if "downloadFile" not in t:
+              func = """
+          <script>
+          async function downloadFile(dataUrl, fileName){
+            try{
+              let base64 = dataUrl.split(',')[1];
+              if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem){
+                let res = await window.Capacitor.Plugins.Filesystem.writeFile({path: fileName, data: base64, directory: 'CACHE'});
+                if(window.Capacitor.Plugins.Share){ await window.Capacitor.Plugins.Share.share({title: 'MYRA', text: 'MYRA se banaya!', url: res.uri, dialogTitle: 'Save / Share Karo'}); return; }
+                alert('✅ Save Ho Gaya!'); return;
+              }
+              let a = document.createElement('a'); a.href = dataUrl; a.download = fileName;
+              document.body.appendChild(a); a.click(); a.remove();
+            }catch(e){ window.open(dataUrl, '_blank'); }
+          }
+          document.addEventListener('click', function(e){
+            let a = e.target.closest('a[download]');
+            if(!a) return;
+            e.preventDefault();
+            let href = a.getAttribute('href');
+            let name = a.getAttribute('download') || 'MYRA.png';
+            if(href && href.startsWith('data:')) downloadFile(href, name);
+            else if(href) window.open(href, '_blank');
+          }, true);
+          </script>
+          """
+              t = t.replace("</body>", func + "\n</body>")
+              print("✅ Download fix lag gaya!")
+          p.write_text(t, encoding="utf-8")
+          print("✅ WWW READY!")
+          PYEOF
+          ls -R www
+
+      - name: 6 - Capacitor 6 + Native TTS FIXED + Filesystem + Share + Splash + Preferences Banao
+        run: |
+          npm init -y
+          npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6 @capacitor-community/text-to-speech@5.0.0
+          npx cap init MYRA com.mobeen.myra --web-dir=www
+          npx cap add android
+
+      - name: 7 - YEHI WALA ICON + FULL PERMISSION + SHIFT ENTER SERVICE + NETWORK FIX Banao!
+        run: |
+          npm install --legacy-peer-deps @capacitor/assets@3
+          pip3 install Pillow
+          mkdir -p resources
+          python3 -c "
+          from PIL import Image
+          src = 'assets/App_icon.jpg'
+          img = Image.open(src).convert('RGB')
+          canvas = Image.new('RGB', (1024, 1024), (0, 0, 0))
+          img2 = img.copy()
+          img2.thumbnail((1024, 1024), Image.LANCZOS)
+          x = (1024 - img2.size[0]) // 2
+          y = (1024 - img2.size[1]) // 2
+          canvas.paste(img2, (x, y))
+          canvas.save('resources/icon.png', 'PNG')
+          canvas.convert('RGBA').save('resources/icon-foreground.png', 'PNG')
+          bg = Image.new('RGB', (1024, 1024), (0, 0, 0))
+          bg.save('resources/icon-background.png', 'PNG')
+          splash = Image.new('RGB', (2732, 2732), (0, 0, 0))
+          splash.save('resources/splash.png', 'PNG')
+          splash.save('resources/splash-dark.png', 'PNG')
+          print('✅ icon + splash READY!')
+          "
+          ls -lh resources/
+          npx @capacitor/assets generate --android
+          python3 << 'PYEOF'
+          import json, pathlib, glob, os
+          from PIL import Image
+          p = pathlib.Path('capacitor.config.json')
+          cfg = json.loads(p.read_text()) if p.exists() else {}
+          cfg['plugins'] = cfg.get('plugins', {})
+          cfg['plugins']['SplashScreen'] = {'launchShowDuration': 0, 'launchAutoHide': True, 'backgroundColor': '#000000', 'showSpinner': False, 'androidScaleType': 'CENTER_CROP', 'splashFullScreen': True, 'splashImmersive': True}
+          cfg['server'] = {'androidScheme': 'https', 'cleartext': True}
+          p.write_text(json.dumps(cfg, indent=2))
+          print('✅ Splash 0 sec + cleartext True!')
+          man = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          mt = man.read_text()
+          if 'usesCleartextTraffic' not in mt:
+              mt = mt.replace('<application', '<application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config"', 1)
+          if 'BIND_ACCESSIBILITY_SERVICE' not in mt:
+              mt = mt.replace('<application', '    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />\n    <uses-permission android:name="android.permission.SEND_SMS" />\n    <application', 1)
+              print('✅ BIND_ACCESSIBILITY_SERVICE add ho gaya - Shift+Enter ke liye!')
+          FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.ACCESS_WIFI_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
+          for perm in FULL_PERMS:
+              if perm not in mt:
+                  mt = mt.replace('<application', f'    <uses-permission android:name="{perm}" />\n    <application', 1)
+          if 'android.hardware.microphone' not in mt:
+              mt = mt.replace('<application', '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application', 1)
+          if 'MyraAutoSendService' not in mt:
+              service_xml = '''        <service android:name=".MyraAutoSendService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+                      <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+                      <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" />
+                  </service>
+              </application>'''
+              mt = mt.replace('</application>', service_xml)
+              print('✅ MyraAutoSendService register ho gaya!')
+          man.write_text(mt)
+          print('✅ FULL PERMISSION + ACCESSIBILITY LAG GAYI!')
+          xml_dir = pathlib.Path('android/app/src/main/res/xml')
+          xml_dir.mkdir(parents=True, exist_ok=True)
+          (xml_dir / 'accessibility_service_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused" android:accessibilityFeedbackType="feedbackGeneric" android:accessibilityFlags="flagDefault|flagRequestFilterKeyEvents" android:canRetrieveWindowContent="true" android:description="@string/app_name" android:packageNames="com.whatsapp" android:notificationTimeout="100" />\n')
+          (xml_dir / 'network_security_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n    <base-config cleartextTrafficPermitted="true">\n        <trust-anchors><certificates src="system" /><certificates src="user" /></trust-anchors>\n    </base-config>\n    <domain-config cleartextTrafficPermitted="true">\n        <domain includeSubdomains="true">api.groq.com</domain>\n        <domain includeSubdomains="true">localhost</domain>\n    </domain-config>\n</network-security-config>\n')
+          print('✅ accessibility + network config ban gaya!')
+          # Java Service - Bluetooth Keyboard jaisa SHIFT+ENTER marega!
+          java_dir = pathlib.Path('android/app/src/main/java/com/mobeen/myra')
+          java_dir.mkdir(parents=True, exist_ok=True)
+          java_code = '''package com.mobeen.myra;
+          import android.accessibilityservice.AccessibilityService;
+          import android.view.KeyEvent;
+          import android.view.accessibility.AccessibilityEvent;
+          import android.view.accessibility.AccessibilityNodeInfo;
+          import java.util.List;
+          public class MyraAutoSendService extends AccessibilityService {
+            private long lastSend = 0;
+            private boolean alreadySent = false;
+            @Override public void onAccessibilityEvent(AccessibilityEvent event) {
+              try {
+                if (event.getPackageName() == null || !event.getPackageName().toString().equals("com.whatsapp")) return;
+                long now = System.currentTimeMillis();
+                if (now - lastSend < 8000) return;
+                AccessibilityNodeInfo root = getRootInActiveWindow();
+                if (root == null) return;
+                // WhatsApp ka message box dhoondo - jahan message likha hai!
+                List<AccessibilityNodeInfo> inputs = root.findAccessibilityNodeInfosByViewId("com.whatsapp:id/entry");
+                boolean hasText = false;
+                if (inputs != null && !inputs.isEmpty()) {
+                  for (AccessibilityNodeInfo n : inputs) {
+                    CharSequence t = n.getText();
+                    if (t != null && t.length() > 0) { hasText = true; break; }
+                  }
+                }
+                // Agar message box me text hai - to SHIFT+ENTER maro - jaise Bluetooth Keyboard marta hai!
+                if (hasText && !alreadySent) {
+                  alreadySent = true;
+                  lastSend = now;
+                  // 1.2 sec ruko - taake message poora likha jaye!
+                  new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                    @Override public void run() {
+                      try {
+                        // ===== SHIFT + ENTER - Bluetooth Keyboard jaisa! =====
+                        long downTime = android.os.SystemClock.uptimeMillis();
+                        // SHIFT down
+                        KeyEvent shiftDown = new KeyEvent(downTime, downTime, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_SHIFT_LEFT, 0, KeyEvent.META_SHIFT_ON);
+                        dispatchKeyEvent(shiftDown);
+                        // ENTER down with SHIFT
+                        KeyEvent enterDown = new KeyEvent(downTime, downTime, KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_ENTER, 0, KeyEvent.META_SHIFT_ON);
+                        dispatchKeyEvent(enterDown);
+                        // ENTER up
+                        KeyEvent enterUp = new KeyEvent(downTime, downTime, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_ENTER, 0, KeyEvent.META_SHIFT_ON);
+                        dispatchKeyEvent(enterUp);
+                        // SHIFT up
+                        KeyEvent shiftUp = new KeyEvent(downTime, downTime, KeyEvent.ACTION_UP, KeyEvent.KEYCODE_SHIFT_LEFT, 0, 0);
+                        dispatchKeyEvent(shiftUp);
+                        // Backup - Agar SHIFT+ENTER se na bheja jaye to SEND button bhi dabao!
+                        try {
+                          AccessibilityNodeInfo r2 = getRootInActiveWindow();
+                          if (r2 != null) {
+                            List<AccessibilityNodeInfo> sends = r2.findAccessibilityNodeInfosByViewId("com.whatsapp:id/send");
+                            if (sends != null && !sends.isEmpty()) {
+                              for (AccessibilityNodeInfo n : sends) {
+                                if (n.isVisibleToUser() && n.isEnabled()) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); break; }
+                              }
+                            }
+                          }
+                        } catch (Exception e) {}
+                      } catch (Exception e) {}
+                    }
+                  }, 1200);
+                  // 10 sec baad dobara bhejne ke liye ready!
+                  new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
+                    @Override public void run() { alreadySent = false; }
+                  }, 10000);
+                }
+              } catch (Exception e) {}
+            }
+            @Override public void onInterrupt() {}
+          }
+          '''
+          (java_dir / 'MyraAutoSendService.java').write_text(java_code)
+          print('✅ MyraAutoSendService.java ban gaya - SHIFT+ENTER marega - Bluetooth Keyboard jaisa!')
+          for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
+              Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
+          src = Image.open('resources/icon.png')
+          for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
+              folder = os.path.dirname(f)
+              size = 192 if 'xxxhdpi' in folder else 144 if 'xxhdpi' in folder else 96 if 'xhdpi' in folder else 72 if 'hdpi' in folder else 48
+              src.resize((size, size), Image.LANCZOS).save(f, 'PNG')
+              src.resize((size, size), Image.LANCZOS).save(os.path.join(folder, 'ic_launcher_round.png'), 'PNG')
+          for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher_foreground.png'):
+              folder = os.path.dirname(f)
+              size = 432 if 'xxxhdpi' in folder else 324 if 'xxhdpi' in folder else 216 if 'xhdpi' in folder else 162 if 'hdpi' in folder else 108
+              s = src.resize((size, size), Image.LANCZOS)
+              out = Image.new('RGBA', (size, size), (0,0,0,0))
+              out.paste(s.convert('RGBA'), (0,0))
+              out.save(f, 'PNG')
+          print('✅ SAB MIPMAP - TERA WALA ICON!')
+          PYEOF
+          npx cap sync android
+          echo "✅ ICON + FULL PERMISSION + SHIFT ENTER + SYNC HO GAYA!"
+
+      - name: 8 - APK Banao - AUTO
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 9 - APK Upload Karo
+        uses: actions/upload-artifact@v4
+        with:
+          name: MYRA-v5.0-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: 10 - Release Me APK Daalo - AUTO
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            🔥 MYRA v5.0 - SHIFT+ENTER AUTO SEND!
+            ⌨️ Bluetooth Keyboard Jaisa - MYRA Khud SHIFT+ENTER Maregi!
+            ✅ Ali Ko Message Karo - Message Khud Send Hoga - Bina SEND Dabaye!
+            🟣 2D Beating Circle - Har jagah floating!
+            🎤 Wake Up Word - MYRA Bolo To Jaag Jayegi!
+            Neeche se APK Download Karo!
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
