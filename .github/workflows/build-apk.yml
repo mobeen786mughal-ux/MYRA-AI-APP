@@ -1,4 +1,4 @@
-name: MYRA v6.2 - GOOGLE 2026 FLOAT - HOME SCREEN PE BHI - SAB AUTO
+name: MYRA v6.3 - BUILD ERROR FIX - public onResume - GOOGLE 2026 FLOAT
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
           t = re.sub(r'<div id="myraBeatCircle".*?</script>', '', t, flags=re.DOTALL)
           if "MYRA_GOOGLE2026_FLOAT" not in t:
               orb = """
-          <!-- MYRA_GOOGLE2026_FLOAT - Google 2026 wala - Asli Float -->
+          <!-- MYRA_GOOGLE2026_FLOAT -->
           <style>
           @keyframes jarvisPulse { 0%,100%{ transform:scale(1); box-shadow:0 0 20px rgba(0,229,255,.6);} 50%{ transform:scale(1.12); box-shadow:0 0 40px rgba(0,229,255,.9);} }
           @keyframes jarvisTalk { 0%,100%{ transform:scale(1);} 20%{ transform:scale(1.15);} 40%{ transform:scale(0.95);} 60%{ transform:scale(1.18);} }
@@ -119,13 +119,13 @@ jobs:
             setTimeout(()=>{ setOrbState(''); }, 2500);
           };
           function startAsliFloat(){
-            document.getElementById('floatResult').innerText = '🪟 GOOGLE 2026 WALA FLOAT!\\n\\n1. Settings khul rahi hai - Display over other apps > ALLOW karo!\\n2. Agar toggle grey hai to - Pehle Allow Restricted Settings ON karo!\\n3. Wapas aao - Phir se FLOAT ON Karo dabao!\\n4. Phir HOME dabao - Orb Home Screen pe rahega!\\n\\nMessenger ke Chat Head jaisa!';
+            document.getElementById('floatResult').innerText = '🪟 GOOGLE 2026 WALA FLOAT!\\n\\n1. Settings khul rahi hai - Display over other apps > ALLOW karo!\\n2. Agar toggle grey hai to - Pehle Allow Restricted Settings ON karo!\\n3. Wapas aao - Phir se FLOAT ON Karo dabao!\\n4. Phir HOME dabao - Orb Home Screen pe rahega!';
             speakText('Asli Float ON kar raha hoon! Overlay Allow karo, phir Orb Home Screen pe bhi aayega!');
             try{ window.open('intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;data=package:com.mobeen.myra;end', '_blank'); }catch(e){}
-            setTimeout(()=>{ alert('🪟 GOOGLE 2026 FLOAT:\\n\\nSTEP 1 - Settings > Apps > MYRA > 3 Dots > Allow Restricted Settings > ALLOW karo! (Sideload APK ke liye zaroori!)\\n\\nSTEP 2 - Settings > Apps > Special Access > Display over other apps > MYRA > ALLOW karo! (Samsung me Appear on top!)\\n\\nSTEP 3 - Wapas MYRA me aao - Dobara FLOAT ON Karo dabao!\\n\\nSTEP 4 - HOME Button dabao - Orb Home Screen pe rahega!'); }, 800);
+            setTimeout(()=>{ alert('🪟 GOOGLE 2026 FLOAT:\\n\\nSTEP 1 - Settings > Apps > MYRA > 3 Dots > Allow Restricted Settings > ALLOW karo!\\n\\nSTEP 2 - Settings > Apps > Special Access > Display over other apps > MYRA > ALLOW karo! (Samsung me Appear on top!)\\n\\nSTEP 3 - Wapas MYRA me aao - Dobara FLOAT ON Karo dabao!\\n\\nSTEP 4 - HOME Button dabao - Orb Home Screen pe rahega!'); }, 800);
           }
           function checkFloatStatus(){
-            document.getElementById('floatResult').innerText = '🔍 FLOAT STATUS:\\n\\nAgar Orb Home Screen pe nahi aa raha to 2 wajah hain:\\n1. Display over other apps OFF hai\\n2. Allow Restricted Settings OFF hai (Sideload ki wajah se)\\n\\nDono ON karo - Phir FLOAT ON Karo dabao - Phir HOME dabao!';
+            document.getElementById('floatResult').innerText = '🔍 FLOAT STATUS:\\n\\nAgar Orb Home Screen pe nahi aa raha to 2 wajah hain:\\n1. Display over other apps OFF hai\\n2. Allow Restricted Settings OFF hai\\n\\nDono ON karo - Phir FLOAT ON Karo dabao - Phir HOME dabao!';
             speakText('Float status check kar raha hoon!');
           }
           function getContacts(){ try{ return JSON.parse(localStorage.getItem('myraContacts')||'{}'); }catch(e){ return {}; } }
@@ -153,7 +153,7 @@ jobs:
             document.getElementById('floatResult').innerText = '🪟 OVERLAY ON Karna Hai!\\n\\nSettings khul rahi hai - Display over other apps > ALLOW karo!';
             speakText('Overlay ON karo, phir Orb har jagah aayega!');
             try{ window.open('intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;data=package:com.mobeen.myra;end', '_blank'); }catch(e){}
-            setTimeout(()=>{ alert('🪟 OVERLAY ON Karo:\\n\\n1. Settings khul rahi hai\\n2. MYRA ko dhoondo\\n3. Display over other apps > ALLOW karo\\n\\nPhir Orb WhatsApp, Home Screen - Har jagah aayega!'); }, 800);
+            setTimeout(()=>{ alert('🪟 OVERLAY ON Karo:\\n\\n1. Settings khul rahi hai\\n2. MYRA ko dhoondo\\n3. Display over other apps > ALLOW karo!'); }, 800);
           }
           function fixMicPermission(){
             try{ if(wakeRec) wakeRec.stop(); }catch(e){}
@@ -166,7 +166,7 @@ jobs:
           function openAutoSendSettings(){
             autoSendOn = true;
             localStorage.setItem('myraAutoSend', 'on');
-            document.getElementById('floatResult').innerText = '⌨️ AUTO SEND ON Ho Gaya!\\nSettings > Accessibility > MYRA Auto Send > ON Karo!\\nPhir MYRA khud SEND dabayegi!';
+            document.getElementById('floatResult').innerText = '⌨️ AUTO SEND ON Ho Gaya!\\nSettings > Accessibility > MYRA Auto Send > ON Karo!';
             speakText('Auto Send ON ho gaya! Accessibility me MYRA ko ON karo!');
             try{ window.open('intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end', '_blank'); }catch(e){}
             setTimeout(()=>{ alert('⌨️ AUTO SEND Ke Liye:\\n\\n1. Settings khul rahi hai\\n2. Accessibility me jao\\n3. MYRA Auto Send ko ON karo\\n4. Allow dabao!'); }, 800);
@@ -228,16 +228,15 @@ jobs:
           function autoSendWhatsApp(num, msg, name){
             let res=document.getElementById('floatResult');
             if(autoSendOn){
-              res.innerText='⌨️ AUTO SEND ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA khud SEND dabayegi - Message khud send ho jayega!\\n3 sec ruko!';
+              res.innerText='⌨️ AUTO SEND ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA khud SEND dabayegi!\\n3 sec ruko!';
               speakText(name + ' ko message bhej raha hoon! Khud send ho jayega!');
               setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
               setTimeout(()=>{ res.innerText='✅ Message bhej diya gaya!\\n📩 ' + name + ' ko: ' + msg + '\\n⌨️ SEND khud dab gaya!'; }, 5000);
             } else {
-              res.innerText='✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha hua hoga!\\n\\n⌨️ AUTO SEND ke liye - Upar AUTO SEND ON Karo dabao!';
-              speakText(name + ' ko message bhej raha hoon! Auto Send ke liye Accessibility ON karo!');
+              res.innerText='✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha hua hoga!';
+              speakText(name + ' ko message bhej raha hoon!');
               setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
             }
-            try{ addMsg('ai', '✅ ' + name + ' ko WhatsApp message bhej raha hu!\\n📩 Message: ' + msg + '\\n' + (autoSendOn ? '⌨️ AUTO SEND ON - MYRA khud SEND dabayegi!' : '👉 Chat khul gaya - SEND dabao - Ya AUTO SEND ON Karo dabao!')); }catch(e){}
           }
           function runFloatCommandText(cmdOriginal){
             setOrbState('working');
@@ -253,7 +252,7 @@ jobs:
               let num=cmd.replace(/\\D/g,'');
               if(num.startsWith('0')) num='92'+num.slice(1);
               let contacts=getContacts(); contacts[name.toLowerCase()]=num; saveContacts(contacts);
-              res.innerText='✅ ' + name + ' ka number yaad kar liya: ' + num + '\\nAb bolo - ' + name + ' ko message karo hello!';
+              res.innerText='✅ ' + name + ' ka number yaad kar liya: ' + num;
               speakText(name + ' ka number yaad kar liya!');
               return;
             }
@@ -272,7 +271,7 @@ jobs:
               else {
                 pendingName=name; pendingMsg=msg; pendingType='whatsapp';
                 document.getElementById('myraContactsBox').style.display='block';
-                res.innerText='⚠️ ' + name + ' ka number nahi pata!\\nNeeche number likh do - Ek baar - Phir hamesha khud send hoga!\\n📩 Message: ' + msg;
+                res.innerText='⚠️ ' + name + ' ka number nahi pata! Neeche number likh do!';
                 speakText(name + ' ka number nahi pata! Number likh do!');
               }
               return;
@@ -314,7 +313,7 @@ jobs:
             try{
               if(micBusy){ document.getElementById('floatResult').innerText='🎤 Pehle wala Mic band ho raha hai - 1 sec ruko - Dobara dabao!'; stopAllMic(); return; }
               let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-              if(!SR){ alert('Mic is phone me nahi chalta! Chrome me Mic Allow karo!'); return; }
+              if(!SR){ alert('Mic is phone me nahi chalta!'); return; }
               try{ if(wakeRec) wakeRec.stop(); }catch(e){}
               micBusy = true;
               setOrbState('listen');
@@ -323,18 +322,16 @@ jobs:
               singleRec.onerror=(e)=>{
                 setOrbState(''); micBusy=false;
                 if(e.error==='aborted'){ document.getElementById('floatResult').innerText='🎤 Mic dobara try karo - Ek baar aur dabao!'; }
-                else if(e.error==='not-allowed'){ document.getElementById('floatResult').innerText='🎤 Mic Permission nahi hai! Settings > Apps > MYRA > Permissions > Microphone > Allow Karo!'; alert('🎤 Mic Permission Do!\\nSettings > Apps > MYRA > Permissions > Microphone > Allow Karo!'); }
+                else if(e.error==='not-allowed'){ document.getElementById('floatResult').innerText='🎤 Mic Permission nahi hai! Settings > Apps > MYRA > Permissions > Microphone > Allow Karo!'; alert('🎤 Mic Permission Do!'); }
                 else { document.getElementById('floatResult').innerText='🎤 Mic me masla - Dobara dabao!'; }
                 setTimeout(()=>{ if(wakeOn) startWakeWord(); }, 1500);
               };
               singleRec.onend=()=>{ setOrbState(''); micBusy=false; setTimeout(()=>{ if(wakeOn) startWakeWord(); }, 1000); };
               singleRec.start();
-              document.getElementById('floatResult').innerText='🎤 Sun raha hu... Poora command bolo! Orb chal raha hai!';
+              document.getElementById('floatResult').innerText='🎤 Sun raha hu... Poora command bolo!';
             }catch(e){ micBusy=false; setOrbState(''); document.getElementById('floatResult').innerText='🎤 Mic me masla! Dobara dabao!'; }
           }
-          window.addEventListener('load', ()=>{
-            setTimeout(startWakeWord, 3000);
-          });
+          window.addEventListener('load', ()=>{ setTimeout(startWakeWord, 3000); });
           </script>
           """
               t = t.replace("</body>", orb + "\n</body>")
@@ -358,7 +355,6 @@ jobs:
           </script>
           """
               t = t.replace("</body>", clean + "\n</body>")
-              print("✅ CLEAN MSG lag gaya!")
           if "MYRA_NATIVE_TTS" not in t:
               tts = """
           <script>
@@ -389,11 +385,9 @@ jobs:
               }
             }catch(e){ console.log('TTS masla:', e.message); }
           };
-          window.testTTS = function(){ speakText('Hello! I am MYRA! Ab main English India wali zuban me bol rahi hoon!'); };
           </script>
           """
               t = t.replace("</body>", tts + "\n</body>")
-              print("✅ NATIVE TTS lag gaya!")
           t = re.sub(r'<!-- MYRA.*?SPLASH.*?-->\s*<div id="myraSplash".*?</script>', '', t, flags=re.DOTALL)
           t = t.replace('id="myraSplash"', 'id="myraSplashOLD"')
           if "MYRA_LOADING_ONLY" not in t:
@@ -402,7 +396,7 @@ jobs:
           <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
             <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:3px solid #00e5ff;box-shadow:0 0 40px rgba(0,229,255,.9)"><img src="assets/App_icon.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
             <div style="font-size:36px;font-weight:900;letter-spacing:8px;color:#fff">MY<span style="color:#00e5ff">R</span>A</div>
-            <div style="font-size:11px;letter-spacing:4px;color:#888">AI ASSISTANT • GOOGLE 2026 FLOAT • v6.2</div>
+            <div style="font-size:11px;letter-spacing:4px;color:#888">AI ASSISTANT • GOOGLE 2026 FLOAT • v6.3</div>
             <div style="width:170px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#ff2d55,#ff9a00);transition:width .3s"></div></div>
             <div id="splashText" style="font-size:12px;color:#00e5ff">Loading...</div>
           </div>
@@ -426,7 +420,6 @@ jobs:
           </script>
           """
               t = t.replace("<body>", "<body>\n" + splash)
-              print("✅ LOADING ONLY Splash lag gaya!")
           if "MYRA_GROQ_PERSIST" not in t:
               fix2 = """
           <script>
@@ -437,7 +430,6 @@ jobs:
           """
               t = t.replace("</body>", fix2 + "\n</body>")
               t = t.replace("localStorage.setItem('groqKey',groqKey);", "saveGroqKeyPersist(groqKey);")
-              print("✅ GROQ PERSIST lag gaya!")
           if "MYRA_FETCH_FIX" not in t:
               fetch_fix = """
           <script>
@@ -446,14 +438,13 @@ jobs:
           </script>
           """
               t = t.replace("</body>", fetch_fix + "\n</body>")
-              print("✅ FETCH RETRY lag gaya!")
           if "MYRA_CAMERA_FEATURE" not in t:
               cam = """
           <!-- MYRA_CAMERA_FEATURE -->
           <div id="cameraBox" style="position:fixed;inset:0;background:#000;z-index:9998;display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px">
             <video id="camVideo" autoplay playsinline style="width:100%;max-width:480px;border-radius:16px;border:2px solid #00e5ff;background:#111"></video>
             <canvas id="camCanvas" style="display:none"></canvas>
-            <p style="color:#fff;font-size:13px;margin:10px 0;text-align:center">📸 Photo ke andar jo bhi hai - MYRA parhegi - batayegi - error hoga to theek karegi!</p>
+            <p style="color:#fff;font-size:13px;margin:10px 0;text-align:center">📸 Photo ke andar jo bhi hai - MYRA parhegi - batayegi!</p>
             <div style="display:flex;gap:10px;width:100%;max-width:480px">
               <button onclick="capturePhoto()" style="flex:1;background:#00a8cc;color:#fff;padding:16px;border:none;border-radius:99px;font-weight:900;font-size:16px">📸 PHOTO LO</button>
               <button onclick="closeCamera()" style="flex:1;background:#333;color:#fff;padding:16px;border:none;border-radius:99px;font-weight:700">✖️ Band Karo</button>
@@ -475,7 +466,7 @@ jobs:
               let v=document.getElementById('camVideo'); let c=document.getElementById('camCanvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
               let dataUrl=c.toDataURL('image/jpeg',0.85); closeCamera();
               addMsg('ai','📸 Photo le li! Ab parh raha hu... Mode: '+camMode);
-              let prompt=''; if(camMode==='read') prompt='Is photo ko gaur se parho. Isme kya hai, kya likha hai, sab detail me batao. Roman Urdu me jawab do.'; if(camMode==='error') prompt='Is photo ko gaur se dekho. Isme koi error, galti, galat hisaab, galat spelling, galat wiring hai to dhoondo. Error kya hai, kyun hai, kaise theek karna hai - step by step batao. Roman Urdu me jawab do.'; if(camMode==='make') prompt='Is photo se naya kuch banao. Agar copy hai to digital me bana do. Roman Urdu me jawab do.';
+              let prompt=''; if(camMode==='read') prompt='Is photo ko gaur se parho. Isme kya hai, kya likha hai, sab detail me batao. Roman Urdu me jawab do.'; if(camMode==='error') prompt='Is photo ko gaur se dekho. Isme koi error hai to dhoondo aur theek karna batao. Roman Urdu me jawab do.'; if(camMode==='make') prompt='Is photo se naya kuch banao. Roman Urdu me jawab do.';
               if(!groqKey){ addMsg('ai','⚠️ Pehle Setting me Groq Key daalo!'); return; }
               addMsg('ai','⏳ Photo parh raha hu... 10 sec ruko!');
               let small = await compressImage(dataUrl, 1000);
@@ -488,7 +479,6 @@ jobs:
           """
               t = t.replace("</body>", cam + "\n</body>")
               t = t.replace('<button onclick="runFeature(\'pdfread\')">', '<button onclick="openCamera()">📸 Camera Se Photo Lo</button><button onclick="runFeature(\'pdfread\')">')
-              print("✅ CAMERA lag gaya!")
           if "downloadFile" not in t:
               func = """
           <script>
@@ -516,7 +506,6 @@ jobs:
           </script>
           """
               t = t.replace("</body>", func + "\n</body>")
-              print("✅ Download fix lag gaya!")
           p.write_text(t, encoding="utf-8")
           print("✅ WWW READY!")
           PYEOF
@@ -527,7 +516,7 @@ jobs:
           npm install --legacy-peer-deps @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6 @capacitor/splash-screen@6 @capacitor/preferences@6 @capacitor-community/text-to-speech@5.0.0
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
-      - name: 7 - GOOGLE 2026 FLOAT SERVICE + FOREGROUND + NOTIFICATION + NETWORK FIX Banao!
+      - name: 7 - GOOGLE 2026 FLOAT SERVICE + FOREGROUND + NOTIFICATION Banao! - BUILD FIX
         run: |
           npm install --legacy-peer-deps @capacitor/assets@3
           pip3 install Pillow
@@ -554,7 +543,7 @@ jobs:
           ls -lh resources/
           npx @capacitor/assets generate --android
           python3 << 'PYEOF'
-          import json, pathlib, glob, os
+          import json, pathlib, glob, os, re
           from PIL import Image
           p = pathlib.Path('capacitor.config.json')
           cfg = json.loads(p.read_text()) if p.exists() else {}
@@ -562,7 +551,6 @@ jobs:
           cfg['plugins']['SplashScreen'] = {'launchShowDuration': 0, 'launchAutoHide': True, 'backgroundColor': '#000000', 'showSpinner': False, 'androidScaleType': 'CENTER_CROP', 'splashFullScreen': True, 'splashImmersive': True}
           cfg['server'] = {'androidScheme': 'https', 'cleartext': True}
           p.write_text(json.dumps(cfg, indent=2))
-          print('✅ Splash 0 sec + cleartext True!')
           man = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           mt = man.read_text()
           if 'usesCleartextTraffic' not in mt:
@@ -570,29 +558,25 @@ jobs:
           for perm in ['android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.FOREGROUND_SERVICE_SPECIAL_USE','android.permission.POST_NOTIFICATIONS','android.permission.RECEIVE_BOOT_COMPLETED','android.permission.BIND_ACCESSIBILITY_SERVICE']:
               if perm not in mt:
                   mt = mt.replace('<application', f'    <uses-permission android:name="{perm}" />\n    <application', 1)
-          FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.ACCESS_WIFI_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
+          FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.ACCESS_WIFI_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.CALL_PHONE','android.permission.READ_CONTACTS','android.permission.SEND_SMS','android.permission.READ_SMS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH_CONNECT']
           for perm in FULL_PERMS:
               if perm not in mt:
                   mt = mt.replace('<application', f'    <uses-permission android:name="{perm}" />\n    <application', 1)
-          if 'android.hardware.microphone' not in mt:
-              mt = mt.replace('<application', '    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n    <uses-feature android:name="android.hardware.camera" android:required="false" />\n    <application', 1)
           if 'MyraAutoSendService' not in mt:
               service_xml = '''        <service android:name=".MyraAutoSendService" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
                       <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
                       <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" />
                   </service>
-                  <service android:name=".MyraFloatService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="MYRA Floating Orb - Home Screen pe bhi dikhega" /></service>
+                  <service android:name=".MyraFloatService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="MYRA Floating Orb" /></service>
                   <receiver android:name=".MyraBootReceiver" android:exported="true"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>
               </application>'''
               mt = mt.replace('</application>', service_xml)
-              print('✅ MyraAutoSendService + MyraFloatService + BootReceiver register ho gaya!')
           man.write_text(mt)
-          print('✅ FULL PERMISSION + GOOGLE 2026 FLOAT LAG GAYI!')
+          print('✅ Manifest OK!')
           xml_dir = pathlib.Path('android/app/src/main/res/xml')
           xml_dir.mkdir(parents=True, exist_ok=True)
           (xml_dir / 'accessibility_service_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused" android:accessibilityFeedbackType="feedbackGeneric" android:accessibilityFlags="flagDefault" android:canRetrieveWindowContent="true" android:description="@string/app_name" android:packageNames="com.whatsapp" android:notificationTimeout="100" />\n')
-          (xml_dir / 'network_security_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n    <base-config cleartextTrafficPermitted="true">\n        <trust-anchors><certificates src="system" /><certificates src="user" /></trust-anchors>\n    </base-config>\n    <domain-config cleartextTrafficPermitted="true">\n        <domain includeSubdomains="true">api.groq.com</domain>\n        <domain includeSubdomains="true">localhost</domain>\n    </domain-config>\n</network-security-config>\n')
-          print('✅ accessibility + network config ban gaya!')
+          (xml_dir / 'network_security_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<network-security-config><base-config cleartextTrafficPermitted="true"><trust-anchors><certificates src="system" /><certificates src="user" /></trust-anchors></base-config></network-security-config>\n')
           java_dir = pathlib.Path('android/app/src/main/java/com/mobeen/myra')
           java_dir.mkdir(parents=True, exist_ok=True)
           float_code = '''package com.mobeen.myra;
@@ -660,7 +644,7 @@ jobs:
           }
           '''
           (java_dir / 'MyraFloatService.java').write_text(float_code)
-          print('✅ MyraFloatService.java - GOOGLE 2026 - Foreground + TYPE_APPLICATION_OVERLAY!')
+          print('✅ MyraFloatService - GOOGLE 2026!')
           boot_code = '''package com.mobeen.myra;
           import android.content.BroadcastReceiver;
           import android.content.Context;
@@ -674,18 +658,22 @@ jobs:
           }
           '''
           (java_dir / 'MyraBootReceiver.java').write_text(boot_code)
-          print('✅ BootReceiver ban gaya!')
+          # *** BUILD FIX - YAHI WALI LINE FIX HAI - protected -> public ***
           main_path = pathlib.Path('android/app/src/main/java/com/mobeen/myra/MainActivity.java')
           if main_path.exists():
               mt2 = main_path.read_text()
-              if 'MyraFloatService' not in mt2:
-                  mt2 = mt2.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;\nimport android.content.Intent;\nimport android.os.Build;\nimport android.provider.Settings;')
-                  if 'onResume' not in mt2:
-                      mt2 = mt2.replace('}', '    @Override protected void onResume() { super.onResume(); try { if (Settings.canDrawOverlays(this)) { Intent s = new Intent(this, MyraFloatService.class); if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(s); else startService(s); } } catch (Exception e) {} }\n}', 1)
-                  else:
-                      mt2 = mt2.replace('super.onResume();', 'super.onResume(); try { if (Settings.canDrawOverlays(this)) { Intent s = new Intent(this, MyraFloatService.class); if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(s); else startService(s); } } catch (Exception e) {}')
-                  main_path.write_text(mt2)
-                  print('✅ MainActivity - onResume me startForegroundService!')
+              # Purana galat wala hatao - chahe protected ho ya public ho!
+              mt2 = re.sub(r'\\s*@Override\\s+protected\\s+void\\s+onResume\\s*\\([^)]*\\)\\s*\\{.*?\\n\\s*\\}', '', mt2, flags=re.DOTALL)
+              mt2 = re.sub(r'\\s*@Override\\s+public\\s+void\\s+onResume\\s*\\([^)]*\\)\\s*\\{.*?\\n\\s*\\}', '', mt2, flags=re.DOTALL)
+              mt2 = mt2.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;\nimport android.content.Intent;\nimport android.os.Build;\nimport android.provider.Settings;')
+              # FIX: public void onResume - BridgeActivity ka onResume public hai - isliye public hi likhna hai!
+              fix = '\\n    @Override public void onResume() { super.onResume(); try { if (Settings.canDrawOverlays(this)) { Intent s = new Intent(this, MyraFloatService.class); if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(s); else startService(s); } } catch (Exception e) {} }\\n'
+              # Class ki akhri } se pehle daalo
+              if mt2.rstrip().endswith('}'):
+                  mt2 = mt2.rstrip()[:-1] + fix + '}\\n'
+              main_path.write_text(mt2)
+              print('✅ MainActivity FIXED - public void onResume - Build pass hoga!')
+              print(main_path.read_text()[:2000])
           auto_code = '''package com.mobeen.myra;
           import android.accessibilityservice.AccessibilityService;
           import android.accessibilityservice.GestureDescription;
@@ -711,24 +699,18 @@ jobs:
           (java_dir / 'MyraAutoSendService.java').write_text(auto_code)
           print('✅ AutoSend FINAL!')
           for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
-              Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
+              Image.new('RGB', (1080,1080), (0,0,0)).save(f, 'PNG')
           src = Image.open('resources/icon.png')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher.png'):
-              folder = os.path.dirname(f)
-              size = 192 if 'xxxhdpi' in folder else 144 if 'xxhdpi' in folder else 96 if 'xhdpi' in folder else 72 if 'hdpi' in folder else 48
-              src.resize((size, size), Image.LANCZOS).save(f, 'PNG')
-              src.resize((size, size), Image.LANCZOS).save(os.path.join(folder, 'ic_launcher_round.png'), 'PNG')
+              folder=os.path.dirname(f); size=192 if 'xxxhdpi' in folder else 144 if 'xxhdpi' in folder else 96 if 'xhdpi' in folder else 72 if 'hdpi' in folder else 48
+              src.resize((size,size), Image.LANCZOS).save(f,'PNG'); src.resize((size,size), Image.LANCZOS).save(os.path.join(folder,'ic_launcher_round.png'),'PNG')
           for f in glob.glob('android/app/src/main/res/mipmap-*/ic_launcher_foreground.png'):
-              folder = os.path.dirname(f)
-              size = 432 if 'xxxhdpi' in folder else 324 if 'xxhdpi' in folder else 216 if 'xhdpi' in folder else 162 if 'hdpi' in folder else 108
-              s = src.resize((size, size), Image.LANCZOS)
-              out = Image.new('RGBA', (size, size), (0,0,0,0))
-              out.paste(s.convert('RGBA'), (0,0))
-              out.save(f, 'PNG')
-          print('✅ SAB MIPMAP - TERA WALA ICON!')
+              folder=os.path.dirname(f); size=432 if 'xxxhdpi' in folder else 324 if 'xxhdpi' in folder else 216 if 'xhdpi' in folder else 162 if 'hdpi' in folder else 108
+              s=src.resize((size,size), Image.LANCZOS); out=Image.new('RGBA',(size,size),(0,0,0,0)); out.paste(s.convert('RGBA'),(0,0)); out.save(f,'PNG')
+          print('✅ ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + GOOGLE 2026 FLOAT + SYNC HO GAYA!"
+          echo "✅ GOOGLE 2026 FLOAT + BUILD FIX + SYNC!"
       - name: 8 - APK Banao - AUTO
         run: |
           cd android
@@ -737,7 +719,7 @@ jobs:
       - name: 9 - APK Upload Karo
         uses: actions/upload-artifact@v4
         with:
-          name: MYRA-v6.2-APK
+          name: MYRA-v6.3-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
       - name: 10 - Release Me APK Daalo - AUTO
         uses: softprops/action-gh-release@v2
@@ -745,10 +727,9 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v6.2 - GOOGLE 2026 FLOAT!
-            🪟 Asli Float - Foreground Service + Notification - Home Screen Pe Bhi!
-            ✅ Restricted Settings Fix Bhi Bataya Gaya Hai!
-            🎤 Mic Fix + Auto Send + JARVIS Orb!
+            🔥 MYRA v6.3 - BUILD ERROR FIX!
+            ✅ protected -> public onResume - Build Pass!
+            🪟 Google 2026 Float - Home Screen Pe Bhi!
             Neeche se APK Download Karo!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
