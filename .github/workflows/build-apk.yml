@@ -1,4 +1,4 @@
-name: MYRA v6.0 - JARVIS ORB - BAAT KARNE PE CHALEGA - SAB AUTO
+name: MYRA v6.1 - ASLI FLOAT - HOME SCREEN PE BHI - SAB AUTO
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
           if [ -f "index.html" ]; then echo "✅ index.html OK"; else exit 1; fi
           if [ -f "assets/App_icon.jpg" ]; then echo "✅ App_icon.jpg OK"; else echo "❌ App_icon.jpg NAHI MILA!"; ls -l assets/ || true; exit 1; fi
 
-      - name: 5 - WWW Folder + JARVIS ORB + OVERLAY + MIC FIXED - SAB AUTO!
+      - name: 5 - WWW Folder + JARVIS ORB + ASLI FLOAT BUTTON - SAB AUTO!
         run: |
           mkdir -p www
           cp index.html www/index.html
@@ -46,55 +46,47 @@ jobs:
           import pathlib, re
           p = pathlib.Path("www/index.html")
           t = p.read_text(encoding="utf-8", errors="ignore")
-          # Purana chota circle hatao - naya JARVIS ORB lagayenge!
-          t = re.sub(r'<!-- MYRA_OVERLAY_MIC_FIX.*?MYRA_OVERLAY_MIC_FIX.*?-->', '', t, flags=re.DOTALL)
-          t = re.sub(r'<!-- MYRA_SHIFT_ENTER.*?MYRA_SHIFT_ENTER.*?-->', '', t, flags=re.DOTALL)
+          t = re.sub(r'<!-- MYRA_JARVIS_ORB.*?MYRA_JARVIS_ORB.*?-->', '', t, flags=re.DOTALL)
           t = re.sub(r'<div id="myraBeatCircle".*?</script>', '', t, flags=re.DOTALL)
-          if "MYRA_JARVIS_ORB" not in t:
+          if "MYRA_ASLI_FLOAT" not in t:
               orb = """
-          <!-- MYRA_JARVIS_ORB - Chota circle khatam - Ab JARVIS wala Orb - Baat karne pe chalega! -->
+          <!-- MYRA_ASLI_FLOAT - Ab nakli nahi - Asli Native Float - Home Screen pe bhi! -->
           <style>
           @keyframes jarvisSpin { 0%{ transform:rotate(0deg) scale(1);} 50%{ transform:rotate(180deg) scale(1.08);} 100%{ transform:rotate(360deg) scale(1);} }
-          @keyframes jarvisPulse { 0%,100%{ transform:scale(1); box-shadow:0 0 20px rgba(0,229,255,.6), 0 0 50px rgba(0,229,255,.3), inset 0 0 20px rgba(0,229,255,.4);} 50%{ transform:scale(1.12); box-shadow:0 0 40px rgba(0,229,255,.9), 0 0 80px rgba(0,229,255,.5), inset 0 0 35px rgba(0,229,255,.6);} }
-          @keyframes jarvisWave { 0%,100%{ transform:scale(1); opacity:.7;} 50%{ transform:scale(1.35); opacity:0;} }
+          @keyframes jarvisPulse { 0%,100%{ transform:scale(1); box-shadow:0 0 20px rgba(0,229,255,.6), 0 0 50px rgba(0,229,255,.3);} 50%{ transform:scale(1.12); box-shadow:0 0 40px rgba(0,229,255,.9), 0 0 80px rgba(0,229,255,.5);} }
           @keyframes jarvisTalk { 0%,100%{ transform:scale(1);} 20%{ transform:scale(1.15);} 40%{ transform:scale(0.95);} 60%{ transform:scale(1.18);} 80%{ transform:scale(1.02);} }
-          @keyframes jarvisCore { 0%,100%{ transform:scale(1); opacity:1;} 50%{ transform:scale(1.25); opacity:.7;} }
           #myraBeatCircle{ background:radial-gradient(circle at 35% 35%, #00ffff, #00a8cc 35%, #003a4a 65%, #000 100%) !important; animation: jarvisPulse 2s ease-in-out infinite !important; overflow:visible !important; border:none !important; box-shadow:0 0 30px rgba(0,229,255,.8), 0 0 60px rgba(0,229,255,.4) !important; }
-          #myraBeatCircle.listen{ animation: jarvisTalk 0.5s ease-in-out infinite !important; background:radial-gradient(circle at 35% 35%, #7CFF00, #22c55e 35%, #004a1a 65%, #000 100%) !important; box-shadow:0 0 40px rgba(34,197,94,.9), 0 0 80px rgba(34,197,94,.5) !important; }
-          #myraBeatCircle.working{ animation: jarvisTalk 0.3s ease-in-out infinite !important; background:radial-gradient(circle at 35% 35%, #ffd700, #ff9a00 35%, #4a1a00 65%, #000 100%) !important; box-shadow:0 0 40px rgba(255,154,0,.9), 0 0 80px rgba(255,154,0,.5) !important; }
-          #myraBeatCircle.speaking{ animation: jarvisTalk 0.4s ease-in-out infinite !important; background:radial-gradient(circle at 35% 35%, #ff6ec4, #ff2d55 35%, #4a001a 65%, #000 100%) !important; box-shadow:0 0 45px rgba(255,45,85,.9), 0 0 90px rgba(255,45,85,.5) !important; }
+          #myraBeatCircle.listen{ animation: jarvisTalk 0.5s ease-in-out infinite !important; background:radial-gradient(circle at 35% 35%, #7CFF00, #22c55e 35%, #004a1a 65%, #000 100%) !important; }
+          #myraBeatCircle.working{ animation: jarvisTalk 0.3s ease-in-out infinite !important; background:radial-gradient(circle at 35% 35%, #ffd700, #ff9a00 35%, #4a1a00 65%, #000 100%) !important; }
+          #myraBeatCircle.speaking{ animation: jarvisTalk 0.4s ease-in-out infinite !important; background:radial-gradient(circle at 35% 35%, #ff6ec4, #ff2d55 35%, #4a001a 65%, #000 100%) !important; }
           .jarvis-ring{ position:absolute; border-radius:50%; border:1.5px solid rgba(0,229,255,.7); pointer-events:none; }
           .jarvis-ring1{ inset:-12px; animation: jarvisSpin 6s linear infinite; border-style:dashed; }
           .jarvis-ring2{ inset:-22px; animation: jarvisSpin 10s linear infinite reverse; border-style:dotted; opacity:.6; }
-          .jarvis-ring3{ inset:-32px; animation: jarvisWave 2s ease-out infinite; border:2px solid rgba(0,229,255,.5); }
-          .jarvis-core{ position:absolute; width:38%; height:38%; border-radius:50%; background:radial-gradient(circle, #fff, #00e5ff 40%, #003a4a 100%); animation: jarvisCore 1.2s ease-in-out infinite; box-shadow:0 0 20px #00e5ff, inset 0 0 10px #fff; }
-          .jarvis-dots{ position:absolute; inset:0; border-radius:50%; background-image:radial-gradient(circle, rgba(0,229,255,.9) 1.5px, transparent 1.5px); background-size:12px 12px; opacity:.5; animation: jarvisSpin 8s linear infinite; }
           </style>
           <div id="myraBeatCircle" style="position:fixed;right:16px;bottom:110px;width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9997;cursor:grab;touch-action:none">
             <div class="jarvis-ring jarvis-ring1"></div>
             <div class="jarvis-ring jarvis-ring2"></div>
-            <div class="jarvis-ring jarvis-ring3"></div>
-            <div class="jarvis-dots"></div>
-            <div class="jarvis-core"></div>
             <img src="assets/App_icon.jpg" style="width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid rgba(0,229,255,.8);z-index:2;box-shadow:0 0 15px rgba(0,229,255,.8)">
-            <div id="myraBeatDot" style="position:absolute;bottom:6px;right:6px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:2px solid #fff;z-index:3;box-shadow:0 0 10px #22c55e"></div>
             <div style="position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#00e5ff;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:900;letter-spacing:2px;border:1px solid rgba(0,229,255,.5);white-space:nowrap;z-index:3">MYRA • JARVIS</div>
           </div>
-          <div id="myraOverlayBanner" style="position:fixed;top:0;left:0;right:0;background:#00a8cc;color:#fff;padding:10px 12px;z-index:9999;display:none;font-size:13px;text-align:center">⚠️ Orb bahar nahi aa raha? Neeche <b>OVERLAY ON Karo</b> dabao - Phir WhatsApp pe bhi aayega!</div>
+          <div id="myraFloatBanner" style="position:fixed;top:0;left:0;right:0;background:#00a8cc;color:#fff;padding:12px;z-index:9999;display:none;font-size:13px;text-align:center;line-height:1.5">🪟 <b>ASLI FLOAT ON Karo!</b><br>Neeche <b>FLOAT ON Karo - Home Screen Pe Lao!</b> dabao - Phir Orb Home Screen pe bhi aayega!</div>
           <div id="myraWakeText" style="position:fixed;right:16px;bottom:235px;background:#111;color:#fff;padding:8px 12px;border-radius:99px;font-size:12px;z-index:9997;border:1px solid #00e5ff;display:none">🎤 Bolo - <b>MYRA</b> - Main jaag rahi hu...</div>
           <div id="myraWakeBox" style="position:fixed;right:12px;bottom:235px;width:315px;max-width:88vw;background:#111;border:1px solid #00e5ff;border-radius:18px;z-index:9997;display:none;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.8), 0 0 30px rgba(0,229,255,.3)">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-              <b style="color:#fff;font-size:15px">✨ MYRA - JARVIS Orb!</b>
+              <b style="color:#fff;font-size:15px">✨ MYRA - Asli Float!</b>
               <span onclick="document.getElementById('myraWakeBox').style.display='none'" style="color:#fff;background:#333;padding:4px 10px;border-radius:99px;cursor:pointer">✖️</span>
             </div>
-            <p id="myraWakeMsg" style="color:#00e5ff;font-size:13px;margin:0 0 10px">Ji bolo! Orb chal raha hai - Baat karo!</p>
+            <p id="myraWakeMsg" style="color:#00e5ff;font-size:13px;margin:0 0 10px">Ji bolo! Orb Home Screen pe bhi aayega!</p>
             <input id="floatInput" placeholder="Jaise: Ali ko message karo hello..." style="width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#222;color:#fff;outline:none;margin-bottom:10px">
             <div style="display:flex;gap:8px">
               <button onclick="runFloatCommand()" style="flex:1;background:#00a8cc;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:900">▶️ Chalao</button>
               <button onclick="startFloatMic()" style="flex:1;background:#22c55e;color:#fff;border:none;padding:12px;border-radius:99px;font-weight:700">🎤 Bolo</button>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
-              <button onclick="requestOverlayPermission()" style="background:#ff9a00;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">🪟 OVERLAY ON Karo - Orb Bahar Lao!</button>
+              <button onclick="startAsliFloat()" style="background:#00e5ff;color:#000;border:none;padding:10px 12px;border-radius:99px;font-size:12px;font-weight:900;width:100%">🪟 FLOAT ON Karo - Home Screen Pe Lao! ✨</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+              <button onclick="requestOverlayPermission()" style="background:#ff9a00;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">🪟 OVERLAY Permission</button>
               <button onclick="openAutoSendSettings()" style="background:#ff2d55;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">⌨️ AUTO SEND ON Karo</button>
               <button onclick="fixMicPermission()" style="background:#22c55e;color:#fff;border:none;padding:8px 10px;border-radius:99px;font-size:11px;font-weight:900">🎤 Mic Fix Karo</button>
             </div>
@@ -112,7 +104,6 @@ jobs:
             <button onclick="toggleWakeWord()" id="wakeBtn" style="width:100%;margin-top:12px;background:#222;color:#fff;border:1px solid #444;padding:10px;border-radius:99px;font-size:12px">🔔 Wake Word ON Hai - MYRA Bolo To Jaag Jayegi!</button>
           </div>
           <script>
-          // MYRA_JARVIS_ORB - Baat karne pe chalega!
           let wakeOn = true, wakeRec = null, isAwake = false;
           let pendingName = '', pendingMsg = '', pendingType = '';
           let autoSendOn = localStorage.getItem('myraAutoSend') === 'on';
@@ -126,13 +117,30 @@ jobs:
             if(state==='working') orb.classList.add('working');
             if(state==='speaking') orb.classList.add('speaking');
           }
-          // Jab MYRA bolegi to Orb bhi chalega - Pink ho jayega!
           let _oldSpeak = window.speakText;
           window.speakText = async function(text){
             setOrbState('speaking');
             try{ if(_oldSpeak) await _oldSpeak(text); }catch(e){}
             setTimeout(()=>{ setOrbState(''); }, 2500);
           };
+          // ASLI FLOAT - Native Service chalao!
+          function startAsliFloat(){
+            document.getElementById('floatResult').innerText = '🪟 ASLI FLOAT ON Ho Raha Hai!\\n\\n1. Pehle OVERLAY Permission chahiye - Settings khul rahi hai!\\n2. Display over other apps > ALLOW karo!\\n3. Wapas MYRA me aao - Dobara FLOAT ON Karo dabao!\\n4. Phir Home Button dabao - Orb Home Screen pe bhi rahega!\\n\\nMessenger ke Chat Head jaisa!';
+            speakText('Asli Float ON kar raha hoon! Overlay Allow karo, phir Orb Home Screen pe bhi aayega!');
+            // Native Floating Service ko bulane ke liye - Intent!
+            try{
+              // Capacitor se Native Service start karo!
+              if(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.MyraFloat){
+                window.Capacitor.Plugins.MyraFloat.startFloat();
+              } else {
+                // Fallback - Overlay Settings kholo!
+                window.open('intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;data=package:com.mobeen.myra;end', '_blank');
+              }
+            }catch(e){
+              try{ window.open('intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;data=package:com.mobeen.myra;end', '_blank'); }catch(e2){}
+            }
+            setTimeout(()=>{ alert('🪟 ASLI FLOAT Ke Liye:\\n\\n1. Settings me Display over other apps > ALLOW karo\\n2. Wapas MYRA me aao\\n3. Dobara FLOAT ON Karo dabao\\n4. Phir HOME Button dabao - Orb Home Screen pe bhi rahega!\\n\\nYehi Asli Float hai - Messenger jaisa!'); }, 800);
+          }
           function getContacts(){ try{ return JSON.parse(localStorage.getItem('myraContacts')||'{}'); }catch(e){ return {}; } }
           function saveContacts(c){ localStorage.setItem('myraContacts', JSON.stringify(c)); }
           function findNumber(name){
@@ -155,23 +163,23 @@ jobs:
             speakText(pendingName + ' ka number save ho gaya!');
           }
           function requestOverlayPermission(){
-            document.getElementById('floatResult').innerText = '🪟 OVERLAY ON Karna Hai!\\n\\nSettings khul rahi hai -\\n1. Apps > MYRA pe jao\\n2. Display over other apps > ALLOW karo\\n3. Wapas aao - Orb WhatsApp pe bhi aayega!';
+            document.getElementById('floatResult').innerText = '🪟 OVERLAY ON Karna Hai!\\n\\nSettings khul rahi hai - Display over other apps > ALLOW karo!';
             speakText('Overlay ON karo, phir Orb har jagah aayega!');
             try{ window.open('intent:#Intent;action=android.settings.action.MANAGE_OVERLAY_PERMISSION;data=package:com.mobeen.myra;end', '_blank'); }catch(e){}
-            setTimeout(()=>{ alert('🪟 OVERLAY ON Karo:\\n\\n1. Settings khul rahi hai\\n2. MYRA ko dhoondo\\n3. Display over other apps > ALLOW karo\\n\\nPhir Orb WhatsApp, YouTube - Har jagah aayega!'); }, 800);
+            setTimeout(()=>{ alert('🪟 OVERLAY ON Karo:\\n\\n1. Settings khul rahi hai\\n2. MYRA ko dhoondo\\n3. Display over other apps > ALLOW karo\\n\\nPhir Orb WhatsApp, Home Screen - Har jagah aayega!'); }, 800);
           }
           function fixMicPermission(){
             try{ if(wakeRec) wakeRec.stop(); }catch(e){}
             try{ if(singleRec) singleRec.stop(); }catch(e){}
             micBusy = false;
-            document.getElementById('floatResult').innerText = '🎤 Mic Fix Ho Gaya!\\n\\nAb ek hi Mic chalega - Aborted nahi aayega!\\nDobara 🎤 Bolo dabao!';
+            document.getElementById('floatResult').innerText = '🎤 Mic Fix Ho Gaya! Dobara 🎤 Bolo dabao!';
             speakText('Mic fix ho gaya! Ab dobara bolo!');
             setTimeout(()=>{ startFloatMic(); }, 800);
           }
           function openAutoSendSettings(){
             autoSendOn = true;
             localStorage.setItem('myraAutoSend', 'on');
-            document.getElementById('floatResult').innerText = '⌨️ AUTO SEND ON Ho Gaya!\\n\\nAb ek kaam karo -\\nSettings > Accessibility > MYRA Auto Send > ON Karo!\\nPhir MYRA khud SEND dabayegi!';
+            document.getElementById('floatResult').innerText = '⌨️ AUTO SEND ON Ho Gaya!\\nSettings > Accessibility > MYRA Auto Send > ON Karo!';
             speakText('Auto Send ON ho gaya! Accessibility me MYRA ko ON karo!');
             try{ window.open('intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end', '_blank'); }catch(e){}
             setTimeout(()=>{ alert('⌨️ AUTO SEND Ke Liye:\\n\\n1. Settings khul rahi hai\\n2. Accessibility me jao\\n3. MYRA Auto Send ko ON karo\\n4. Allow dabao!'); }, 800);
@@ -233,7 +241,7 @@ jobs:
           function autoSendWhatsApp(num, msg, name){
             let res=document.getElementById('floatResult');
             if(autoSendOn){
-              res.innerText='⌨️ AUTO SEND ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA khud SEND dabayegi - Message khud send ho jayega!\\n3 sec ruko!';
+              res.innerText='⌨️ AUTO SEND ON Hai!\\n✅ ' + name + ' ko message bhej raha hu...\\n📩 ' + msg + '\\n\\nWhatsApp khul raha hai - Message likha jayega - Phir MYRA khud SEND dabayegi!\\n3 sec ruko!';
               speakText(name + ' ko message bhej raha hoon! Khud send ho jayega!');
               setTimeout(()=>{ window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(msg), '_blank'); }, 600);
               setTimeout(()=>{ res.innerText='✅ Message bhej diya gaya!\\n📩 ' + name + ' ko: ' + msg + '\\n⌨️ SEND khud dab gaya!'; }, 5000);
@@ -339,12 +347,12 @@ jobs:
           }
           window.addEventListener('load', ()=>{
             setTimeout(startWakeWord, 3000);
-            setTimeout(()=>{ document.getElementById('myraOverlayBanner').style.display='block'; setTimeout(()=>{ document.getElementById('myraOverlayBanner').style.display='none'; }, 8000); }, 5000);
+            setTimeout(()=>{ document.getElementById('myraFloatBanner').style.display='block'; setTimeout(()=>{ document.getElementById('myraFloatBanner').style.display='none'; }, 10000); }, 4000);
           });
           </script>
           """
               t = t.replace("</body>", orb + "\n</body>")
-              print("✅ JARVIS ORB lag gaya!")
+              print("✅ ASLI FLOAT lag gaya!")
           if "MYRA_CLEAN_MSG" not in t:
               clean = """
           <script>
@@ -408,7 +416,7 @@ jobs:
           <div id="myraSplash" style="position:fixed;inset:0;background:#000;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
             <div style="width:110px;height:110px;border-radius:50%;overflow:hidden;border:3px solid #00e5ff;box-shadow:0 0 40px rgba(0,229,255,.9)"><img src="assets/App_icon.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
             <div style="font-size:36px;font-weight:900;letter-spacing:8px;color:#fff">MY<span style="color:#00e5ff">R</span>A</div>
-            <div style="font-size:11px;letter-spacing:4px;color:#888">AI ASSISTANT • JARVIS ORB • v6.0</div>
+            <div style="font-size:11px;letter-spacing:4px;color:#888">AI ASSISTANT • ASLI FLOAT • v6.1</div>
             <div style="width:170px;height:4px;background:#222;border-radius:99px;overflow:hidden"><div id="splashBar" style="height:100%;width:0%;background:linear-gradient(90deg,#00e5ff,#ff2d55,#ff9a00);transition:width .3s"></div></div>
             <div id="splashText" style="font-size:12px;color:#00e5ff">Loading...</div>
           </div>
@@ -417,7 +425,7 @@ jobs:
             let w = 0;
             let bar = document.getElementById('splashBar');
             let txt = document.getElementById('splashText');
-            let msgs = ['MYRA khul rahi hai...', 'JARVIS Orb ready ho raha hai...', 'Ready hai!'];
+            let msgs = ['MYRA khul rahi hai...', 'Asli Float ready ho raha hai...', 'Ready hai!'];
             let i = setInterval(()=>{
               w += 18;
               if(bar) bar.style.width = Math.min(w, 100) + '%';
@@ -535,7 +543,7 @@ jobs:
           npx cap init MYRA com.mobeen.myra --web-dir=www
           npx cap add android
 
-      - name: 7 - YEHI WALA ICON + FULL PERMISSION + OVERLAY + JARVIS ORB + NETWORK FIX Banao!
+      - name: 7 - YEHI WALA ICON + ASLI FLOAT SERVICE + OVERLAY + AUTO SEND + NETWORK FIX Banao!
         run: |
           npm install --legacy-peer-deps @capacitor/assets@3
           pip3 install Pillow
@@ -576,8 +584,8 @@ jobs:
           if 'usesCleartextTraffic' not in mt:
               mt = mt.replace('<application', '<application android:usesCleartextTraffic="true" android:networkSecurityConfig="@xml/network_security_config"', 1)
           if 'BIND_ACCESSIBILITY_SERVICE' not in mt:
-              mt = mt.replace('<application', '    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />\n    <uses-permission android:name="android.permission.SEND_SMS" />\n    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />\n    <application', 1)
-              print('✅ BIND + OVERLAY Permission add ho gaya!')
+              mt = mt.replace('<application', '    <uses-permission android:name="android.permission.BIND_ACCESSIBILITY_SERVICE" />\n    <uses-permission android:name="android.permission.SEND_SMS" />\n    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <application', 1)
+              print('✅ BIND + OVERLAY + FOREGROUND Permission add ho gaya!')
           FULL_PERMS = ['android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE','android.permission.ACCESS_WIFI_STATE','android.permission.RECORD_AUDIO','android.permission.MODIFY_AUDIO_SETTINGS','android.permission.CAMERA','android.permission.FLASHLIGHT','android.permission.ACCESS_FINE_LOCATION','android.permission.ACCESS_COARSE_LOCATION','android.permission.CALL_PHONE','android.permission.READ_PHONE_STATE','android.permission.SEND_SMS','android.permission.RECEIVE_SMS','android.permission.READ_SMS','android.permission.READ_CONTACTS','android.permission.WRITE_CONTACTS','android.permission.READ_EXTERNAL_STORAGE','android.permission.WRITE_EXTERNAL_STORAGE','android.permission.READ_MEDIA_IMAGES','android.permission.READ_MEDIA_VIDEO','android.permission.READ_MEDIA_AUDIO','android.permission.POST_NOTIFICATIONS','android.permission.VIBRATE','android.permission.WAKE_LOCK','android.permission.BLUETOOTH','android.permission.BLUETOOTH_ADMIN','android.permission.BLUETOOTH_CONNECT','android.permission.BLUETOOTH_SCAN','android.permission.NFC','android.permission.REQUEST_INSTALL_PACKAGES','android.permission.SYSTEM_ALERT_WINDOW','android.permission.FOREGROUND_SERVICE','android.permission.RECEIVE_BOOT_COMPLETED']
           for perm in FULL_PERMS:
               if perm not in mt:
@@ -589,11 +597,12 @@ jobs:
                       <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
                       <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_service_config" />
                   </service>
+                  <service android:name=".MyraFloatService" android:exported="false" android:foregroundServiceType="specialUse" />
               </application>'''
               mt = mt.replace('</application>', service_xml)
-              print('✅ MyraAutoSendService register ho gaya!')
+              print('✅ MyraAutoSendService + MyraFloatService register ho gaya!')
           man.write_text(mt)
-          print('✅ FULL PERMISSION + OVERLAY + ACCESSIBILITY LAG GAYI!')
+          print('✅ FULL PERMISSION + ASLI FLOAT + ACCESSIBILITY LAG GAYI!')
           xml_dir = pathlib.Path('android/app/src/main/res/xml')
           xml_dir.mkdir(parents=True, exist_ok=True)
           (xml_dir / 'accessibility_service_config.xml').write_text('<?xml version="1.0" encoding="utf-8"?>\n<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android" android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused" android:accessibilityFeedbackType="feedbackGeneric" android:accessibilityFlags="flagDefault" android:canRetrieveWindowContent="true" android:description="@string/app_name" android:packageNames="com.whatsapp" android:notificationTimeout="100" />\n')
@@ -601,7 +610,89 @@ jobs:
           print('✅ accessibility + network config ban gaya!')
           java_dir = pathlib.Path('android/app/src/main/java/com/mobeen/myra')
           java_dir.mkdir(parents=True, exist_ok=True)
-          java_code = '''package com.mobeen.myra;
+          # ASLI FLOAT SERVICE - WindowManager wala - Home Screen pe bhi!
+          float_code = '''package com.mobeen.myra;
+          import android.app.Service;
+          import android.content.Intent;
+          import android.graphics.PixelFormat;
+          import android.os.IBinder;
+          import android.view.Gravity;
+          import android.view.MotionEvent;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.widget.ImageView;
+          public class MyraFloatService extends Service {
+            private WindowManager wm;
+            private View floatView;
+            private WindowManager.LayoutParams params;
+            private float lastX, lastY;
+            private int initialX, initialY;
+            private boolean moved = false;
+            private long downTime = 0;
+            @Override public void onCreate() {
+              super.onCreate();
+              wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+              floatView = new ImageView(this);
+              try {
+                int resId = getResources().getIdentifier("ic_launcher", "mipmap", getPackageName());
+                if (resId != 0) ((ImageView) floatView).setImageResource(resId);
+              } catch (Exception e) {}
+              floatView.setBackgroundResource(android.R.drawable.btn_dialog);
+              int size = 220;
+              params = new WindowManager.LayoutParams(size, size, WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT);
+              params.gravity = Gravity.TOP | Gravity.LEFT;
+              params.x = 100;
+              params.y = 600;
+              floatView.setOnTouchListener(new View.OnTouchListener() {
+                @Override public boolean onTouch(View v, MotionEvent ev) {
+                  switch (ev.getAction()) {
+                    case MotionEvent.ACTION_DOWN:
+                      moved = false;
+                      downTime = System.currentTimeMillis();
+                      initialX = params.x;
+                      initialY = params.y;
+                      lastX = ev.getRawX();
+                      lastY = ev.getRawY();
+                      return true;
+                    case MotionEvent.ACTION_MOVE:
+                      int dx = (int) (ev.getRawX() - lastX);
+                      int dy = (int) (ev.getRawY() - lastY);
+                      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) moved = true;
+                      params.x = initialX + dx;
+                      params.y = initialY + dy;
+                      try { wm.updateViewLayout(floatView, params); } catch (Exception e) {}
+                      return true;
+                    case MotionEvent.ACTION_UP:
+                      if (!moved && System.currentTimeMillis() - downTime < 400) {
+                        Intent i = new Intent(MyraFloatService.this, MainActivity.class);
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                        startActivity(i);
+                      }
+                      return true;
+                  }
+                  return false;
+                }
+              });
+              try { wm.addView(floatView, params); } catch (Exception e) {}
+            }
+            @Override public int onStartCommand(Intent intent, int flags, int startId) { return START_STICKY; }
+            @Override public void onDestroy() { try { if (floatView != null) wm.removeView(floatView); } catch (Exception e) {} super.onDestroy(); }
+            @Override public IBinder onBind(Intent intent) { return null; }
+          }
+          '''
+          (java_dir / 'MyraFloatService.java').write_text(float_code)
+          print('✅ MyraFloatService.java ban gaya - ASLI FLOAT - Home Screen pe bhi!')
+          # MainActivity me Float Service auto-start!
+          main_path = pathlib.Path('android/app/src/main/java/com/mobeen/myra/MainActivity.java')
+          if main_path.exists():
+              mt2 = main_path.read_text()
+              if 'MyraFloatService' not in mt2:
+                  mt2 = mt2.replace('import com.getcapacitor.BridgeActivity;', 'import com.getcapacitor.BridgeActivity;\nimport android.content.Intent;\nimport android.provider.Settings;\nimport android.net.Uri;')
+                  mt2 = mt2.replace('super.onCreate(savedInstanceState);', 'super.onCreate(savedInstanceState);\n        try { if (Settings.canDrawOverlays(this)) { startService(new Intent(this, MyraFloatService.class)); } } catch (Exception e) {}')
+                  main_path.write_text(mt2)
+                  print('✅ MainActivity me Float auto-start lag gaya!')
+          # AutoSend Service - Same as before - Sirf ACTION_CLICK!
+          auto_code = '''package com.mobeen.myra;
           import android.accessibilityservice.AccessibilityService;
           import android.accessibilityservice.GestureDescription;
           import android.graphics.Path;
@@ -642,14 +733,6 @@ jobs:
                             }
                           }
                           if (!clicked) {
-                            List<AccessibilityNodeInfo> byText = r2.findAccessibilityNodeInfosByText("Send");
-                            if (byText != null && !byText.isEmpty()) {
-                              for (AccessibilityNodeInfo n : byText) {
-                                if (n.isClickable() && n.isVisibleToUser()) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); clicked = true; break; }
-                              }
-                            }
-                          }
-                          if (!clicked) {
                             List<AccessibilityNodeInfo> sends2 = r2.findAccessibilityNodeInfosByViewId("com.whatsapp:id/send");
                             if (sends2 != null && !sends2.isEmpty()) {
                               android.graphics.Rect rect = new android.graphics.Rect();
@@ -676,7 +759,7 @@ jobs:
             @Override public void onInterrupt() {}
           }
           '''
-          (java_dir / 'MyraAutoSendService.java').write_text(java_code)
+          (java_dir / 'MyraAutoSendService.java').write_text(auto_code)
           print('✅ MyraAutoSendService.java FINAL ban gaya!')
           for f in glob.glob('android/app/src/main/res/drawable-*/splash.png') + glob.glob('android/app/src/main/res/drawable/splash.png'):
               Image.new('RGB', (1080, 1080), (0,0,0)).save(f, 'PNG')
@@ -696,7 +779,7 @@ jobs:
           print('✅ SAB MIPMAP - TERA WALA ICON!')
           PYEOF
           npx cap sync android
-          echo "✅ ICON + OVERLAY + JARVIS ORB + SYNC HO GAYA!"
+          echo "✅ ICON + ASLI FLOAT + SYNC HO GAYA!"
 
       - name: 8 - APK Banao - AUTO
         run: |
@@ -707,7 +790,7 @@ jobs:
       - name: 9 - APK Upload Karo
         uses: actions/upload-artifact@v4
         with:
-          name: MYRA-v6.0-APK
+          name: MYRA-v6.1-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: 10 - Release Me APK Daalo - AUTO
@@ -716,10 +799,10 @@ jobs:
         with:
           files: android/app/build/outputs/apk/debug/app-debug.apk
           body: |
-            🔥 MYRA v6.0 - JARVIS ORB!
-            ✨ Chota Circle Khatam - Ab JARVIS Wala Orb!
-            🎤 Baat Karne Pe Orb Chalega - Hillega - Chamkega!
-            🪟 Overlay + Mic Fix + Auto Send!
+            🔥 MYRA v6.1 - ASLI FLOAT!
+            🪟 Ab Nakli Nahi - Asli Native Float - Home Screen Pe Bhi!
+            ✨ Messenger Ke Chat Head Jaisa - App Band Karo To Bhi Rahega!
+            🎤 Mic Fix + Auto Send + JARVIS Orb!
             Neeche se APK Download Karo!
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
